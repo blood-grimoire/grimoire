@@ -1,0 +1,52 @@
+{
+ "chapter": "ch03-hook-param",
+ "network": "xahau-testnet",
+ "hooked": "rEnuFGHj5HUsV29EyEUDFP2cdxzVZkN3N3",
+ "payer": "rKZbtHhmk7rbxP5W41CvpX8TE9GUUuCf3e",
+ "installTx": "46912B5D714CDA39C31DCFB93FD3D7ED6945198216212609F0EEA0ECE7DB6E50",
+ "installResult": "tesSUCCESS",
+ "payments": [
+  {
+   "label": "under-param-10-XAH",
+   "drops": "10000000",
+   "hash": "0869C5503A2B88A1B957107823BD3A687F0FC6026EB41F07452B71AC2F578FFA",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "over-param-75-XAH",
+   "drops": "75000000",
+   "hash": "F52F1E7F95E050FD48BF9BBA7AC796D07F2D44467543EBCE3354023761CA9E33",
+   "result": "tecHOOK_REJECTED",
+   "executions": [
+    {
+     "HookReturnCode": "1",
+     "HookReturnString": "over the blood limit",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "over-param-200-XAH",
+   "drops": "200000000",
+   "hash": "250B95E8653B1ED801D4E502A2B4D9760BC60430AD302D970BBB6CBC20F698BA",
+   "result": "tecHOOK_REJECTED",
+   "executions": [
+    {
+     "HookReturnCode": "1",
+     "HookReturnString": "over the blood limit",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  }
+ ]
+}

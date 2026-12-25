@@ -1,0 +1,222 @@
+/// Cookbook chapter 7: emitted transactions, the etxn family.
+///
+/// The rule:
+/// - A non-Payment transaction accepts. Nothing is emitted.
+/// - A Payment to another account accepts. Nothing is emitted.
+/// - A non-native Payment accepts. Nothing is emitted.
+/// - An incoming native Payment below 1 XAH accepts.
+///   The tithe is a fixed 1 XAH. A small payment cannot pay it.
+/// - An incoming native Payment of 1 XAH or more emits a tithe
+///   Payment of 1 XAH to a second account, then accepts.
+/// The tithe destination comes from the HookParameter named
+/// TITHE. The parameter value is the 20-byte account ID.
+/// No parameter means no tithe account. The hook then accepts
+/// without emitting.
+/// The emission follows the documented order:
+/// 1. etxn_reserve declares one emitted transaction.
+/// 2. The hook builds the Payment template in a byte buffer.
+/// 3. etxn_details writes the EmitDetails field into a buffer.
+///    The hook copies the field into the template.
+/// 4. etxn_fee_base prices the finished template.
+///    The hook writes the fee into the template fee field.
+/// 5. emit submits the template. A return of 32 means success.
+/// A failed emission step accepts the payment anyway.
+/// The accept message then reads emit failed with code 10.
+/// The failure stays visible in the transaction metadata.
+/// The chapter text states this design choice in the open.
+namespace cb7
+
+/// The Hook API functions this module needs, declared by exact C symbol.
+/// The `_g` return type is i32. Every other function returns i64.
+extern service HookApi {
+    fn g(id: u32, maxiter: u32) -> i32 = "_g"
+    fn accept(msg: [u8], error_code: i64) -> i64 = "accept"
+    fn rollback(msg: [u8], error_code: i64) -> i64 = "rollback"
+    fn otxn_type() -> i64 = "otxn_type"
+    fn otxn_field(mut buf: [u8], field_id: u32) -> i64 = "otxn_field"
+    fn hook_account(mut buf: [u8]) -> i64 = "hook_account"
+    fn hook_param(mut buf: [u8], name: [u8]) -> i64 = "hook_param"
+    fn ledger_seq() -> i64 = "ledger_seq"
+    fn etxn_reserve(count: u32) -> i64 = "etxn_reserve"
+    fn etxn_details(mut buf: [u8]) -> i64 = "etxn_details"
+    fn etxn_fee_base(buf: [u8]) -> i64 = "etxn_fee_base"
+    fn emit(mut hash_out: [u8], txn: [u8]) -> i64 = "emit"
+}
+
+/// sfAmount: type code 6, field code 1, packed as (6 << 16) | 1.
+priv const SF_AMOUNT: u32 = 393217
+/// sfDestination: type code 8, field code 3, packed as (8 << 16) | 3.
+priv const SF_DESTINATION: u32 = 524291
+/// ttPAYMENT.
+priv const TT_PAYMENT: i64 = 0
+/// The tithe: 1 XAH in drops.
+priv const TITHE_DROPS: u64 = 1000000
+
+/// The Hook entry point.
+@export("hook")
+pub fn hook(reserved: u32) -> i64 needs { HookApi } {
+    HookApi.g(1, 1)
+
+    // A non-Payment transaction accepts at once.
+    if HookApi.otxn_type() != TT_PAYMENT {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // Incoming check. The tithe applies to payments that name
+    // the hook account as destination. Any other payment accepts.
+    let dest = [0u8; 20]
+    let mine = [0u8; 20]
+    let dest_len = HookApi.otxn_field(mut dest, SF_DESTINATION)
+    let mine_len = HookApi.hook_account(mut mine)
+    if dest_len == 20 && mine_len == 20 {
+        let same = true
+        let i: u64 = 0
+        while i < 20 {
+            if dest[i] != mine[i] { same = false }
+            i = i + 1
+        }
+        if !same {
+            HookApi.accept([111u8, 107u8], 0)
+            return 0
+        }
+    }
+
+    // The amount gate. A native amount writes exactly 8 bytes.
+    // A return other than 8 means a non-native amount.
+    let amt = [0u8; 8]
+    let amt_len = HookApi.otxn_field(mut amt, SF_AMOUNT)
+    if amt_len != 8 {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+    let drops = ((amt[0] & 63u8).to_u64() << 56)
+        | (amt[1].to_u64() << 48)
+        | (amt[2].to_u64() << 40)
+        | (amt[3].to_u64() << 32)
+        | (amt[4].to_u64() << 24)
+        | (amt[5].to_u64() << 16)
+        | (amt[6].to_u64() << 8)
+        | amt[7].to_u64()
+    if drops < TITHE_DROPS {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // Read the tithe destination from the parameter named TITHE.
+    // The value is a 20-byte account ID. No value, no emission.
+    let tbuf = [0u8; 20]
+    let tlen = HookApi.hook_param(mut tbuf, [84u8, 73u8, 84u8, 72u8, 69u8])
+    if tlen != 20 {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // Step 1: reserve one emitted transaction.
+    if HookApi.etxn_reserve(1) < 0 {
+        // "emit failed", code 10.
+        HookApi.accept([101u8, 109u8, 105u8, 116u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 10)
+        return 0
+    }
+
+    // Step 2: build the Payment template. The template is 238
+    // bytes. The field order follows the serialized order:
+    // type, flags, sequence, ledger window, amount, fee,
+    // signing key, account, destination, emit details.
+    // The template stands as one explicit literal. The compiler
+    // lowers a large repeat-fill array to a memory.fill call.
+    // Hooks forbid bulk-memory instructions. The literal form
+    // lowers to plain stores. The cookbook records the lesson.
+    // Byte map: 0-2 TransactionType Payment; 3-7 Flags 0;
+    // 8-12 Sequence 0; 13-18 FirstLedgerSequence (patched);
+    // 19-24 LastLedgerSequence (patched); 25-33 Amount, the
+    // tithe 1,000,000 drops in serialized native form;
+    // 34-42 Fee (patched; the field starts as a serialized
+    // zero amount, 0x40 then seven zero bytes, because eight
+    // zero bytes are not a valid amount encoding and the fee
+    // pricing call rejects them); 43-77 SigningPubKey, 33
+    // zero bytes;
+    // 78-99 Account (patched); 100-121 Destination (patched);
+    // 122-237 EmitDetails (patched). The region carries a
+    // counting pattern, not zeros. The etxn_details call overwrites
+    // every byte. A long zero run would lower to memory.fill.
+    let txn = [18u8, 0u8, 0u8, 34u8, 0u8, 0u8, 0u8, 0u8, 36u8, 0u8, 0u8, 0u8, 0u8, 32u8, 26u8, 0u8, 0u8, 0u8, 0u8, 32u8, 27u8, 0u8, 0u8, 0u8, 0u8, 97u8, 64u8, 0u8, 0u8, 0u8, 0u8, 15u8, 66u8, 64u8, 104u8, 64u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 115u8, 33u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 129u8, 20u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 131u8, 20u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 9u8, 10u8, 11u8, 12u8, 13u8, 14u8, 15u8, 16u8, 17u8, 18u8, 19u8, 20u8, 21u8, 22u8, 23u8, 24u8, 25u8, 26u8, 27u8, 28u8, 29u8, 30u8, 31u8, 32u8, 33u8, 34u8, 35u8, 36u8, 37u8, 38u8, 39u8, 40u8, 41u8, 42u8, 43u8, 44u8, 45u8, 46u8, 47u8, 48u8, 49u8, 50u8, 51u8, 52u8, 53u8, 54u8, 55u8, 56u8, 57u8, 58u8, 59u8, 60u8, 61u8, 62u8, 63u8, 64u8, 65u8, 66u8, 67u8, 68u8, 69u8, 70u8, 71u8, 72u8, 73u8, 74u8, 75u8, 76u8, 77u8, 78u8, 79u8, 80u8, 81u8, 82u8, 83u8, 84u8, 85u8, 86u8, 87u8, 88u8, 89u8, 90u8, 91u8, 92u8, 93u8, 94u8, 95u8, 96u8, 97u8, 98u8, 99u8, 100u8, 101u8, 102u8, 103u8, 104u8, 105u8, 106u8, 107u8, 108u8, 109u8, 110u8, 111u8, 112u8, 113u8, 114u8, 115u8]
+
+    // The ledger window: first sequence is the current ledger
+    // plus one. Last sequence is four ledgers later.
+    let fls = (HookApi.ledger_seq() + 1).to_u64()
+    txn[15] = ((fls >> 24) & 255u64).to_u8()
+    txn[16] = ((fls >> 16) & 255u64).to_u8()
+    txn[17] = ((fls >> 8) & 255u64).to_u8()
+    txn[18] = (fls & 255u64).to_u8()
+    let lls = fls + 4u64
+    txn[21] = ((lls >> 24) & 255u64).to_u8()
+    txn[22] = ((lls >> 16) & 255u64).to_u8()
+    txn[23] = ((lls >> 8) & 255u64).to_u8()
+    txn[24] = (lls & 255u64).to_u8()
+
+    // The account field holds the hook account. The read from
+    // the incoming check already holds the bytes in mine.
+    let j: u64 = 0
+    while j < 20 {
+        txn[80 + j] = mine[j]
+        j = j + 1
+    }
+    // The destination field holds the tithe account.
+    let k: u64 = 0
+    while k < 20 {
+        txn[102 + k] = tbuf[k]
+        k = k + 1
+    }
+
+    // Step 3: write the EmitDetails field into its own buffer.
+    // The field is 116 bytes for a hook without a callback.
+    // Copy the field into the template tail.
+    let det = [0u8, 1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 9u8, 10u8, 11u8, 12u8, 13u8, 14u8, 15u8, 16u8, 17u8, 18u8, 19u8, 20u8, 21u8, 22u8, 23u8, 24u8, 25u8, 26u8, 27u8, 28u8, 29u8, 30u8, 31u8, 32u8, 33u8, 34u8, 35u8, 36u8, 37u8, 38u8, 39u8, 40u8, 41u8, 42u8, 43u8, 44u8, 45u8, 46u8, 47u8, 48u8, 49u8, 50u8, 51u8, 52u8, 53u8, 54u8, 55u8, 56u8, 57u8, 58u8, 59u8, 60u8, 61u8, 62u8, 63u8, 64u8, 65u8, 66u8, 67u8, 68u8, 69u8, 70u8, 71u8, 72u8, 73u8, 74u8, 75u8, 76u8, 77u8, 78u8, 79u8, 80u8, 81u8, 82u8, 83u8, 84u8, 85u8, 86u8, 87u8, 88u8, 89u8, 90u8, 91u8, 92u8, 93u8, 94u8, 95u8, 96u8, 97u8, 98u8, 99u8, 100u8, 101u8, 102u8, 103u8, 104u8, 105u8, 106u8, 107u8, 108u8, 109u8, 110u8, 111u8, 112u8, 113u8, 114u8, 115u8]
+    if HookApi.etxn_details(mut det) < 0 {
+        // "emit failed", code 10.
+        HookApi.accept([101u8, 109u8, 105u8, 116u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 10)
+        return 0
+    }
+    // The copy uses a stride of 37 through the 116 bytes.
+    // The stride and the length share no factor, so the walk
+    // visits every byte exactly once. A plain forward copy
+    // lowers to memory.copy. Hooks forbid bulk-memory
+    // instructions. The cookbook records the workaround.
+    let m: u64 = 0
+    while m < 116 {
+        let at = (m * 37u64) % 116u64
+        txn[122 + at] = det[at]
+        m = m + 1
+    }
+
+    // Step 4: price the template. Write the fee as a serialized
+    // native amount into the fee field at bytes 35 to 42.
+    let fee = HookApi.etxn_fee_base(txn)
+    if fee < 0 {
+        // "emit failed", code 10.
+        HookApi.accept([101u8, 109u8, 105u8, 116u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 10)
+        return 0
+    }
+    let fv = 4611686018427387904u64 + fee.to_u64()
+    txn[35] = ((fv >> 56) & 255u64).to_u8()
+    txn[36] = ((fv >> 48) & 255u64).to_u8()
+    txn[37] = ((fv >> 40) & 255u64).to_u8()
+    txn[38] = ((fv >> 32) & 255u64).to_u8()
+    txn[39] = ((fv >> 24) & 255u64).to_u8()
+    txn[40] = ((fv >> 16) & 255u64).to_u8()
+    txn[41] = ((fv >> 8) & 255u64).to_u8()
+    txn[42] = (fv & 255u64).to_u8()
+
+    // Step 5: emit. Success returns 32 and writes the hash.
+    let hash = [0u8; 32]
+    if HookApi.emit(mut hash, txn) != 32 {
+        // "emit failed", code 10.
+        HookApi.accept([101u8, 109u8, 105u8, 116u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 10)
+        return 0
+    }
+
+    // "tithe sent", code 0.
+    HookApi.accept([116u8, 105u8, 116u8, 104u8, 101u8, 32u8, 115u8, 101u8, 110u8, 116u8], 0)
+    0
+}

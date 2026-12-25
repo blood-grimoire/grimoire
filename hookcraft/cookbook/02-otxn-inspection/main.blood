@@ -1,0 +1,70 @@
+/// Cookbook chapter 2: otxn inspection with otxn_type and otxn_field.
+///
+/// The rule:
+/// - A non-Payment transaction accepts.
+/// - A Payment whose Destination field is the hook account accepts.
+/// - A Payment to any other destination rolls back.
+/// - A Payment with no readable Destination field rolls back.
+/// The chapter shows the read-and-compare pattern for account fields.
+namespace cb2
+
+/// The Hook API functions this module needs, declared by exact C symbol.
+/// The `_g` return type is i32. Every other function returns i64.
+extern service HookApi {
+    fn g(id: u32, maxiter: u32) -> i32 = "_g"
+    fn accept(msg: [u8], error_code: i64) -> i64 = "accept"
+    fn rollback(msg: [u8], error_code: i64) -> i64 = "rollback"
+    fn otxn_type() -> i64 = "otxn_type"
+    fn otxn_field(mut buf: [u8], field_id: u32) -> i64 = "otxn_field"
+    fn hook_account(mut buf: [u8]) -> i64 = "hook_account"
+}
+
+/// sfDestination: type code 8, field code 3, packed as (8 << 16) | 3.
+priv const SF_DESTINATION: u32 = 524291
+/// ttPAYMENT.
+priv const TT_PAYMENT: i64 = 0
+
+/// The Hook entry point.
+@export("hook")
+pub fn hook(reserved: u32) -> i64 needs { HookApi } {
+    HookApi.g(1, 1)
+
+    // A non-Payment transaction accepts at once.
+    if HookApi.otxn_type() != TT_PAYMENT {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // Read the destination field and the hook account. Both reads
+    // write a 20-byte account ID on success.
+    let dest = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let mine = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let dest_len = HookApi.otxn_field(mut dest, SF_DESTINATION)
+    if dest_len != 20 {
+        // "no destination", code 4.
+        HookApi.rollback([110u8, 111u8, 32u8, 100u8, 101u8, 115u8, 116u8, 105u8, 110u8, 97u8, 116u8, 105u8, 111u8, 110u8], 4)
+        return 0
+    }
+    let mine_len = HookApi.hook_account(mut mine)
+    if mine_len != 20 {
+        // "no destination", code 4. The hook cannot name itself.
+        HookApi.rollback([110u8, 111u8, 32u8, 100u8, 101u8, 115u8, 116u8, 105u8, 110u8, 97u8, 116u8, 105u8, 111u8, 110u8], 4)
+        return 0
+    }
+
+    // Equal bytes mean the payment names this account as destination.
+    let same = true
+    let i: u64 = 0
+    while i < 20 {
+        if dest[i] != mine[i] { same = false }
+        i = i + 1
+    }
+    if !same {
+        // "not for me", code 3.
+        HookApi.rollback([110u8, 111u8, 116u8, 32u8, 102u8, 111u8, 114u8, 32u8, 109u8, 101u8], 3)
+        return 0
+    }
+
+    HookApi.accept([111u8, 107u8], 0)
+    0
+}

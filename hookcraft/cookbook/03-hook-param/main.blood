@@ -1,0 +1,118 @@
+/// Cookbook chapter 3: hook_param, the install-time parameter.
+///
+/// The rule:
+/// - A non-Payment transaction accepts.
+/// - A Payment to another account accepts. The rule governs
+///   incoming payments only.
+/// - An incoming native Payment at or below the limit accepts.
+/// - An incoming native Payment above the limit rolls back.
+/// - A Payment whose amount is not native XAH rolls back.
+/// The limit comes from the HookParameter named LIMIT.
+/// The installer sets the parameter in the SetHook transaction.
+/// The parameter value is 8 bytes. The bytes hold the limit in drops
+/// as a plain big-endian integer. The installer and the hook must
+/// agree on the encoding. This chapter uses plain big-endian.
+/// A missing or short parameter falls back to 100 XAH.
+/// The fallback keeps the hook safe when no parameter is set.
+namespace cb3
+
+/// The Hook API functions this module needs, declared by exact C symbol.
+/// The `_g` return type is i32. Every other function returns i64.
+extern service HookApi {
+    fn g(id: u32, maxiter: u32) -> i32 = "_g"
+    fn accept(msg: [u8], error_code: i64) -> i64 = "accept"
+    fn rollback(msg: [u8], error_code: i64) -> i64 = "rollback"
+    fn otxn_type() -> i64 = "otxn_type"
+    fn otxn_field(mut buf: [u8], field_id: u32) -> i64 = "otxn_field"
+    fn hook_account(mut buf: [u8]) -> i64 = "hook_account"
+    fn hook_param(mut buf: [u8], name: [u8]) -> i64 = "hook_param"
+}
+
+/// sfAmount: type code 6, field code 1, packed as (6 << 16) | 1.
+priv const SF_AMOUNT: u32 = 393217
+/// sfDestination: type code 8, field code 3, packed as (8 << 16) | 3.
+priv const SF_DESTINATION: u32 = 524291
+/// The fallback limit: 100 XAH in drops.
+priv const DEFAULT_LIMIT_DROPS: u64 = 100000000
+/// ttPAYMENT.
+priv const TT_PAYMENT: i64 = 0
+
+/// The Hook entry point.
+@export("hook")
+pub fn hook(reserved: u32) -> i64 needs { HookApi } {
+    HookApi.g(1, 1)
+
+    // A non-Payment transaction accepts at once.
+    if HookApi.otxn_type() != TT_PAYMENT {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // Incoming check. The rule governs payments that name the hook
+    // account as destination. Any other payment accepts.
+    let dest = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let mine = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let dest_len = HookApi.otxn_field(mut dest, SF_DESTINATION)
+    let mine_len = HookApi.hook_account(mut mine)
+    if dest_len == 20 && mine_len == 20 {
+        let same = true
+        let i: u64 = 0
+        while i < 20 {
+            if dest[i] != mine[i] { same = false }
+            i = i + 1
+        }
+        if !same {
+            HookApi.accept([111u8, 107u8], 0)
+            return 0
+        }
+    }
+
+    // Read the limit from the install-time parameter named LIMIT.
+    // The name is the five ASCII bytes L, I, M, I, T.
+    // A return of 8 means the parameter holds a full limit value.
+    let pbuf = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let plen = HookApi.hook_param(mut pbuf, [76u8, 73u8, 77u8, 73u8, 84u8])
+    let limit: u64 = DEFAULT_LIMIT_DROPS
+    if plen == 8 {
+        // Plain big-endian decode. The parameter carries no flag
+        // bits. The installer wrote the raw drops value.
+        limit = (pbuf[0].to_u64() << 56)
+            | (pbuf[1].to_u64() << 48)
+            | (pbuf[2].to_u64() << 40)
+            | (pbuf[3].to_u64() << 32)
+            | (pbuf[4].to_u64() << 24)
+            | (pbuf[5].to_u64() << 16)
+            | (pbuf[6].to_u64() << 8)
+            | pbuf[7].to_u64()
+    }
+
+    // A native amount writes exactly 8 bytes. A return other than 8
+    // means the amount is not native XAH.
+    let amt = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let amt_len = HookApi.otxn_field(mut amt, SF_AMOUNT)
+    if amt_len != 8 {
+        // "not native XAH", code 2.
+        HookApi.rollback([110u8, 111u8, 116u8, 32u8, 110u8, 97u8, 116u8, 105u8, 118u8, 101u8, 32u8, 88u8, 65u8, 72u8], 2)
+        return 0
+    }
+
+    // The 8 bytes are big-endian. The top two bits are flags.
+    // The low 62 bits hold the drops value.
+    let drops = ((amt[0] & 63u8).to_u64() << 56)
+        | (amt[1].to_u64() << 48)
+        | (amt[2].to_u64() << 40)
+        | (amt[3].to_u64() << 32)
+        | (amt[4].to_u64() << 24)
+        | (amt[5].to_u64() << 16)
+        | (amt[6].to_u64() << 8)
+        | amt[7].to_u64()
+
+    if drops > limit {
+        // "over the blood limit", code 1.
+        HookApi.rollback([111u8, 118u8, 101u8, 114u8, 32u8, 116u8, 104u8, 101u8, 32u8, 98u8, 108u8, 111u8, 111u8, 100u8, 32u8, 108u8, 105u8, 109u8, 105u8, 116u8], 1)
+        return 0
+    }
+
+    HookApi.accept([111u8, 107u8], 0)
+    0
+}

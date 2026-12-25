@@ -1,0 +1,9 @@
+Package {
+    name: "hooks-cookbook-ch08"
+    version: "0.0.1"
+    entry: "cb8.hook"
+    ffi: Ffi {
+        symbols: ["_g", "accept", "rollback", "otxn_type", "otxn_field", "util_accid", "util_raddr", "hook"]
+        common: Link { ld_flags: ["--allow-undefined", "--export-memory"] }
+    }
+}

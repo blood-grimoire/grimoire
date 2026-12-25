@@ -1,0 +1,108 @@
+/// Cookbook chapter 4: hook state, the counter hook.
+///
+/// The rule:
+/// - A non-Payment transaction accepts. The counter does not move.
+/// - A Payment to another account accepts. The counter does not move.
+/// - An incoming Payment increments the counter in hook state.
+/// - The hook then accepts. The accept message reports the count.
+/// The counter lives under the state key CNT.
+/// The value is 8 bytes. The bytes hold the count as a plain
+/// big-endian integer. A missing key means the count is zero.
+/// A failed state write rolls the payment back.
+/// The accept message holds the text count= and one digit.
+/// The digit is the units digit of the count.
+/// The state read-back carries the full count. The message is a
+/// signal only. Chapter text in the cookbook states this limit.
+namespace cb4
+
+/// The Hook API functions this module needs, declared by exact C symbol.
+/// The `_g` return type is i32. Every other function returns i64.
+extern service HookApi {
+    fn g(id: u32, maxiter: u32) -> i32 = "_g"
+    fn accept(msg: [u8], error_code: i64) -> i64 = "accept"
+    fn rollback(msg: [u8], error_code: i64) -> i64 = "rollback"
+    fn otxn_type() -> i64 = "otxn_type"
+    fn otxn_field(mut buf: [u8], field_id: u32) -> i64 = "otxn_field"
+    fn hook_account(mut buf: [u8]) -> i64 = "hook_account"
+    fn read_state(mut buf: [u8], key: [u8]) -> i64 = "state"
+    fn state_set(data: [u8], key: [u8]) -> i64 = "state_set"
+}
+
+/// sfDestination: type code 8, field code 3, packed as (8 << 16) | 3.
+priv const SF_DESTINATION: u32 = 524291
+/// ttPAYMENT.
+priv const TT_PAYMENT: i64 = 0
+
+/// The Hook entry point.
+@export("hook")
+pub fn hook(reserved: u32) -> i64 needs { HookApi } {
+    HookApi.g(1, 1)
+
+    // A non-Payment transaction accepts at once.
+    if HookApi.otxn_type() != TT_PAYMENT {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // Incoming check. The counter counts payments that name the
+    // hook account as destination. Any other payment accepts.
+    let dest = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let mine = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let dest_len = HookApi.otxn_field(mut dest, SF_DESTINATION)
+    let mine_len = HookApi.hook_account(mut mine)
+    if dest_len == 20 && mine_len == 20 {
+        let same = true
+        let i: u64 = 0
+        while i < 20 {
+            if dest[i] != mine[i] { same = false }
+            i = i + 1
+        }
+        if !same {
+            HookApi.accept([111u8, 107u8], 0)
+            return 0
+        }
+    }
+
+    // Read the current count. The key is the three ASCII bytes
+    // C, N, T. A return of 8 means the key exists. A negative
+    // return means the key does not exist yet.
+    let cur = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let rlen = HookApi.read_state(mut cur, [67u8, 78u8, 84u8])
+    let count: u64 = 0
+    if rlen == 8 {
+        count = (cur[0].to_u64() << 56)
+            | (cur[1].to_u64() << 48)
+            | (cur[2].to_u64() << 40)
+            | (cur[3].to_u64() << 32)
+            | (cur[4].to_u64() << 24)
+            | (cur[5].to_u64() << 16)
+            | (cur[6].to_u64() << 8)
+            | cur[7].to_u64()
+    }
+    count = count + 1
+
+    // Write the new count back under the same key.
+    // The write must return 8. Any other return rolls back.
+    let out = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    out[0] = ((count >> 56) & 255u64).to_u8()
+    out[1] = ((count >> 48) & 255u64).to_u8()
+    out[2] = ((count >> 40) & 255u64).to_u8()
+    out[3] = ((count >> 32) & 255u64).to_u8()
+    out[4] = ((count >> 24) & 255u64).to_u8()
+    out[5] = ((count >> 16) & 255u64).to_u8()
+    out[6] = ((count >> 8) & 255u64).to_u8()
+    out[7] = (count & 255u64).to_u8()
+    let wlen = HookApi.state_set(out, [67u8, 78u8, 84u8])
+    if wlen != 8 {
+        // "state failed", code 6.
+        HookApi.rollback([115u8, 116u8, 97u8, 116u8, 101u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 6)
+        return 0
+    }
+
+    // The accept message reports the count. The text is count=
+    // plus the units digit of the count.
+    let msg = [99u8, 111u8, 117u8, 110u8, 116u8, 61u8, 48u8]
+    msg[6] = (48u64 + (count % 10u64)).to_u8()
+    HookApi.accept(msg, 0)
+    0
+}

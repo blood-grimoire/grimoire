@@ -1,0 +1,47 @@
+{
+ "chapter": "ch07-etxn-emit",
+ "network": "xahau-testnet",
+ "hooked": "rxygcmN4sY6MhZaKFDsSxEonL1LFpYR2c",
+ "payer": "rnn76Z5ZZ5uvejVuHFr6GTptan3BCD9z8t",
+ "tithe": "rq8a2HP3CY1MifHJWVmwgKdWfmC44yLbM",
+ "titheBalanceBeforeDrops": "1000000000",
+ "hookedBalanceBeforeDrops": "1020000000",
+ "installTx": "9608285C079A347A13B9C3DD1C82E3A19164E0546A881CCBB41F80DA03FED7D3",
+ "installResult": "tesSUCCESS",
+ "payment": {
+  "hash": "AC0E7E9BA6A4F73C79693DBB8DF676F8BDD08B3B9FBCE0E961D89EB2CD6F3AB9",
+  "result": "tesSUCCESS",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "tithe sent",
+    "HookStateChangeCount": 0,
+    "HookEmitCount": 1
+   }
+  ]
+ },
+ "titheBalanceAfterDrops": "1000000000",
+ "hookedBalanceAfterDrops": "1025000000",
+ "titheGainDrops": "0",
+ "titheAccountTx": [
+  {
+   "hash": "9AFCE8150C1B4C4322FABC4895143DE640FA187AA4E65DE29592D8154D1580CE",
+   "type": "Payment",
+   "account": "rDADDYfnLvVY9FBnS8zFXhwYFHPuU5q2Sk",
+   "amount": "1000000000",
+   "sequence": 37996
+  }
+ ],
+ "settled": {
+  "titheBalanceDrops": "1001000000",
+  "hookedBalanceDrops": "1023999990",
+  "titheGainFromFaucetBaseline": "1000000",
+  "emittedTx": {
+   "hash": "A4A3503A5E039D671B46D3927B7C0160E1D2885DD6C6B90D28D1F5C0F4836871",
+   "account": "rxygcmN4sY6MhZaKFDsSxEonL1LFpYR2c",
+   "amount": "1000000",
+   "sequence": 0,
+   "emitDetails": "present"
+  }
+ }
+}

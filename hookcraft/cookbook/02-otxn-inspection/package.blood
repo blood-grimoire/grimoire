@@ -1,0 +1,9 @@
+Package {
+    name: "hooks-cookbook-ch02"
+    version: "0.0.1"
+    entry: "cb2.hook"
+    ffi: Ffi {
+        symbols: ["_g", "accept", "rollback", "otxn_type", "otxn_field", "hook_account", "hook"]
+        common: Link { ld_flags: ["--allow-undefined", "--export-memory"] }
+    }
+}

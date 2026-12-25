@@ -1,0 +1,75 @@
+/// Cookbook chapter 6: hook_account and keylets.
+///
+/// The pattern runs on every firing:
+/// - The hook reads its own account ID with hook_account.
+/// - The hook builds the account keylet for that account ID
+///   with util_keylet.
+/// - The hook checks the keylet length and the keylet type
+///   prefix. A failed check rolls the transaction back.
+/// - A passed check accepts.
+/// A keylet is 34 bytes. The first two bytes hold the ledger
+/// entry type. The last 32 bytes hold the ledger index hash.
+/// The account keylet type value is 0x0061. The two bytes are
+/// therefore 0x00 and 0x61.
+/// The util_keylet function takes three input buffers.
+/// The account keylet uses only the first buffer.
+/// The C API passes zero-length buffers for the other two.
+/// Blood forbids zero-length arrays, so this chapter passes
+/// one-byte dummy buffers for the unused two.
+/// The host ignores the unused buffers for the account keylet.
+/// The cookbook records the friction in the chapter text.
+namespace cb6
+
+/// The Hook API functions this module needs, declared by exact C symbol.
+/// The `_g` return type is i32. Every other function returns i64.
+/// The util_keylet declaration takes a write buffer, the keylet
+/// type, and three read buffers. Each buffer lowers to a pointer
+/// and a length. The compiled type carries nine parameters.
+extern service HookApi {
+    fn g(id: u32, maxiter: u32) -> i32 = "_g"
+    fn accept(msg: [u8], error_code: i64) -> i64 = "accept"
+    fn rollback(msg: [u8], error_code: i64) -> i64 = "rollback"
+    fn hook_account(mut buf: [u8]) -> i64 = "hook_account"
+    fn util_keylet(mut out: [u8], keylet_type: u32, a: [u8], b: [u8], c: [u8]) -> i64 = "util_keylet"
+}
+
+/// The account keylet type: ltACCOUNT_ROOT, value 0x0061.
+priv const KEYLET_ACCOUNT: u32 = 97
+
+/// The Hook entry point.
+@export("hook")
+pub fn hook(reserved: u32) -> i64 needs { HookApi } {
+    HookApi.g(1, 1)
+
+    // Read the hook account. The read writes 20 bytes on success.
+    let mine = [0u8; 20]
+    let mine_len = HookApi.hook_account(mut mine)
+    if mine_len != 20 {
+        // "no account", code 8.
+        HookApi.rollback([110u8, 111u8, 32u8, 97u8, 99u8, 99u8, 111u8, 117u8, 110u8, 116u8], 8)
+        return 0
+    }
+
+    // Build the account keylet for the hook account.
+    // The write must return 34.
+    let kbuf = [0u8; 34]
+    let dummy = [0u8; 1]
+    let klen = HookApi.util_keylet(mut kbuf, KEYLET_ACCOUNT, mine, dummy, dummy)
+    if klen != 34 {
+        // "keylet failed", code 9.
+        HookApi.rollback([107u8, 101u8, 121u8, 108u8, 101u8, 116u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 9)
+        return 0
+    }
+
+    // The first two keylet bytes name the entry type.
+    // The account keylet carries 0x00 and 0x61.
+    if kbuf[0] != 0u8 || kbuf[1] != 97u8 {
+        // "keylet failed", code 9.
+        HookApi.rollback([107u8, 101u8, 121u8, 108u8, 101u8, 116u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 9)
+        return 0
+    }
+
+    // "keylet ok", code 0.
+    HookApi.accept([107u8, 101u8, 121u8, 108u8, 101u8, 116u8, 32u8, 111u8, 107u8], 0)
+    0
+}

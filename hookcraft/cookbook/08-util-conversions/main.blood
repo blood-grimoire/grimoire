@@ -1,0 +1,105 @@
+/// Cookbook chapter 8: util conversions, util_accid and util_raddr.
+///
+/// The rule:
+/// - A non-Payment transaction accepts.
+/// - A Payment from the one allowed sender accepts.
+/// - A Payment from any other sender rolls back.
+/// The allowed sender stands in the source as an r-address.
+/// The address is the S4 hooked account. The chapter uses the
+/// address as public test data. The address names a throwaway
+/// testnet account from log entry 0005.
+/// The util_accid function converts the r-address text into
+/// the 20-byte account ID. The hook compares the ID against
+/// the sender field of the transaction.
+/// The hook then converts the ID back into an r-address with
+/// util_raddr. The hook compares the text against the source
+/// text. A mismatch rolls back. The round trip proves both
+/// conversions agree inside one rule.
+namespace cb8
+
+/// The Hook API functions this module needs, declared by exact C symbol.
+/// The `_g` return type is i32. Every other function returns i64.
+extern service HookApi {
+    fn g(id: u32, maxiter: u32) -> i32 = "_g"
+    fn accept(msg: [u8], error_code: i64) -> i64 = "accept"
+    fn rollback(msg: [u8], error_code: i64) -> i64 = "rollback"
+    fn otxn_type() -> i64 = "otxn_type"
+    fn otxn_field(mut buf: [u8], field_id: u32) -> i64 = "otxn_field"
+    fn util_accid(mut out: [u8], raddr: [u8]) -> i64 = "util_accid"
+    fn util_raddr(mut out: [u8], accid: [u8]) -> i64 = "util_raddr"
+}
+
+/// sfAccount: type code 8, field code 1, packed as (8 << 16) | 1.
+priv const SF_ACCOUNT: u32 = 524289
+/// ttPAYMENT.
+priv const TT_PAYMENT: i64 = 0
+
+/// The Hook entry point.
+@export("hook")
+pub fn hook(reserved: u32) -> i64 needs { HookApi } {
+    HookApi.g(1, 1)
+
+    // A non-Payment transaction accepts at once.
+    if HookApi.otxn_type() != TT_PAYMENT {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // The allowed sender as r-address text: 34 ASCII bytes.
+    let allowed_text = [114u8, 69u8, 113u8, 71u8, 81u8, 110u8, 99u8, 52u8, 49u8, 68u8, 71u8, 120u8, 77u8, 118u8, 75u8, 105u8, 78u8, 70u8, 54u8, 81u8, 117u8, 104u8, 57u8, 111u8, 87u8, 75u8, 106u8, 102u8, 66u8, 75u8, 81u8, 116u8, 112u8, 115u8]
+
+    // Convert the text into a 20-byte account ID.
+    // The conversion must return 20.
+    let allowed = [0u8; 20]
+    let alen = HookApi.util_accid(mut allowed, allowed_text)
+    if alen != 20 {
+        // "bad address", code 11.
+        HookApi.rollback([98u8, 97u8, 100u8, 32u8, 97u8, 100u8, 100u8, 114u8, 101u8, 115u8, 115u8], 11)
+        return 0
+    }
+
+    // Read the sender field. Compare the bytes against the
+    // converted account ID.
+    let sender = [0u8; 20]
+    let slen = HookApi.otxn_field(mut sender, SF_ACCOUNT)
+    if slen != 20 {
+        // "wrong sender", code 12.
+        HookApi.rollback([119u8, 114u8, 111u8, 110u8, 103u8, 32u8, 115u8, 101u8, 110u8, 100u8, 101u8, 114u8], 12)
+        return 0
+    }
+    let same = true
+    let i: u64 = 0
+    while i < 20 {
+        if sender[i] != allowed[i] { same = false }
+        i = i + 1
+    }
+    if !same {
+        // "wrong sender", code 12.
+        HookApi.rollback([119u8, 114u8, 111u8, 110u8, 103u8, 32u8, 115u8, 101u8, 110u8, 100u8, 101u8, 114u8], 12)
+        return 0
+    }
+
+    // Round trip: convert the ID back to text. The text must
+    // match the source text byte for byte.
+    let back = [0u8; 49]
+    let blen = HookApi.util_raddr(mut back, allowed)
+    if blen != 34 {
+        // "roundtrip failed", code 13.
+        HookApi.rollback([114u8, 111u8, 117u8, 110u8, 100u8, 116u8, 114u8, 105u8, 112u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 13)
+        return 0
+    }
+    let rt = true
+    let j: u64 = 0
+    while j < 34 {
+        if back[j] != allowed_text[j] { rt = false }
+        j = j + 1
+    }
+    if !rt {
+        // "roundtrip failed", code 13.
+        HookApi.rollback([114u8, 111u8, 117u8, 110u8, 100u8, 116u8, 114u8, 105u8, 112u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 13)
+        return 0
+    }
+
+    HookApi.accept([111u8, 107u8], 0)
+    0
+}

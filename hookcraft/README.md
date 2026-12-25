@@ -19,12 +19,16 @@ This folder is the learning hub for that work. It holds research reports, audit 
 
 - `research/` holds full research reports.
 - `log/` holds numbered log entries. Each entry covers one stage or one lesson.
+- `cookbook/` holds the Hook API cookbook. One chapter covers one Hook API function family.
 
 ## Current state
 
 - Stage S0 is complete. The research report sits in `research/blood-hooks-feasibility.md`.
 - Stage S1 is complete. The verdict is a conditional go. Log entry 0002 holds the six answers.
-- Stage S2 waits for the word. S2 must inline the runtime calls, strip the allocator, and remove one `call_indirect`.
+- Stage S2 is complete. The BloodHook pipeline stands proven. Log entry 0003 holds the record.
+- Stage S3 is complete. A Blood Hook stands installed on the testnet. Log entry 0004 holds the record.
+- Stage S4 is complete. A Blood Hook with a rule decides on the testnet. Log entry 0005 holds the record.
+- The Hook API cookbook is complete. Eight chapters cover eight function families. Log entry 0006 holds the record.
 - The plan uses Xahau testnet only. The plan uses no keys. The plan sends no mainnet transaction.
 
 *Agents bound by Blood.*

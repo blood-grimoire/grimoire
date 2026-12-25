@@ -1,0 +1,9 @@
+Package {
+    name: "hooks-cookbook-ch06"
+    version: "0.0.1"
+    entry: "cb6.hook"
+    ffi: Ffi {
+        symbols: ["_g", "accept", "rollback", "hook_account", "util_keylet", "hook"]
+        common: Link { ld_flags: ["--allow-undefined", "--export-memory"] }
+    }
+}

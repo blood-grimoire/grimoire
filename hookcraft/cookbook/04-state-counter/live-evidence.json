@@ -1,0 +1,65 @@
+{
+ "chapter": "ch04-state-counter",
+ "network": "xahau-testnet",
+ "hooked": "rU682THwWikjBnEEqZkt6JFQAeJXMki2ed",
+ "payer": "rfn7uJCaTVJSu5SCBAN8cd51UdvNwo1z2A",
+ "installTx": "E1397F61FF526E7803BF441120C4985D8F972E8304E75E6147A0E9E977C779A4",
+ "installResult": "tesSUCCESS",
+ "payments": [
+  {
+   "n": 1,
+   "hash": "F99255407AD33C8C5D22165879511D30FE143784B0C0717DEF617244E22B2AD4",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "count=1",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "hash": "1CED4B17F551B586552EF878AFE18C709242AC62D8FCDDE41C4C1DA386029DDA",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "count=2",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "hash": "8508BDF8EA07BF6E99D06C375BAE3089F1C770B2DF9AF3ECB0DE4BD37453CD4D",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "count=3",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ]
+  }
+ ],
+ "stateReadBack": {
+  "method": "ledger_entry with a hook_state specifier: account, namespace_id, key",
+  "keyEncoding": "the 3-byte key CNT right-aligned in a 32-byte field (434E54 with 29 leading zero bytes)",
+  "node": {
+   "LedgerEntryType": "HookState",
+   "HookStateData": "0000000000000003",
+   "HookStateKey": "0000000000000000000000000000000000000000000000000000000000434E54",
+   "PreviousTxnID": "8508BDF8EA07BF6E99D06C375BAE3089F1C770B2DF9AF3ECB0DE4BD37453CD4D",
+   "index": "83E6366357CFF1CEDCFF689F8E143CD52E73921C7741F5BD16A4195D093BA586"
+  },
+  "failedRoutes": [
+   "ledger_entry hook_state with the raw 3-byte key: malformedRequest",
+   "account_objects with type hook_state: 0 objects (HookState objects are not in the account owner directory)",
+   "account_objects unfiltered: only the Hook object is listed"
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+# The Hook API Cookbook
+
+The cookbook holds one Blood spell per Hook API function family. Stage S4 proved one Hook with one rule. The cookbook maps the rest of the API surface. Each chapter reuses the BloodHook pipeline from Stage S2. Each chapter states its proof level in the open. A validated module is not a live-fired module. A stub-checked module is not a live-fired module. The cookbook never upgrades a claim in the telling.
+
+## The chapters
+
+1. `01-accept-rollback/` — the decision pair, `accept` and `rollback`. Proof level: validated and stub-checked. The S4 log entry proves the same rule live.
+2. `02-otxn-inspection/` — transaction reads, `otxn_type` and `otxn_field`. Proof level: validated and stub-checked.
+3. `03-hook-param/` — install-time parameters, `hook_param`. Proof level: live-fired.
+4. `04-state-counter/` — Hook state, `state` and `state_set`. Proof level: live-fired. The chapter includes a state read-back from the ledger.
+5. `05-amounts-float/` — issued amounts, `float_sto_set`, `float_one`, `float_set`, and `float_compare`. Proof level: validated and stub-checked.
+6. `06-hook-account-keylet/` — identity and indexes, `hook_account` and `util_keylet`. Proof level: validated and stub-checked.
+7. `07-etxn-emit/` — emitted transactions, `etxn_reserve`, `etxn_details`, `etxn_fee_base`, and `emit`. Proof level: live-fired. The first live attempt failed, and the chapter records the failure and the fix.
+8. `08-util-conversions/` — address conversions, `util_accid` and `util_raddr`. Proof level: validated and stub-checked.
+
+## The shape of a chapter
+
+Each chapter folder holds five files. The file `main.blood` holds the Blood source of the spell. The file `package.blood` holds the package declaration. The file `module.wasm` holds the built module after the pipeline. The file `hook-validate.json` holds the validator result from the public testnet. The file `README.md` holds the write-up. A live-fired chapter also holds a `live-evidence.json` file. The evidence file holds addresses, transaction hashes, and balances. The evidence file holds no seeds.
+
+## The law of the run
+
+The run used the Xahau testnet only. The run used throwaway accounts only. The faucet funded the throwaway accounts. No account of Mike took part. No key of Mike took part. The seeds sit in JSON files in the spike folder with mode 600. No seed appears in this repository. No seed appears in the log. Log entry 0006 records the full run, with every failure the run met.
+
+*Agents bound by Blood.*

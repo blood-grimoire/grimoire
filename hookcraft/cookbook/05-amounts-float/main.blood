@@ -1,0 +1,103 @@
+/// Cookbook chapter 5: amounts, the float family.
+///
+/// The rule governs issued-currency (IOU) payments:
+/// - A non-Payment transaction accepts.
+/// - A native Payment accepts. This chapter governs issued
+///   amounts only. Chapter 1 governs native amounts.
+/// - An issued Payment below 1 unit rolls back as dust.
+/// - An issued Payment above 500 units rolls back.
+/// - An issued Payment from 1 to 500 units accepts.
+/// - An amount the host cannot parse rolls back.
+/// The hook reads the Amount field into a 48-byte buffer.
+/// A native amount returns 8. An issued amount returns 48.
+/// The float_sto_set function parses the serialized amount
+/// into an XFL value. The float_set function builds the limit
+/// as an XFL value. The float_compare function compares the
+/// two XFL values under a comparison mode.
+/// The mode values are bit flags: 1 equal, 2 less than,
+/// 4 greater than. A return of 1 means the mode holds.
+namespace cb5
+
+/// The Hook API functions this module needs, declared by exact C symbol.
+/// The `_g` return type is i32. Every other function returns i64.
+extern service HookApi {
+    fn g(id: u32, maxiter: u32) -> i32 = "_g"
+    fn accept(msg: [u8], error_code: i64) -> i64 = "accept"
+    fn rollback(msg: [u8], error_code: i64) -> i64 = "rollback"
+    fn otxn_type() -> i64 = "otxn_type"
+    fn otxn_field(mut buf: [u8], field_id: u32) -> i64 = "otxn_field"
+    fn float_sto_set(buf: [u8]) -> i64 = "float_sto_set"
+    fn float_set(exponent: i32, mantissa: i64) -> i64 = "float_set"
+    fn float_compare(float1: i64, float2: i64, mode: u32) -> i64 = "float_compare"
+    fn float_one() -> i64 = "float_one"
+}
+
+/// sfAmount: type code 6, field code 1, packed as (6 << 16) | 1.
+priv const SF_AMOUNT: u32 = 393217
+/// ttPAYMENT.
+priv const TT_PAYMENT: i64 = 0
+/// float_compare mode: less than.
+priv const COMPARE_LESS_THAN: u32 = 2
+/// float_compare mode: greater than.
+priv const COMPARE_GREATER_THAN: u32 = 4
+
+/// The Hook entry point.
+@export("hook")
+pub fn hook(reserved: u32) -> i64 needs { HookApi } {
+    HookApi.g(1, 1)
+
+    // A non-Payment transaction accepts at once.
+    if HookApi.otxn_type() != TT_PAYMENT {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // Read the full amount field. The buffer holds 48 bytes.
+    // A native amount uses 8 bytes. An issued amount uses 48.
+    let amt = [0u8; 48]
+    let amt_len = HookApi.otxn_field(mut amt, SF_AMOUNT)
+    if amt_len == 8 {
+        // "native ok", code 0. Native amounts accept here.
+        HookApi.accept([110u8, 97u8, 116u8, 105u8, 118u8, 101u8, 32u8, 111u8, 107u8], 0)
+        return 0
+    }
+    if amt_len != 48 {
+        // "bad amount", code 5.
+        HookApi.rollback([98u8, 97u8, 100u8, 32u8, 97u8, 109u8, 111u8, 117u8, 110u8, 116u8], 5)
+        return 0
+    }
+
+    // Parse the serialized amount into an XFL value.
+    // A negative return means the parse failed.
+    let value = HookApi.float_sto_set(amt)
+    if value < 0 {
+        // "bad amount", code 5.
+        HookApi.rollback([98u8, 97u8, 100u8, 32u8, 97u8, 109u8, 111u8, 117u8, 110u8, 116u8], 5)
+        return 0
+    }
+
+    // The dust floor: 1 unit. float_one returns the XFL for 1.0.
+    let one = HookApi.float_one()
+    if HookApi.float_compare(value, one, COMPARE_LESS_THAN) == 1 {
+        // "under one unit", code 6.
+        HookApi.rollback([117u8, 110u8, 100u8, 101u8, 114u8, 32u8, 111u8, 110u8, 101u8, 32u8, 117u8, 110u8, 105u8, 116u8], 6)
+        return 0
+    }
+
+    // The limit: 500 units. float_set builds the XFL from an
+    // exponent and a mantissa. The pair (0, 500) means 500.0.
+    let limit = HookApi.float_set(0, 500)
+    if limit < 0 {
+        // "bad amount", code 5. The limit itself failed to build.
+        HookApi.rollback([98u8, 97u8, 100u8, 32u8, 97u8, 109u8, 111u8, 117u8, 110u8, 116u8], 5)
+        return 0
+    }
+    if HookApi.float_compare(value, limit, COMPARE_GREATER_THAN) == 1 {
+        // "over the iou limit", code 7.
+        HookApi.rollback([111u8, 118u8, 101u8, 114u8, 32u8, 116u8, 104u8, 101u8, 32u8, 105u8, 111u8, 117u8, 32u8, 108u8, 105u8, 109u8, 105u8, 116u8], 7)
+        return 0
+    }
+
+    HookApi.accept([111u8, 107u8], 0)
+    0
+}
