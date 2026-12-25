@@ -24,6 +24,12 @@ A spell is **CAST** when it is built and verified, **WRITTEN** when its design i
 - **What it does:** a detection sniffer. Fed content on stdin, it reports lines that smell like secrets — **line, kind, and column only, never the matched text**. Seven v1 detectors: `github_token`, `aws_access_key`, `private_key`, `slack_token`, `api_key_sk`, `jwt`, `credential_assignment`. Findings are heuristics, not verdicts.
 - **Receipts:** `blood check` ok, lint 0 findings, tests 5/5, planted-secret demo caught 5/5, independent Python cross-check agrees on clean and dirty files.
 
+### Bloodworms
+- **Repo:** [blood-grimoire/bloodworms](https://github.com/blood-grimoire/bloodworms)
+- **Capabilities:** every worm is `std.sys.Stdio` only — a worm can only chew what it is fed and report back; the compiler proves it.
+- **What it does:** many tiny jailed checkers under one host. The worm binary validates registry rows (`name,url,status`) with named failure reasons; the Python host shards rows across a swarm of worm processes, aggregates verdicts, and adds duplicate-name detection no single worm can see.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 3/3, demo registry caught 3 bad rows + 1 dupe, 2,000 rows across 8 worms in 0.07s, host cross-check agrees on all 2,000 rows.
+
 ## PROPOSED — named and mapped
 
 ### Blood Tap
@@ -43,9 +49,6 @@ AoE purge/transform: make everything in a set erupt at once — batch re-check, 
 
 ### Vampiric Blood
 Surge mode: a temporary capacity boost under load, time-boxed, that ends on schedule whether the load does or not.
-
-### Bloodworms
-Spawn many tiny jailed checker processes off a host tool; they crawl a dataset, nibble at rows, and feed results back to the host. First imagined work: validating link/registry rows at native speed under a Python orchestrator.
 
 ### Dancing Rune Weapon
 Shadow twin: a second process that mimics the first one's actions for verification and replay — the sim-vs-verifier pattern, worn as a spell.
@@ -68,7 +71,7 @@ The failsafe at the threshold: below a declared line, damage counts less — a d
 
 1. **Mark of Blood** — ✅ cast 2026-12-25.
 2. **Scent of Blood** — ✅ cast 2026-12-25.
-3. **Bloodworms** — next; the first multi-process spell.
+3. **Bloodworms** — ✅ cast 2026-12-25, the first multi-process spell.
 4. The rest, as the work calls for them.
 
 ## Not in this book

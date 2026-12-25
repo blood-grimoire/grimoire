@@ -60,9 +60,12 @@
     },
     {
       "name": "bloodworms",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/bloodworms",
-      "summary": "Tiny jailed checker processes feeding results back to a host."
+      "summary": "Swarm of tiny jailed row-checkers under a Python host: per-row verdicts plus duplicate detection.",
+      "capabilities": [
+        "std.sys.Stdio"
+      ]
     },
     {
       "name": "dancing-rune-weapon",
