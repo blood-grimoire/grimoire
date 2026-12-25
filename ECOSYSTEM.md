@@ -24,3 +24,12 @@ The court surveyed the public Blood ecosystem on 2026-12-25. The full survey sit
 - One manifest convention exists. HOL defines a `blood-resource.json` file per repo. A registry ingests the file. The court `spell.yaml` can mirror the convention. The mirror lets the ecosystem discovery machinery ingest the Grimoire.
 - The Grimoire is invisible to the ecosystem today. The Grimoire appears in no awesome list. The Grimoire publishes no `blood-resource.json`. The gap is discoverability, not substance.
 - No other project publishes a capability-jailed tool catalogue. No other project works on Blood to Xahau Hooks. Hookcraft stands alone in its lane.
+
+## 2026-12-25 — Firecrawl Local, rebuilt in Blood
+
+- Source: an X post by @max_kelly, 2026-12-23. The main chat mined the post and the repo on 2026-12-25. Full notes sit in `research/firecrawl-blood-notes.md`.
+- Repo: `kllymx/firecrawl-blood`. The tool is `fcb`. License: AGPL-3.0. Stars at mining time: 164.
+- The tool rewrites four Firecrawl Local commands in Blood. The codebase is the largest tested Blood codebase the court has found. The codebase serves as a study reference for HTTP fetch and HTML cleaning in Blood.
+- One open question matters to the court. The binaries bundle an `http` package with an Anomaly credit. The court stdlib survey found no HTTP client in the standard library. The location of the package is unknown.
+- The benchmarks carry the scope in the open. On saved pages the tool beats the Rust original by a wide margin. On live pages the Rust tool wins by a small margin. The README states the limit in plain words.
+- The caveats stand in the notes file. The cloud fallback stands on by default. Any court trial turns the fallback off. No trial ran.
