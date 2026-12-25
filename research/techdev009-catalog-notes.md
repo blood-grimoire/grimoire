@@ -17,6 +17,8 @@ Zero entries match blood-grimoire, build-on-blood, or terramike across all 1,335
 
 The fix is prepared and waits for the word from Mike: add the `blood-lang` topic to the Grimoire spell repos, the book, and build-on-blood/bloodline. The next daily sync picks the repos up. No PR. No outreach. Topic edits are repo writes, and repo writes wait for the word.
 
+**Update, 2026-12-25:** Mike gave the word the same day. All 44 blood-grimoire org repos now carry the `blood-lang` topic (44 tagged, 0 already tagged, 0 failed; existing topics preserved). The next daily sync at 06:00 UTC picks the court up. The build-on-blood/bloodline tag stands outside the order Mike gave — that repo lives in Zee's org; the tag is a word for that house, not this one.
+
 The curated and featured tiers are a separate door: human review through an issue submission.
 
 ## The comparison
@@ -73,4 +75,4 @@ The curated and featured tiers are a separate door: human review through an issu
 
 ## The court position
 
-The catalog is the ecosystem map of record for now. The court sends no outreach. The court edits no topics. The court installs nothing. The blood-lang tagging decision belongs to Mike.
+The catalog is the ecosystem map of record for now. The court sends no outreach. The court installs nothing. The tagging decision came from Mike on 2026-12-25 and stands executed for the blood-grimoire org.
