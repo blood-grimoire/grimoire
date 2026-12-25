@@ -2,6 +2,10 @@
 
 This page interviews the castle. It lists each part of a learning hub. It marks each part as present, partial, or missing. It gives each missing part a priority and a cost.
 
+## The name of the court
+
+The court and its apprentices carry one public name. The name is **sanguinerians**. A new sanguinerian starts as an apprentice. The book, the log, and the hub exist to teach that apprentice the craft.
+
 ## Present today
 
 - The book itself. `GRIMOIRE.md` lists 30 spells with status and receipts.

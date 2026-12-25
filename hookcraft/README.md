@@ -2,7 +2,7 @@
 
 Hookcraft is the court work on one question. Can a person write a Xahau Hook in the Blood language?
 
-This folder is the learning hub for that work. It holds research reports, audit notes, and a numbered log. The log records failures and fixes. A reader must find what failed, why it failed, and what fixed it. The court hides no failure here.
+This folder is the learning hub for that work. It holds research reports, audit notes, and a numbered log. The log records failures and fixes. A reader must find what failed, why it failed, and what fixed it. The court hides no failure here. The log teaches sanguinerians who arrive later.
 
 ## Rules for entries
 
