@@ -25,3 +25,9 @@ Browser frontends stay in TypeScript and xrpl.js. Protocol limits stand unchange
 ## The offers
 
 Three offers close the review: design a flagship demo (an autonomous capability-jailed treasury agent that proves a prompt-injected model still cannot steal keys or bypass spending caps); write a Why xrpl.blood pitch for the README or community posts; map which remaining Grimoire spells pair best with blood-xrpl for an end-to-end agent workflow.
+
+## Rulings (Mike, 2026-12-25: "go with your leans, green light")
+
+1. **The demo concept stands inscribed into the Blood Covenant record.** When Covenant's substrate stands built, the flagship demonstration is the treasury agent under mandate: a prompt-injected model, live, still unable to steal keys or move past its caps. The inscription is the whole of the current act. The demo builds with Covenant, not before.
+2. **The three offers stand declined.** Demo build, README pitch, spell mapping: ideas enter as evidence, hands stay ours. Public pitch copy is Mike's voice or nobody's.
+3. **Two calibrations stand noted.** The review's proof language runs stronger than a pre-alpha language with upstream-acknowledged checker gaps earns; court phrasing stays compiler-enforced jail, declared versus enforced. The Hooks bucket omits the BloodHook pipeline; raw Blood wasm is not Hook-ready, and the pipeline is the bridge.
