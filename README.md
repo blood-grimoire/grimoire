@@ -19,6 +19,7 @@ Look closely at the cover. The veins form a heart. That's the whole idea: good g
 | Mark of Blood | `blood-grimoire/mark-of-blood` | ✅ Cast — provenance stamper, verified |
 | Scent of Blood | `blood-grimoire/scent-of-blood` | ✅ Cast — detection sniffer, verified |
 | Bloodworms | `blood-grimoire/bloodworms` | ✅ Cast — swarm row-checkers, verified |
+| Blood Strike | `blood-grimoire/blood-strike` | ✅ Cast — core kernel, verified |
 
 ## What's here
 

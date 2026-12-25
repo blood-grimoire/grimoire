@@ -30,9 +30,10 @@
     },
     {
       "name": "blood-strike",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-strike",
-      "summary": "The core compute kernel pattern."
+      "summary": "The core kernel: fold + mix as Blood functions, a C ABI library, and a one-pass stream CLI.",
+      "capabilities": []
     },
     {
       "name": "heart-strike",

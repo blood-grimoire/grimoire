@@ -30,13 +30,16 @@ A spell is **CAST** when it is built and verified, **WRITTEN** when its design i
 - **What it does:** many tiny jailed checkers under one host. The worm binary validates registry rows (`name,url,status`) with named failure reasons; the Python host shards rows across a swarm of worm processes, aggregates verdicts, and adds duplicate-name detection no single worm can see.
 - **Receipts:** `blood check` ok, lint 0 findings, tests 3/3, demo registry caught 3 bad rows + 1 dupe, 2,000 rows across 8 worms in 0.07s, host cross-check agrees on all 2,000 rows.
 
+### Blood Strike
+- **Repo:** [blood-grimoire/blood-strike](https://github.com/blood-grimoire/blood-strike)
+- **Capabilities:** none — the kernel declares no services at all.
+- **What it does:** the core kernel. Two pure functions — fold (the same heartbeat as Mark of Blood's checksum) and mix (SplitMix64 finalizer) — shipped as Blood functions, as a C ABI shared library for any language, and as a Stdio CLI striking integer streams in one pass.
+- **Receipts:** check ok, lint 0 findings, tests 3/3, 1,000,000 integers struck in 0.061s with output matching an independent implementation exactly, 1,000 random ctypes fold+mix pairs in agreement.
+
 ## PROPOSED — named and mapped
 
 ### Blood Tap
 Conversion: wake a spent resource and convert it into a universal one — format, token, and cache conversion utilities.
-
-### Blood Strike
-The core kernel: a spell's main compute function, the standard strike everything else is measured against.
 
 ### Heart Strike
 The cleaving strike: a kernel that processes a record and its linked neighbor together — paired records, linked accounts, joined rows.
