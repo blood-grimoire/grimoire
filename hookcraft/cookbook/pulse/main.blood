@@ -1,0 +1,333 @@
+/// Backlog build 2: the Oracle Keeper, working name the Pulse.
+///
+/// The rule set validates a price intake on the oracle account.
+/// - An incoming transaction that is not a Payment accepts.
+/// - A Payment that names another account as destination accepts.
+///   The Hook governs payments that arrive at the oracle account.
+/// - A Payment to the oracle account without the update mark
+///   accepts as an ordinary payment. The Hook does not touch the
+///   price state. The mark is DestinationTag 1. An amount alone
+///   cannot carry intent. Every payment carries an amount. The tag
+///   is the door that marks an update.
+/// - A marked Payment is a price update attempt. The sender must
+///   equal the UPD parameter, a 20-byte account ID. Any other
+///   sender rolls back with "not the keeper".
+/// - The price rides in the payment Amount. The amount must be
+///   native. The drops value is the price in micro-units. The
+///   encoding is the identity: price_micro equals drops. The
+///   payment amount is dust. The dust stays on the oracle account.
+/// - The price must stand inside the sanity bounds. The MIN and
+///   MAX parameters hold the bounds in micro-units, plain
+///   big-endian. A price outside the bounds rolls back.
+/// - The price must stand within a max change per update. The BPS
+///   parameter holds the limit in basis points of the last price.
+///   A larger jump rolls back. The first update after install
+///   accepts any in-bounds price. No last price stands yet.
+/// - An accepted update writes three state entries. PRICE holds
+///   the price in micro-units. LTIME holds the ledger last time at
+///   the update. UPDN holds the count of accepted updates. Each
+///   value is 8 bytes, plain big-endian.
+/// Parameter fallbacks: a missing or short MIN reads as 1. A
+/// missing or short MAX reads as 1000000000000000 micro-units. A
+/// missing or short BPS reads as 5000, a 50 percent jump limit.
+/// A BPS value above 10000 reads as 10000. The jump rule never
+/// allows a move larger than the last price itself. The fallbacks
+/// are policy choices of this chapter. The chapter states them in
+/// the open.
+namespace pulse
+
+/// The Hook API functions this module needs, declared by exact C symbol.
+/// The `_g` return type is i32. Every other function returns i64.
+extern service HookApi {
+    fn g(id: u32, maxiter: u32) -> i32 = "_g"
+    fn accept(msg: [u8], error_code: i64) -> i64 = "accept"
+    fn rollback(msg: [u8], error_code: i64) -> i64 = "rollback"
+    fn otxn_type() -> i64 = "otxn_type"
+    fn otxn_field(mut buf: [u8], field_id: u32) -> i64 = "otxn_field"
+    fn hook_account(mut buf: [u8]) -> i64 = "hook_account"
+    fn hook_param(mut buf: [u8], name: [u8]) -> i64 = "hook_param"
+    fn read_state(mut buf: [u8], key: [u8]) -> i64 = "state"
+    fn state_set(data: [u8], key: [u8]) -> i64 = "state_set"
+    fn ledger_last_time() -> i64 = "ledger_last_time"
+}
+
+/// sfAccount: type code 8, field code 1, packed as (8 << 16) | 1.
+priv const SF_ACCOUNT: u32 = 524289
+/// sfAmount: type code 6, field code 1, packed as (6 << 16) | 1.
+priv const SF_AMOUNT: u32 = 393217
+/// sfDestination: type code 8, field code 3, packed as (8 << 16) | 3.
+priv const SF_DESTINATION: u32 = 524291
+/// sfDestinationTag: type code 2, field code 14, packed as (2 << 16) | 14.
+priv const SF_DESTINATION_TAG: u32 = 131086
+/// ttPAYMENT.
+priv const TT_PAYMENT: i64 = 0
+/// The update mark. A Payment to the oracle account with this
+/// DestinationTag is a price update attempt.
+priv const UPDATE_TAG: u64 = 1
+/// The fallback lower bound: 1 micro-unit.
+priv const DEFAULT_MIN_MICRO: u64 = 1
+/// The fallback upper bound: 1000000000000000 micro-units.
+priv const DEFAULT_MAX_MICRO: u64 = 1000000000000000
+/// The fallback jump limit: 5000 basis points, 50 percent.
+priv const DEFAULT_BPS: u64 = 5000
+/// The jump limit cap: 10000 basis points, 100 percent.
+priv const MAX_BPS: u64 = 10000
+
+/// The Hook entry point.
+@export("hook")
+pub fn hook(reserved: u32) -> i64 needs { HookApi } {
+    HookApi.g(1, 1)
+
+    // Scope. A transaction that is not a Payment accepts at once.
+    if HookApi.otxn_type() != TT_PAYMENT {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // Arrival. The Hook governs payments that name the hook
+    // account as destination. Any other payment accepts.
+    let dest = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let mine = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let dest_len = HookApi.otxn_field(mut dest, SF_DESTINATION)
+    let mine_len = HookApi.hook_account(mut mine)
+    if dest_len != 20 || mine_len != 20 {
+        // "account read failed", code 5. A keeper that cannot tell
+        // where a payment lands fails closed.
+        HookApi.rollback([97u8, 99u8, 99u8, 111u8, 117u8, 110u8, 116u8, 32u8, 114u8, 101u8, 97u8, 100u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 5)
+        return 0
+    }
+    let arrived = true
+    let i: u64 = 0
+    while i < 20 {
+        if dest[i] != mine[i] { arrived = false }
+        i = i + 1
+    }
+    if !arrived {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // The update mark. A DestinationTag read of 4 bytes holds the
+    // tag value. Any other read means no tag stands on the payment.
+    // An unmarked payment is ordinary money. The Hook accepts the
+    // payment and does not touch the price state.
+    let tbuf = [0u8, 0u8, 0u8, 0u8]
+    let tlen = HookApi.otxn_field(mut tbuf, SF_DESTINATION_TAG)
+    let marked = false
+    if tlen == 4 {
+        let tag = (tbuf[0].to_u64() << 24)
+            | (tbuf[1].to_u64() << 16)
+            | (tbuf[2].to_u64() << 8)
+            | tbuf[3].to_u64()
+        if tag == UPDATE_TAG { marked = true }
+    }
+    if !marked {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // The keeper check. The UPD parameter holds the one authorized
+    // updater account ID, 20 bytes. The sender is the transaction
+    // Account field. A marked payment from any other sender rolls
+    // back. A missing or short UPD parameter means no keeper
+    // stands, and every marked payment rolls back.
+    let sender = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let slen = HookApi.otxn_field(mut sender, SF_ACCOUNT)
+    let ubuf = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let ulen = HookApi.hook_param(mut ubuf, [85u8, 80u8, 68u8])
+    let keeper = false
+    if slen == 20 && ulen == 20 {
+        keeper = true
+        let j: u64 = 0
+        while j < 20 {
+            if sender[j] != ubuf[j] { keeper = false }
+            j = j + 1
+        }
+    }
+    if !keeper {
+        // "not the keeper", code 1.
+        HookApi.rollback([110u8, 111u8, 116u8, 32u8, 116u8, 104u8, 101u8, 32u8, 107u8, 101u8, 101u8, 112u8, 101u8, 114u8], 1)
+        return 0
+    }
+
+    // The price. A native amount writes exactly 8 bytes. A return
+    // other than 8 means the amount is not native XAH. A marked
+    // payment with an issued amount is a malformed update. The
+    // keeper fails closed.
+    let amt = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let amt_len = HookApi.otxn_field(mut amt, SF_AMOUNT)
+    if amt_len != 8 {
+        // "not native XAH", code 2.
+        HookApi.rollback([110u8, 111u8, 116u8, 32u8, 110u8, 97u8, 116u8, 105u8, 118u8, 101u8, 32u8, 88u8, 65u8, 72u8], 2)
+        return 0
+    }
+
+    // The 8 bytes are big-endian. The top two bits are flags.
+    // The low 62 bits hold the drops value. The drops value is the
+    // price in micro-units.
+    let price = ((amt[0] & 63u8).to_u64() << 56)
+        | (amt[1].to_u64() << 48)
+        | (amt[2].to_u64() << 40)
+        | (amt[3].to_u64() << 32)
+        | (amt[4].to_u64() << 24)
+        | (amt[5].to_u64() << 16)
+        | (amt[6].to_u64() << 8)
+        | amt[7].to_u64()
+
+    // The sanity bounds. The MIN and MAX parameters hold the
+    // bounds in micro-units, plain big-endian. A missing or short
+    // parameter falls back to the chapter defaults.
+    let mnbuf = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let mnlen = HookApi.hook_param(mut mnbuf, [77u8, 73u8, 78u8])
+    let minp: u64 = DEFAULT_MIN_MICRO
+    if mnlen == 8 {
+        minp = (mnbuf[0].to_u64() << 56)
+            | (mnbuf[1].to_u64() << 48)
+            | (mnbuf[2].to_u64() << 40)
+            | (mnbuf[3].to_u64() << 32)
+            | (mnbuf[4].to_u64() << 24)
+            | (mnbuf[5].to_u64() << 16)
+            | (mnbuf[6].to_u64() << 8)
+            | mnbuf[7].to_u64()
+    }
+    let mxbuf = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let mxlen = HookApi.hook_param(mut mxbuf, [77u8, 65u8, 88u8])
+    let maxp: u64 = DEFAULT_MAX_MICRO
+    if mxlen == 8 {
+        maxp = (mxbuf[0].to_u64() << 56)
+            | (mxbuf[1].to_u64() << 48)
+            | (mxbuf[2].to_u64() << 40)
+            | (mxbuf[3].to_u64() << 32)
+            | (mxbuf[4].to_u64() << 24)
+            | (mxbuf[5].to_u64() << 16)
+            | (mxbuf[6].to_u64() << 8)
+            | mxbuf[7].to_u64()
+    }
+    if price < minp || price > maxp {
+        // "price out of bounds", code 3.
+        HookApi.rollback([112u8, 114u8, 105u8, 99u8, 101u8, 32u8, 111u8, 117u8, 116u8, 32u8, 111u8, 102u8, 32u8, 98u8, 111u8, 117u8, 110u8, 100u8, 115u8], 3)
+        return 0
+    }
+
+    // The last price and the update count. A missing PRICE key
+    // means no update has landed yet. The first update accepts any
+    // in-bounds price. A missing UPDN key reads as zero.
+    let lbuf = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let llen = HookApi.read_state(mut lbuf, [80u8, 82u8, 73u8, 67u8, 69u8])
+    let has_last = llen == 8
+    let last: u64 = 0
+    if has_last {
+        last = (lbuf[0].to_u64() << 56)
+            | (lbuf[1].to_u64() << 48)
+            | (lbuf[2].to_u64() << 40)
+            | (lbuf[3].to_u64() << 32)
+            | (lbuf[4].to_u64() << 24)
+            | (lbuf[5].to_u64() << 16)
+            | (lbuf[6].to_u64() << 8)
+            | lbuf[7].to_u64()
+    }
+    let cbuf = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let clen = HookApi.read_state(mut cbuf, [85u8, 80u8, 68u8, 78u8])
+    let count: u64 = 0
+    if clen == 8 {
+        count = (cbuf[0].to_u64() << 56)
+            | (cbuf[1].to_u64() << 48)
+            | (cbuf[2].to_u64() << 40)
+            | (cbuf[3].to_u64() << 32)
+            | (cbuf[4].to_u64() << 24)
+            | (cbuf[5].to_u64() << 16)
+            | (cbuf[6].to_u64() << 8)
+            | cbuf[7].to_u64()
+    }
+
+    // The jump rule. The BPS parameter holds the max change per
+    // update in basis points of the last price. The allowed jump
+    // is last times bps over 10000. The division runs first, in
+    // two parts, so no product overflows.
+    if has_last {
+        let bbuf = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+        let blen = HookApi.hook_param(mut bbuf, [66u8, 80u8, 83u8])
+        let bps: u64 = DEFAULT_BPS
+        if blen == 8 {
+            bps = (bbuf[0].to_u64() << 56)
+                | (bbuf[1].to_u64() << 48)
+                | (bbuf[2].to_u64() << 40)
+                | (bbuf[3].to_u64() << 32)
+                | (bbuf[4].to_u64() << 24)
+                | (bbuf[5].to_u64() << 16)
+                | (bbuf[6].to_u64() << 8)
+                | bbuf[7].to_u64()
+        }
+        if bps > MAX_BPS { bps = MAX_BPS }
+        let diff: u64 = 0
+        if price > last { diff = price - last }
+        if last > price { diff = last - price }
+        let allowed = (last / 10000u64) * bps + ((last % 10000u64) * bps) / 10000u64
+        if diff > allowed {
+            // "price jump too large", code 4.
+            HookApi.rollback([112u8, 114u8, 105u8, 99u8, 101u8, 32u8, 106u8, 117u8, 109u8, 112u8, 32u8, 116u8, 111u8, 111u8, 32u8, 108u8, 97u8, 114u8, 103u8, 101u8], 4)
+            return 0
+        }
+    }
+
+    // The update stands inside every rule. Write the price, the
+    // ledger time, and the new count. A failed write rolls the
+    // update back. A rolled-back transaction discards its state
+    // writes, so the state only ever holds accepted updates.
+    let now = HookApi.ledger_last_time()
+    if now < 0 {
+        // "no ledger time", code 7.
+        HookApi.rollback([110u8, 111u8, 32u8, 108u8, 101u8, 100u8, 103u8, 101u8, 114u8, 32u8, 116u8, 105u8, 109u8, 101u8], 7)
+        return 0
+    }
+    let nowu = now.to_u64()
+    let pout = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    pout[0] = ((price >> 56) & 255u64).to_u8()
+    pout[1] = ((price >> 48) & 255u64).to_u8()
+    pout[2] = ((price >> 40) & 255u64).to_u8()
+    pout[3] = ((price >> 32) & 255u64).to_u8()
+    pout[4] = ((price >> 24) & 255u64).to_u8()
+    pout[5] = ((price >> 16) & 255u64).to_u8()
+    pout[6] = ((price >> 8) & 255u64).to_u8()
+    pout[7] = (price & 255u64).to_u8()
+    let w1 = HookApi.state_set(pout, [80u8, 82u8, 73u8, 67u8, 69u8])
+    if w1 != 8 {
+        // "state failed", code 6.
+        HookApi.rollback([115u8, 116u8, 97u8, 116u8, 101u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 6)
+        return 0
+    }
+    let tout = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    tout[0] = ((nowu >> 56) & 255u64).to_u8()
+    tout[1] = ((nowu >> 48) & 255u64).to_u8()
+    tout[2] = ((nowu >> 40) & 255u64).to_u8()
+    tout[3] = ((nowu >> 32) & 255u64).to_u8()
+    tout[4] = ((nowu >> 24) & 255u64).to_u8()
+    tout[5] = ((nowu >> 16) & 255u64).to_u8()
+    tout[6] = ((nowu >> 8) & 255u64).to_u8()
+    tout[7] = (nowu & 255u64).to_u8()
+    let w2 = HookApi.state_set(tout, [76u8, 84u8, 73u8, 77u8, 69u8])
+    if w2 != 8 {
+        // "state failed", code 6.
+        HookApi.rollback([115u8, 116u8, 97u8, 116u8, 101u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 6)
+        return 0
+    }
+    let new_count = count + 1u64
+    let cout = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    cout[0] = ((new_count >> 56) & 255u64).to_u8()
+    cout[1] = ((new_count >> 48) & 255u64).to_u8()
+    cout[2] = ((new_count >> 40) & 255u64).to_u8()
+    cout[3] = ((new_count >> 32) & 255u64).to_u8()
+    cout[4] = ((new_count >> 24) & 255u64).to_u8()
+    cout[5] = ((new_count >> 16) & 255u64).to_u8()
+    cout[6] = ((new_count >> 8) & 255u64).to_u8()
+    cout[7] = (new_count & 255u64).to_u8()
+    let w3 = HookApi.state_set(cout, [85u8, 80u8, 68u8, 78u8])
+    if w3 != 8 {
+        // "state failed", code 6.
+        HookApi.rollback([115u8, 116u8, 97u8, 116u8, 101u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 6)
+        return 0
+    }
+
+    HookApi.accept([111u8, 107u8], 0)
+    0
+}

@@ -1,0 +1,226 @@
+{
+ "chapter": "pulse-the-oracle-keeper",
+ "network": "xahau-testnet",
+ "oracle": "rJDxdW4oex8KsgPbb3bBSd9XwYWGrCCAJR",
+ "updater": "rBzGmJLwp6igacbANsyXEG7V9c82fsPNmR",
+ "stranger": "rE7pqnwvaFMMDtzNrTA83JXzSXNGvtFgWF",
+ "parameters": {
+  "UPD": "788620687B502E3781731A3BD7B66707FD1D0B35",
+  "MIN": "1000000 micro-units",
+  "MAX": "10000000 micro-units",
+  "BPS": "1000 basis points (10 percent)",
+  "encoding": "price in micro-units equals the payment amount in drops",
+  "updateMark": "DestinationTag 1"
+ },
+ "install": {
+  "hash": "28B18257009F7C6287A3CF7C134EC9E07EC99FAB1CDB39630820A39711A01E1D",
+  "result": "tesSUCCESS",
+  "executions": []
+ },
+ "payments": [
+  {
+   "label": "a-first-update-2500000",
+   "from": "rBzGmJLwp6igacbANsyXEG7V9c82fsPNmR",
+   "drops": "2500000",
+   "tagged": true,
+   "hash": "37C105D0F0FD90C1B695FC64802C93BD68ADF5B86FC1B7F6CC6EBABAF3CC2AE5",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 2,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "b-in-band-update-2600000",
+   "from": "rBzGmJLwp6igacbANsyXEG7V9c82fsPNmR",
+   "drops": "2600000",
+   "tagged": true,
+   "hash": "6EC3E5826A94B0734BD7A4FFC7C08E6B329B6D23116D5F69F6FCF29B3B6FB541",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 4,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "c-stranger-update-attempt-2600000",
+   "from": "rE7pqnwvaFMMDtzNrTA83JXzSXNGvtFgWF",
+   "drops": "2600000",
+   "tagged": true,
+   "hash": "7E9B3671AFB6D4C3F79A174DD5A82276F151A7964941AE21911135B7FC0C75FD",
+   "result": "tecHOOK_REJECTED",
+   "executions": [
+    {
+     "HookReturnCode": "1",
+     "HookReturnString": "not the keeper",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "d-over-max-update-20000000",
+   "from": "rBzGmJLwp6igacbANsyXEG7V9c82fsPNmR",
+   "drops": "20000000",
+   "tagged": true,
+   "hash": "B730F655F87C8FFBCB447FCEF0F50D6E97A9D59D37EF4313D09F77F35BFB2DB9",
+   "result": "tecHOOK_REJECTED",
+   "executions": [
+    {
+     "HookReturnCode": "3",
+     "HookReturnString": "price out of bounds",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "e-over-jump-update-3000000",
+   "from": "rBzGmJLwp6igacbANsyXEG7V9c82fsPNmR",
+   "drops": "3000000",
+   "tagged": true,
+   "hash": "F9DD667426FB39B7031ABDC3B67A82FE0A8765D5538BC6EE6842BC1C7A870521",
+   "result": "tecHOOK_REJECTED",
+   "executions": [
+    {
+     "HookReturnCode": "4",
+     "HookReturnString": "price jump too large",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "g-stranger-plain-payment-1000000",
+   "from": "rE7pqnwvaFMMDtzNrTA83JXzSXNGvtFgWF",
+   "drops": "1000000",
+   "tagged": false,
+   "hash": "E3FC86A5F372FE9AB53AB931C0BF374F1E7BF1313CAEE32307CDA37EE1AEDCDE",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  }
+ ],
+ "readBackAfterA": {
+  "account": "rJDxdW4oex8KsgPbb3bBSd9XwYWGrCCAJR",
+  "namespace": "DD3A53817945ECAFD78A2BA6EB90D4B3A71F57BEABBA0984C2E92A375C154451",
+  "PRICE": {
+   "index": "4A22C30703E3332EA4F94F971EC4C7AF77593E470FAFECB21A39AD6C7EA75F71",
+   "HookStateData": "00000000002625A0",
+   "value": 2500000,
+   "PreviousTxnID": "37C105D0F0FD90C1B695FC64802C93BD68ADF5B86FC1B7F6CC6EBABAF3CC2AE5"
+  },
+  "LTIME": {
+   "index": "1BF5303C6F22299254FCAF21156C1E2457E2995FA31FE071C3562BDDFC619DC5",
+   "HookStateData": "0000000032C1969B",
+   "value": 851547803,
+   "PreviousTxnID": "37C105D0F0FD90C1B695FC64802C93BD68ADF5B86FC1B7F6CC6EBABAF3CC2AE5"
+  },
+  "UPDN": {
+   "index": "08DB6F05F903D9909CC79F95C070D1D321940DAF155A66564E2AF8ADD543A571",
+   "HookStateData": "0000000000000001",
+   "value": 1,
+   "PreviousTxnID": "37C105D0F0FD90C1B695FC64802C93BD68ADF5B86FC1B7F6CC6EBABAF3CC2AE5"
+  },
+  "priceMicro": 2500000,
+  "priceUnits": "2.500000",
+  "ledgerTime": 851547803,
+  "ledgerTimeISO": "2026-12-25T21:03:23.000Z",
+  "updateCount": 1
+ },
+ "readBackAfterB": {
+  "account": "rJDxdW4oex8KsgPbb3bBSd9XwYWGrCCAJR",
+  "namespace": "DD3A53817945ECAFD78A2BA6EB90D4B3A71F57BEABBA0984C2E92A375C154451",
+  "PRICE": {
+   "index": "4A22C30703E3332EA4F94F971EC4C7AF77593E470FAFECB21A39AD6C7EA75F71",
+   "HookStateData": "000000000027AC40",
+   "value": 2600000,
+   "PreviousTxnID": "6EC3E5826A94B0734BD7A4FFC7C08E6B329B6D23116D5F69F6FCF29B3B6FB541"
+  },
+  "LTIME": {
+   "index": "1BF5303C6F22299254FCAF21156C1E2457E2995FA31FE071C3562BDDFC619DC5",
+   "HookStateData": "0000000032C196A3",
+   "value": 851547811,
+   "PreviousTxnID": "6EC3E5826A94B0734BD7A4FFC7C08E6B329B6D23116D5F69F6FCF29B3B6FB541"
+  },
+  "UPDN": {
+   "index": "08DB6F05F903D9909CC79F95C070D1D321940DAF155A66564E2AF8ADD543A571",
+   "HookStateData": "0000000000000002",
+   "value": 2,
+   "PreviousTxnID": "6EC3E5826A94B0734BD7A4FFC7C08E6B329B6D23116D5F69F6FCF29B3B6FB541"
+  },
+  "priceMicro": 2600000,
+  "priceUnits": "2.600000",
+  "ledgerTime": 851547811,
+  "ledgerTimeISO": "2026-12-25T21:03:31.000Z",
+  "updateCount": 2
+ },
+ "readBackAfterC": {
+  "account": "rJDxdW4oex8KsgPbb3bBSd9XwYWGrCCAJR",
+  "namespace": "DD3A53817945ECAFD78A2BA6EB90D4B3A71F57BEABBA0984C2E92A375C154451",
+  "PRICE": {
+   "index": "4A22C30703E3332EA4F94F971EC4C7AF77593E470FAFECB21A39AD6C7EA75F71",
+   "HookStateData": "000000000027AC40",
+   "value": 2600000,
+   "PreviousTxnID": "6EC3E5826A94B0734BD7A4FFC7C08E6B329B6D23116D5F69F6FCF29B3B6FB541"
+  },
+  "LTIME": {
+   "index": "1BF5303C6F22299254FCAF21156C1E2457E2995FA31FE071C3562BDDFC619DC5",
+   "HookStateData": "0000000032C196A3",
+   "value": 851547811,
+   "PreviousTxnID": "6EC3E5826A94B0734BD7A4FFC7C08E6B329B6D23116D5F69F6FCF29B3B6FB541"
+  },
+  "UPDN": {
+   "index": "08DB6F05F903D9909CC79F95C070D1D321940DAF155A66564E2AF8ADD543A571",
+   "HookStateData": "0000000000000002",
+   "value": 2,
+   "PreviousTxnID": "6EC3E5826A94B0734BD7A4FFC7C08E6B329B6D23116D5F69F6FCF29B3B6FB541"
+  },
+  "priceMicro": 2600000,
+  "priceUnits": "2.600000",
+  "ledgerTime": 851547811,
+  "ledgerTimeISO": "2026-12-25T21:03:31.000Z",
+  "updateCount": 2
+ },
+ "finalReadBack": {
+  "account": "rJDxdW4oex8KsgPbb3bBSd9XwYWGrCCAJR",
+  "namespace": "DD3A53817945ECAFD78A2BA6EB90D4B3A71F57BEABBA0984C2E92A375C154451",
+  "PRICE": {
+   "index": "4A22C30703E3332EA4F94F971EC4C7AF77593E470FAFECB21A39AD6C7EA75F71",
+   "HookStateData": "000000000027AC40",
+   "value": 2600000,
+   "PreviousTxnID": "6EC3E5826A94B0734BD7A4FFC7C08E6B329B6D23116D5F69F6FCF29B3B6FB541"
+  },
+  "LTIME": {
+   "index": "1BF5303C6F22299254FCAF21156C1E2457E2995FA31FE071C3562BDDFC619DC5",
+   "HookStateData": "0000000032C196A3",
+   "value": 851547811,
+   "PreviousTxnID": "6EC3E5826A94B0734BD7A4FFC7C08E6B329B6D23116D5F69F6FCF29B3B6FB541"
+  },
+  "UPDN": {
+   "index": "08DB6F05F903D9909CC79F95C070D1D321940DAF155A66564E2AF8ADD543A571",
+   "HookStateData": "0000000000000002",
+   "value": 2,
+   "PreviousTxnID": "6EC3E5826A94B0734BD7A4FFC7C08E6B329B6D23116D5F69F6FCF29B3B6FB541"
+  },
+  "priceMicro": 2600000,
+  "priceUnits": "2.600000",
+  "ledgerTime": 851547811,
+  "ledgerTimeISO": "2026-12-25T21:03:31.000Z",
+  "updateCount": 2
+ }
+}

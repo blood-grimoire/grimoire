@@ -20,6 +20,7 @@ A Hook runs only when a transaction touches the account. A Hook has no timer. A 
 - Function: one authorized updater account sends the price in a transaction. The Hook checks the sender, checks the price against sanity bounds and a max change per update, and writes price plus ledger time to Hook state. Any website reads the state through the node API.
 - Why second: the oracle feeds the Cage and the Offer Guard below. The website read is off-chain and free. The Hook guarantees only authorized, in-bounds updates ever land.
 - Proof: an update from the updater lands. An update from a stranger rolls back. An out-of-bounds jump rolls back. The state read returns the stored price and time.
+- Status: BUILT 2026-12-25, working name the Pulse. Proof level: live-fired. The chapter stands at `hookcraft/cookbook/pulse/`. Log entry 0008 records the build and the live fire. The update door carries a mark: DestinationTag 1 marks an update attempt, and an unmarked payment accepts as ordinary money. The chapter states the mark choice, the BPS cap at 10000, and the first-update trust in the open.
 
 ### 3. The Splitter — shares on receipt
 

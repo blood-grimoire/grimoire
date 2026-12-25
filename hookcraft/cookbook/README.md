@@ -16,6 +16,7 @@ The cookbook holds one Blood spell per Hook API function family. Stage S4 proved
 ## Beyond the eight
 
 - `ribcage/` — the Cage, backlog build 1. A guard Hook over outgoing transactions: a per-transaction maximum, a destination allowlist, a daily cap in state, and a kill switch, all set by parameters. Proof level: live-fired. Log entry 0007 records the build.
+- `pulse/` — the Oracle Keeper, backlog build 2. A validated price intake: one authorized updater posts a price in a marked payment, the Hook checks the sender, the sanity bounds, and a max change per update, and writes price, ledger time, and update count to state for any website to read. The chapter holds the reader script. Proof level: live-fired. Log entry 0008 records the build.
 
 ## The shape of a chapter
 
