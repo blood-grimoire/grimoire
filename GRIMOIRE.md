@@ -60,10 +60,13 @@ A spell is **CAST** when it is built and verified, **WRITTEN** when its design i
 - **What it does:** the batch purge — a whole set of lines boiled under one declaration: trim, squeeze, lower, upper, purge, dedupe, sort, applied in the order named (order is proven to matter). Unknown ops refuse the whole boil.
 - **Receipts:** check ok, lint 0 findings, tests 4/4, 60 randomized boils matching an independent implementation exactly.
 
-## PROPOSED — named and mapped
-
 ### Blood Presence
-The runtime stance: the mode a tool runs in, declared as its presence — its capability set, stated up front and worn openly.
+- **Repo:** [blood-grimoire/blood-presence](https://github.com/blood-grimoire/blood-presence)
+- **Capabilities:** `std.sys.Stdio` only — it practices what it reads.
+- **What it does:** the stance, read aloud. Scans a Blood program's source and renders its presence card: the services it may touch, its class (pure/stdio/io/open), law flags for the exfiltration shapes (net_with_fs, net_with_env), and a digest fingerprint of the stance. Run over the whole court, all nine cast spells stand in one presence — Host,Stdio, one shared digest, all clean.
+- **Receipts:** check ok, lint 0 findings, tests 4/4, court scan 9/9 with the cross-check in agreement on every card.
+
+## PROPOSED — named and mapped
 
 ### Dancing Rune Weapon
 Shadow twin: a second process that mimics the first one's actions for verification and replay — the sim-vs-verifier pattern, worn as a spell.

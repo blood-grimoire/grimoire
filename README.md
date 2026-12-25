@@ -24,6 +24,7 @@ Look closely at the cover. The veins form a heart. That's the whole idea: good g
 | Blood Tap | `blood-grimoire/blood-tap` | ✅ Cast — conversion tap, verified |
 | Vampiric Blood | `blood-grimoire/vampiric-blood` | ✅ Cast — surge governor, verified |
 | Blood Boil | `blood-grimoire/blood-boil` | ✅ Cast — batch purge, verified |
+| Blood Presence | `blood-grimoire/blood-presence` | ✅ Cast — stance reader, verified |
 
 ## What's here
 

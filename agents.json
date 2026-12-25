@@ -47,9 +47,12 @@
     },
     {
       "name": "blood-presence",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-presence",
-      "summary": "Runtime stance: a tool's declared capability set, worn openly."
+      "summary": "The stance reader: renders any Blood program\u2019s presence card \u2014 services, class, law flags, stance digest.",
+      "capabilities": [
+        "std.sys.Stdio"
+      ]
     },
     {
       "name": "blood-boil",
