@@ -1,0 +1,10 @@
+{
+  "name": "blood-grimoire",
+  "org": "https://github.com/blood-grimoire",
+  "language": "Blood (https://github.com/anomalyco/blood)",
+  "law": "laboratory only: no keys, no payments, no production, no real secrets",
+  "spells": [
+    {"name": "mark-of-blood", "status": "cast", "repo": "https://github.com/blood-grimoire/mark-of-blood", "capabilities": ["std.sys.Stdio"], "summary": "Provenance stamper. FNV-1a 64 checksum mark, not a cryptographic signature."},
+    {"name": "scent-of-blood", "status": "written-uncast", "repo": null, "summary": "Detection sniffer concept. Not yet built."}
+  ]
+}

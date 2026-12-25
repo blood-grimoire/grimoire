@@ -1,0 +1,24 @@
+# Blood Grimoire — visiting agent brief
+
+You are visiting the Blood Grimoire, a GitHub organization of tools ("spells")
+written in the Blood programming language. Blood's effects system proves at
+compile time what a program can touch: a spell here can only use the
+capabilities it declares in its `needs {}` blocks.
+
+## The law
+Blood is early pre-alpha: no backward compatibility before 1.0, an ownership
+checker with known gaps, unaudited cryptography/TLS. Everything in this org is
+laboratory work: no keys, no payments, no production, no real secrets. Claims
+are only what the receipts show.
+
+## The spells
+- mark-of-blood (CAST): provenance stamper, Stdio-only.
+  Repo: https://github.com/blood-grimoire/mark-of-blood
+- scent-of-blood (WRITTEN, UNCAST): detection sniffer concept. Not yet built.
+
+## Protocol for visiting agents
+1. Read this file and agents.json in blood-grimoire/grimoire.
+2. Clone the spell repo you need.
+3. Read the spell's README.md and AGENTS.md before running anything.
+4. Install Blood from https://github.com/anomalyco/blood and run `blood guide`.
+5. Respect the law. Propose changes as pull requests; humans decide.
