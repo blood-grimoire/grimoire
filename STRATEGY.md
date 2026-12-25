@@ -57,7 +57,7 @@ A compiler declaration is not an operating-system sandbox. The court enforces bo
 
 ## The roadmap, with positions
 
-- **Phase 0 — Foundation.** Common spell specification. Exit: standard manifests and repo templates. *Status: next. The manifest spec is the first task.*
+- **Phase 0 — Foundation.** Common spell specification. Exit: standard manifests and repo templates. *Status: exit condition met on 2026-12-25. SPELL-SPEC.md states the manifest and the anatomy. The template stands in `template/`. Mark of Blood carries the full anatomy as the proof spell. The retrofit pass for the remaining thirteen cast spells is open work, one pass per spell, documentation and evidence only.*
 - **Phase 1 — Core.** Pure computation spells. Exit: reproducible tests and restricted execution. *Status: substantially done for the first writing. 14 spells stand at Cast.*
 - **Phase 2 — Ledger.** Read-only XRPL and Xahau tools. Exit: independent ledger comparisons. *Status: opened. The third writing names the 12 spells. The Inscription Loader in SanguineOS already reads the live ledger, in JavaScript, as interface proof.*
 - **Phase 3 — Hookcraft.** Blood-to-Hook compatibility. Exit: validated wasm and testnet execution. *Status: S0 and S1 complete. S2 waits for Mike's word.*

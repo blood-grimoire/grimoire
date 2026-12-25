@@ -1,0 +1,23 @@
+name: <slug>
+version: 0.1.0
+status: proposed
+purpose: <one sentence>
+capabilities: []
+prohibited:
+  - network
+  - filesystem
+  - environment
+  - signing
+  - transaction_submission
+deterministic: true
+inputs: {}
+outputs: {}
+limits:
+  input_bytes: 0
+  execution_ms: 0
+verification:
+  unit_tests: { required: true, result: pending }
+  negative_tests: { required: true, result: pending }
+  property_tests: { required: false, result: pending }
+  independent_implementation: { required: true, result: pending }
+  independent_review: { required: true, result: pending }
