@@ -234,3 +234,72 @@ Named on 2026-12-25 from SOL's strategic review, as the court looked at the ledg
 - Repo: https://github.com/blood-grimoire/blood-oracle
 - What it would do: Return normalized ledger observations with provenance attached.
 
+On 2026-12-25 the court adopted SOL's Communion proposal and inscribed sixteen more spells in this writing: eight for XRPL, eight for Xahau. Same law: read-only by design. The spell computes and validates. The spell never signs, never submits.
+
+**XRPL — the Communion expansion**
+
+### Blood Holdings
+- Repo: https://github.com/blood-grimoire/blood-holdings
+- What it would do: Read the objects an account owns on the ledger — offers, escrows, checks, and more — and return them in a normalized shape with provenance. The XRPL `account_objects` read.
+
+### Blood Chronicle
+- Repo: https://github.com/blood-grimoire/blood-chronicle
+- What it would do: Read an account's transaction history and return it in a stable, normalized shape with provenance. The XRPL `account_tx` read.
+
+### Blood Market
+- Repo: https://github.com/blood-grimoire/blood-market
+- What it would do: Read the offers standing on a ledger order book and return them in a normalized shape with provenance. The XRPL `book_offers` read.
+
+### Blood Flow
+- Repo: https://github.com/blood-grimoire/blood-flow
+- What it would do: Read an automated market maker's state — its pools, liquidity, and trading fee — and return it in a normalized shape. The XRPL `amm_info` read.
+
+### Blood Height
+- Repo: https://github.com/blood-grimoire/blood-height
+- What it would do: Read a ledger's header facts — index, hash, close time, and totals — and return them in a normalized shape. The XRPL `ledger` read.
+
+### Blood Toll
+- Repo: https://github.com/blood-grimoire/blood-toll
+- What it would do: Read the network's current fee levels and return them in a normalized shape. The XRPL `fee` read.
+
+### Blood Beacon
+- Repo: https://github.com/blood-grimoire/blood-beacon
+- What it would do: Read a server's state — validated ledger, load factor, and network facts — and return it in a normalized shape. The XRPL `server_info` read.
+
+### Blood Consensus
+- Repo: https://github.com/blood-grimoire/blood-consensus
+- What it would do: Read the network's validator list, where the server supports it, and return it in a normalized shape. The XRPL `validators` read.
+
+**Xahau — the Communion expansion**
+
+### Blood Hookscan
+- Repo: https://github.com/blood-grimoire/blood-hookscan
+- What it would do: Inspect the Hooks installed on an account and return them in a normalized shape.
+
+### Blood Imprint
+- Repo: https://github.com/blood-grimoire/blood-imprint
+- What it would do: Compare HookHash values against expected values and report where they match and where they differ.
+
+### Blood Memory
+- Repo: https://github.com/blood-grimoire/blood-memory
+- What it would do: Inspect Hook state entries and return their keys and values in a normalized shape.
+
+### Blood Emission
+- Repo: https://github.com/blood-grimoire/blood-emission
+- What it would do: Inspect the transactions a Hook emitted and return their facts in a stable shape.
+
+### Blood Reward
+- Repo: https://github.com/blood-grimoire/blood-reward
+- What it would do: Evaluate Balance Reward eligibility from ledger facts. The spell reports; it never claims.
+
+### Blood Sentinel
+- Repo: https://github.com/blood-grimoire/blood-sentinel
+- What it would do: Evaluate expected Hook observation windows: when a Hook should have fired, and whether the ledger shows that it did.
+
+### Blood Forge
+- Repo: https://github.com/blood-grimoire/blood-forge
+- What it would do: Request Hook validation from an authorized node and report the verdict. The spell asks; it never installs.
+
+### Blood Lineage
+- Repo: https://github.com/blood-grimoire/blood-lineage
+- What it would do: Trace Hook installation and replacement history on an account from ledger records, in order.
