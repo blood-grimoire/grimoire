@@ -110,9 +110,12 @@
     },
     {
       "name": "hysteria",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/hysteria",
-      "summary": "Overclock with a hard, pre-declared budget."
+      "summary": "Overclock with a hard budget: frenzy buys speed with blood, and the break is final.",
+      "capabilities": [
+        "std.sys.Stdio"
+      ]
     },
     {
       "name": "will-of-the-necropolis",

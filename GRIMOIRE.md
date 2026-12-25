@@ -84,10 +84,13 @@ A spell is **CAST** when it is built and verified, **WRITTEN** when its design i
 - **What it does:** the heavy self-heal — damage-scaled triage for text: every line scored (control bytes, carriage returns, trailing whitespace, duplicates, blanks), mended under the threshold, quarantined and named above it. The heal scales with the damage.
 - **Receipts:** check ok, lint 0 findings, tests 3/3, 60 randomized triages matching an independent implementation exactly.
 
-## PROPOSED — named and mapped
-
 ### Hysteria
-Overclock with a cost: burst mode that trades a hard, pre-declared budget for speed, and stops when the budget is spent.
+- **Repo:** [blood-grimoire/hysteria](https://github.com/blood-grimoire/hysteria)
+- **Capabilities:** `std.sys.Stdio` only.
+- **What it does:** overclock with a cost — frenzy levels multiply speed while bleeding a hard, pre-declared health budget; when the next job's price exceeds what remains, the frenzy breaks and the rest run at base speed. No silent overruns.
+- **Receipts:** check ok, lint 0 findings, tests 3/3, 50 randomized frenzies matching an independent implementation exactly.
+
+## PROPOSED — named and mapped
 
 ### Will of the Necropolis
 The failsafe at the threshold: below a declared line, damage counts less — a degraded-mode guard that keeps a tool standing when it would otherwise fall.

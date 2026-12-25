@@ -28,6 +28,7 @@ Look closely at the cover. The veins form a heart. That's the whole idea: good g
 | Dancing Rune Weapon | `blood-grimoire/dancing-rune-weapon` | ✅ Cast — shadow twin, verified |
 | Rune Tap | `blood-grimoire/rune-tap` | ✅ Cast — light self-heal, verified |
 | Death Strike | `blood-grimoire/death-strike` | ✅ Cast — heavy self-heal, verified |
+| Hysteria | `blood-grimoire/hysteria` | ✅ Cast — budgeted overclock, verified |
 
 ## What's here
 
