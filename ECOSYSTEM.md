@@ -88,3 +88,11 @@ The rest sits with the maintainers: reviews, matrix runs, and scans.
 - The Book of Blood is an independent community guide: 16 chapters that teach the language. Live examples run in the page as Blood WebAssembly modules with zero host imports. JavaScript only draws the result. The court notes the pattern for the game build: a zero-import core is the cleanest guest.
 - A second guide exists: Blood: The Complete Guide, a free PDF of 198 pages, examples tested on Blood 0.0.19.
 - The distinction stands in the notes. The rivals are textbooks. The Grimoire is a spellbook: working programs, cast and cross-checked, one living on a ledger. No collision. The gravity helps every book in the room.
+
+## 2026-12-25 — flow-lab: the smallest Blood wasm core on record
+
+- Source: a first-hand read in the main chat, 2026-12-25. Full notes sit in `research/flow-lab-notes.md`.
+- Repo: `savasturkoglu1/flow-lab`. A particle flow-field simulator. The Blood core compiles to wasm32 with SIMD and holds zero host imports at 10.8 KB. A JavaScript host feeds buffers and draws.
+- The verification mirrors the court law: a bit-exact JavaScript scalar mirror, and a headless smoke script that checks the ABI, the imports, and the parity.
+- The bench: near 4 times the mirror speed, 300,000 particles at 60 frames per second, scope stated by the author.
+- The hard limit: the repo holds no license file. The court learns the technique. The court copies no code. The Defense builder holds the repo as a studied reference under that rule.
