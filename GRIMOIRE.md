@@ -63,8 +63,8 @@ A spell is **CAST** when it is built and verified, **WRITTEN** when its design i
 ### Blood Presence
 - **Repo:** [blood-grimoire/blood-presence](https://github.com/blood-grimoire/blood-presence)
 - **Capabilities:** `std.sys.Stdio` only — it practices what it reads.
-- **What it does:** the stance, read aloud. Scans a Blood program's source and renders its presence card: the services it may touch, its class (pure/stdio/io/open), law flags for the exfiltration shapes (net_with_fs, net_with_env), and a digest fingerprint of the stance. Run over the whole court, all nine cast spells stand in one presence — Host,Stdio, one shared digest, all clean.
-- **Receipts:** check ok, lint 0 findings, tests 4/4, court scan 9/9 with the cross-check in agreement on every card.
+- **What it does:** the stance, read aloud. Scans a Blood program's source and renders its presence card: the services it may touch, its class (pure/stdio/io/open), law flags for the exfiltration shapes (net_with_fs, net_with_env), and a digest fingerprint of the stance. Run over the whole court, all nine cast spells stand in one presence — Host,Stdio, one shared digest, all clean. The scan ran on 2026-12-25, while the first writing still stood at nine cast spells. The scan stands in this entry as a historical reading. The book holds 22 cast spells today, and no fresh court scan stands in this entry.
+- **Receipts:** check ok, lint 0 findings, tests 4/4, court scan 9/9 on the day the scan ran, with the cross-check in agreement on every card.
 
 ### Dancing Rune Weapon
 - **Repo:** [blood-grimoire/dancing-rune-weapon](https://github.com/blood-grimoire/dancing-rune-weapon)
@@ -93,12 +93,12 @@ A spell is **CAST** when it is built and verified, **WRITTEN** when its design i
 ### Will of the Necropolis
 - **Repo:** [blood-grimoire/will-of-the-necropolis](https://github.com/blood-grimoire/will-of-the-necropolis)
 - **Capabilities:** `std.sys.Stdio` only.
-- **What it does:** the failsafe at the threshold — a degraded-mode guard. Health above the floor: fallback orders for the fallen only. At or below the floor: last stand, fallbacks and hold orders for everything. A fallen probe with no declared fallback is a named breach. The fourteenth spell; the book is complete.
+- **What it does:** the failsafe at the threshold — a degraded-mode guard. Health above the floor: fallback orders for the fallen only. At or below the floor: last stand, fallbacks and hold orders for everything. A fallen probe with no declared fallback is a named breach. The fourteenth spell; the first writing is complete.
 - **Receipts:** check ok, lint 0 findings, tests 4/4, 50 randomized stands matching an independent implementation exactly, exit codes included.
 
 ## The book is complete
 
-All fourteen spells are cast and verified. The chapters below this line are closed.
+All fourteen spells of the first writing are cast and verified. This line closes the first writing only. The chapters below this line are closed. The writings after the first stand open below, and the book as a whole stands open.
 
 
 ---

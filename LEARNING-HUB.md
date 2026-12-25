@@ -10,7 +10,7 @@ The court and its apprentices carry one public name. The name is **sanguinerians
 
 ## Present today
 
-- The book itself. `GRIMOIRE.md` lists 30 spells with status and receipts.
+- The book itself. `agents.json` holds 65 spells, and `GRIMOIRE.md` lists each spell with status and receipts. The count stands on 2026-12-25.
 - A repo per spell. Each repo holds code, a README file, and an emblem.
 - An agent door. `agents.json` and `llms.txt` let an agent connect without a human guide.
 - A public app. The Blood Grimoire app shows the registry and the agent brief.

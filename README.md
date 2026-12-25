@@ -16,6 +16,8 @@ Look closely at the cover. The veins form a heart. That's the whole idea: good g
 
 **Each spell gets its own repo.** This repo is the book itself: the index, the law, and the founding receipts.
 
+The table below holds the first writing only. The fourteen founding spells stand in the table.
+
 | Spell | Repo | State |
 |---|---|---|
 | Mark of Blood | `blood-grimoire/mark-of-blood` | ✅ Cast — provenance stamper, verified |
@@ -32,6 +34,8 @@ Look closely at the cover. The veins form a heart. That's the whole idea: good g
 | Death Strike | `blood-grimoire/death-strike` | ✅ Cast — heavy self-heal, verified |
 | Hysteria | `blood-grimoire/hysteria` | ✅ Cast — budgeted overclock, verified |
 | Will of the Necropolis | `blood-grimoire/will-of-the-necropolis` | ✅ Cast — degraded-mode guard, verified |
+
+The full census stands in `GRIMOIRE.md` and `agents.json`. The census holds 65 spells. 22 spells stand cast across three writings. The count stands on 2026-12-25.
 
 ## What's here
 
