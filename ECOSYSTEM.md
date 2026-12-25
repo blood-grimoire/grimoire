@@ -126,3 +126,9 @@ The rest sits with the maintainers: reviews, matrix runs, and scans.
 - Source: a scan in the main chat, 2026-12-25, across the full TechDev009 dataset of 1,335 repos. Full notes sit in `research/crypto-scan-2026-12-25.md`.
 - The genuine crypto set in Blood counts seven projects: an Ekubo DEX indexer, a local EVM indexer, an embeddable EVM, a Plutus Core VM, a Solana PDA accelerator, a learning-grade Solana token transfer, and a game engine with a state channel. Each is infrastructure or experiment. None is application-layer. The star ceiling is 12.
 - Zero hits for XRPL, XRP, or Xahau stand in the map, besides the court. Hookcraft is the only ledger-native application work the map shows. The campaign copy rule stands in the notes: "in the ecosystem's own map, we found…" — the dataset is the receipt.
+
+## 2026-12-25 — clot: an agent camera, and an MCP cage worth copying
+
+- Source: a first-hand read in the main chat, 2026-12-25. Full notes sit in `research/clot-notes.md`. The court downloaded nothing and installed nothing.
+- clot (isthisben, MIT, created 2026-12-25) is a 350 KB native macOS screen recorder that is also an MCP server, written in Blood with an Objective-C session layer. An agent calls record_demo and receives a local MP4. The keeper for the court is the MCP scoping design: scope bound at launch by allow flags, no full inventory from an unscoped server, one-take approvals inside a five-minute window, confined output, no overwrites. The design is doctrine input for the Grimoire MCP spellbook.
+- The tool is macOS-only and cannot run in the court stack today. The note files the tool as useful-later, for the Santa Box. A map gap also stands on record: clot carries the bloodlang topic, not blood-lang, so the TechDev009 discovery likely misses the repo.
