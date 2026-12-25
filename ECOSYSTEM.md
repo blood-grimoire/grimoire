@@ -52,3 +52,12 @@ The court surveyed the public Blood ecosystem on 2026-12-25. The full survey sit
 - Author: Steve Faulkner. Date: 2026-12-22. A small Blood example compiles to WebAssembly and runs on Cloudflare Workers. The demo ran 14 minutes after Blood 0.0.19 dropped.
 - A second sighting rides with the first. Matthew Phillips hosts Artery, an agent-designed Blood framework for Workers. The framework pairs the effect system with Workers Bindings. A function declares a need for KV or R2. The framework wires the binding.
 - The court site already runs on a Cloudflare Worker. The court builds nothing on this path yet. The notes record the path as open.
+
+## 2026-12-25 — Santa vs Everybody, a 3D game in Blood
+
+- Source: an X link from Mike, 2026-12-25. The link resolves to the repo.
+- Repo: `nathanqueme/santa-vs-everybody`. License: MIT. Created 2026-12-23. The game pins Blood 0.0.19.
+- The game is a 3D boxing brawl. A live build plays in the browser on computer and phone. Blood compiles to WebAssembly and runs the fighters, the poses, the hits, the ragdolls, the opponent minds, the models, the crowd, the camera, and the sound. A thin JavaScript host holds the WebGL calls, the sound playback, the keys, and the score. The split matches the Workers demos: Blood holds the logic, the host holds the platform.
+- The game uses no image files and no model files. The models rise from nine shapes in Blood code. The only sound files are voices.
+- The tests live in Blood. One test plays a whole run and wins. The verification culture of the ecosystem shows again.
+- A sibling game stands in the README under the name Bloody Santa. The games corner of the ecosystem exists at day three.
