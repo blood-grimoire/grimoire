@@ -73,3 +73,11 @@ Mike gave the word on 2026-12-25. The court submitted the Grimoire to all three 
 SanguineOS stands in no entry. The site is HTML and JavaScript, not Blood. Each Grimoire entry points to the book. The book links the site. The placement stays honest.
 
 The rest sits with the maintainers: reviews, matrix runs, and scans.
+
+## 2026-12-25 — blood-native: Blood apps on iOS and Android
+
+- Source: a first-hand review in the main chat, 2026-12-25. Full notes sit in `research/blood-native-notes.md`.
+- Repo: `erkamyaman/blood-native`. License: MIT. Created 2026-12-24. The project writes mobile apps in Blood on the React Native Fabric renderer, built with Expo.
+- The toolchain pin is Blood 0.0.23. The pin matches the court toolchain exactly. The doctor command enforces the pin.
+- The architecture follows the Elm pattern. Blood tests drive the rendered screen with no device. Each generated app ships an AGENTS.md for coding agents.
+- The limits are plain: early alpha, simulator trials only, no real phone yet. The court files the project as a future-use reference. The court adopts nothing today.
