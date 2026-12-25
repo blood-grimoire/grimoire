@@ -42,10 +42,13 @@ A spell is **CAST** when it is built and verified, **WRITTEN** when its design i
 - **What it does:** Blood Strike's twin: strikes two paired streams at once — both checksums, agreement/parting counts, total divergence, and a cleave checksum where identical pairs fold zero, so agreement cancels and parting rings loud. Ships as Blood functions, a C ABI library, and a Stdio CLI.
 - **Receipts:** check ok, lint 0 findings, tests 3/3, 1,000,000 pairs cleaved in 0.149s with every field matching an independent implementation, 1,000 random ctypes pairs in agreement.
 
-## PROPOSED — named and mapped
-
 ### Blood Tap
-Conversion: wake a spent resource and convert it into a universal one — format, token, and cache conversion utilities.
+- **Repo:** [blood-grimoire/blood-tap](https://github.com/blood-grimoire/blood-tap)
+- **Capabilities:** `std.sys.Stdio` only.
+- **What it does:** conversion — a tap between the forms agents fumble: hex, base64 (RFC 4648), decimal/hex, byte counts human and back, durations both ways. Unknown conversions refused by name.
+- **Receipts:** check ok, lint 0 findings, tests 4/4, 200 random strings cross-checked against Python's stdlib in both directions.
+
+## PROPOSED — named and mapped
 
 ### Blood Presence
 The runtime stance: the mode a tool runs in, declared as its presence — its capability set, stated up front and worn openly.

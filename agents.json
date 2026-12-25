@@ -24,9 +24,12 @@
     },
     {
       "name": "blood-tap",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-tap",
-      "summary": "Conversion utilities: format, token, cache."
+      "summary": "Conversion tap: hex, base64, bases, byte sizes, durations \u2014 Stdio only.",
+      "capabilities": [
+        "std.sys.Stdio"
+      ]
     },
     {
       "name": "blood-strike",

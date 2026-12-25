@@ -21,6 +21,7 @@ Look closely at the cover. The veins form a heart. That's the whole idea: good g
 | Bloodworms | `blood-grimoire/bloodworms` | ✅ Cast — swarm row-checkers, verified |
 | Blood Strike | `blood-grimoire/blood-strike` | ✅ Cast — core kernel, verified |
 | Heart Strike | `blood-grimoire/heart-strike` | ✅ Cast — cleaving kernel, verified |
+| Blood Tap | `blood-grimoire/blood-tap` | ✅ Cast — conversion tap, verified |
 
 ## What's here
 
