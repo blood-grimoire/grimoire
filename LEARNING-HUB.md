@@ -75,4 +75,4 @@ The court checked the .com register through RDAP on 2026-12-25. A 404 answer mea
 - `boundbyblood.com` — registered. Another party holds it.
 - `bloodbound.com` — registered. Another party holds it.
 
-The site plan waits for a purchase decision. The app already exists. A domain only gives the castle a front gate with its own name.
+Status update, 2026-12-25. Mike registered `bloodgrimoire.com` at Cloudflare. The domain sits in his Cloudflare account. The site plan comes next. The app already exists. The domain gives the castle a front gate with its own name.
