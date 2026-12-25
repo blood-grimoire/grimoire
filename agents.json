@@ -4,7 +4,92 @@
   "language": "Blood (https://github.com/anomalyco/blood)",
   "law": "laboratory only: no keys, no payments, no production, no real secrets",
   "spells": [
-    {"name": "mark-of-blood", "status": "cast", "repo": "https://github.com/blood-grimoire/mark-of-blood", "capabilities": ["std.sys.Stdio"], "summary": "Provenance stamper. FNV-1a 64 checksum mark, not a cryptographic signature."},
-    {"name": "scent-of-blood", "status": "written-uncast", "repo": null, "summary": "Detection sniffer concept. Not yet built."}
+    {
+      "name": "mark-of-blood",
+      "status": "cast",
+      "repo": "https://github.com/blood-grimoire/mark-of-blood",
+      "capabilities": [
+        "std.sys.Stdio"
+      ],
+      "summary": "Provenance stamper. FNV-1a 64 checksum mark, not a cryptographic signature."
+    },
+    {
+      "name": "scent-of-blood",
+      "status": "written-uncast",
+      "repo": null,
+      "summary": "Detection sniffer: secret-shaped strings, out-of-lane capability use, scam patterns. Designed, not yet built."
+    },
+    {
+      "name": "blood-tap",
+      "status": "proposed",
+      "repo": null,
+      "summary": "Conversion utilities: format, token, cache."
+    },
+    {
+      "name": "blood-strike",
+      "status": "proposed",
+      "repo": null,
+      "summary": "The core compute kernel pattern."
+    },
+    {
+      "name": "heart-strike",
+      "status": "proposed",
+      "repo": null,
+      "summary": "Cleaving kernel: a record and its linked neighbor together."
+    },
+    {
+      "name": "blood-presence",
+      "status": "proposed",
+      "repo": null,
+      "summary": "Runtime stance: a tool's declared capability set, worn openly."
+    },
+    {
+      "name": "blood-boil",
+      "status": "proposed",
+      "repo": null,
+      "summary": "Batch purge/transform under one declaration."
+    },
+    {
+      "name": "vampiric-blood",
+      "status": "proposed",
+      "repo": null,
+      "summary": "Time-boxed surge mode under load."
+    },
+    {
+      "name": "bloodworms",
+      "status": "proposed",
+      "repo": null,
+      "summary": "Tiny jailed checker processes feeding results back to a host."
+    },
+    {
+      "name": "dancing-rune-weapon",
+      "status": "proposed",
+      "repo": null,
+      "summary": "Shadow-twin verifier: mimic for verification and replay."
+    },
+    {
+      "name": "rune-tap",
+      "status": "proposed",
+      "repo": null,
+      "summary": "Light self-heal to a known-good state."
+    },
+    {
+      "name": "death-strike",
+      "status": "proposed",
+      "repo": null,
+      "summary": "Heavy cleanup that scales with the damage on the target."
+    },
+    {
+      "name": "hysteria",
+      "status": "proposed",
+      "repo": null,
+      "summary": "Overclock with a hard, pre-declared budget."
+    },
+    {
+      "name": "will-of-the-necropolis",
+      "status": "proposed",
+      "repo": null,
+      "summary": "Degraded-mode failsafe guard below a declared threshold."
+    }
   ]
 }

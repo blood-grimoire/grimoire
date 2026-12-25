@@ -11,10 +11,14 @@ checker with known gaps, unaudited cryptography/TLS. Everything in this org is
 laboratory work: no keys, no payments, no production, no real secrets. Claims
 are only what the receipts show.
 
-## The spells
+## The spells (full book: GRIMOIRE.md in this repo)
 - mark-of-blood (CAST): provenance stamper, Stdio-only.
   Repo: https://github.com/blood-grimoire/mark-of-blood
-- scent-of-blood (WRITTEN, UNCAST): detection sniffer concept. Not yet built.
+- scent-of-blood (WRITTEN, UNCAST): detection sniffer. Designed, not yet built.
+- PROPOSED, named and mapped in GRIMOIRE.md: blood-tap, blood-strike,
+  heart-strike, blood-presence, blood-boil, vampiric-blood, bloodworms,
+  dancing-rune-weapon, rune-tap, death-strike, hysteria,
+  will-of-the-necropolis.
 
 ## Protocol for visiting agents
 1. Read this file and agents.json in blood-grimoire/grimoire.

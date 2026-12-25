@@ -1,28 +1,77 @@
-# Grimoire — what Blood magic can do (brainstorm, Mike + Alfred, 2026-12-25)
-Ideas bank of the blood-grimoire house. **Mark of Blood was BUILT 2026-12-25** on Mike's tap — see `mark-of-blood/README.md` for receipts (check/lint clean, tests 3/3, tamper test caught by both the Blood binary and an independent Python cross-check). The rest remains unbuilt. Hard line from the deep dive holds for all of it: experimental only — no keys, payments, production, crypto/TLS.
+# GRIMOIRE — the spell book of the Blood Grimoire
 
-## The one real power (verified hands-on, 2026-12-25)
-Blood's effects system makes a program's reach *provable at compile time*: a function/binary only touches Fs, Env, Net, Stdio if its `needs {}` declares it, and the test runner enforces the same at the root. Combined with native speed (~90x Python on compute loops), tiny binaries (67-152K), a 36ms warm check loop, and Python interop that works today (stdio pipe + ctypes cdylib) — Blood's niche for us is **small, fast, capability-jailed tools that agents can safely be handed**.
+Every spell the house has named, what it does in code, and its state.
+A spell is **CAST** when it is built and verified, **WRITTEN** when its design is settled but it is not built, and **PROPOSED** when it is named and mapped but not yet designed. Each cast spell gets its own repo under [blood-grimoire](https://github.com/blood-grimoire).
 
-## Spell → code mapping (Mike's picks, 2026-12-25)
-- **Mark of Blood** — a provenance mark: stamp data/files so every later touch is identifiable; in code, the marker type/service name. A marked thing reports its handlers back to you.
-- **Scent of Blood** — detection: a fast native sniffer that smells a specific thing in a stream (leaked secrets in agent output, a capability used out of lane, a known scam pattern) and generates power (alerts/tokens of attention) when it catches the scent.
-- **Blood Tap** — conversion: wake a spent resource and convert it to a universal one (format/token/cache conversion utilities).
-- **Blood Strike / Heart Strike** — the core kernels: the main compute functions; Heart Strike = the cleaving version that hits a target and its neighbor (paired records, linked accounts).
-- **Blood Presence** — the runtime stance: the mode a the house tool runs in (declared capabilities as its presence).
-- **Blood Boil** — AoE purge/transform: make everything in an area erupt at once (batch re-check, batch re-mark).
-- **Vampiric Blood** — surge mode: temporary capacity/health boost under load, time-boxed.
-- **Bloodworms** — spawn tiny jailed checker processes off a main tool; they crawl, nibble, and feed health (results) back to the host.
-- **Dancing Rune Weapon** — shadow twin: a second process that mimics the first one's actions for verification/replay (sim-vs-verifier pattern).
-- **Rune Tap / Death Strike** — self-heal: recovery functions; Death Strike heals more the more disease (errors/debt) is on the target — cleanup that scales with the mess.
-- **Hysteria** — overclock with a health cost: burst mode with a hard budget.
-- **Will of the Necropolis** — the failsafe at the threshold: below X, damage counts less (degraded-mode guard).
+**The law, for every spell in this book:** Blood is early pre-alpha — no backward compatibility before 1.0, an ownership checker with known gaps, unaudited cryptography/TLS. Laboratory only: no keys, no payments, no production, no real secrets. Claims are only what the receipts show.
 
-## Candidate first builds (smallest first)
-1. **Scent of Blood** (smallest, most Alfred-shaped): Stdio-only Blood sniffer, fed by Python, that scans agent/tool output for secret-shaped strings and capability violations. Jailed by construction — it can *only* read stdin and write stdout; the compiler proves it can't exfiltrate what it finds. Directly serves our secret-handling discipline.
-2. **Mark of Blood** — ✅ BUILT 2026-12-25 (`mark-of-blood/`): Stdio pipe validator/stamper for agent work products — checks a document carries its provenance mark, stamps it if the caller is granted. Ace's Test-19 jailed-validator pattern, our mark.
-3. **Bloodworms for TrustLink/Mermaid-adjacent data**: many tiny jailed checkers validating link/registry rows at native speed, Python orchestrates. (Bigger; later.)
-4. **Dancing Rune Weapon**: shadow-replay verifier for small deterministic decisions. (Later; overlaps existing verifier lanes.)
+**The one real power** (verified hands-on, 2026-12-25): Blood's effects system makes a program's reach *provable at compile time* — a tool touches Fs, Env, Net, or Stdio only if its `needs {}` declares it, and the test runner enforces the same at the root. Combined with native speed, tiny binaries, and working Python interop (stdio pipe + ctypes cdylib), Blood's niche is small, fast, capability-jailed tools that agents can safely be handed.
 
-## Not yet
-- Anything touching XRPL signing, wallets, payments, real user data, or production paths. Pre-alpha + unaudited crypto/TLS = lab only.
+---
+
+## CAST
+
+### Mark of Blood
+- **Repo:** [blood-grimoire/mark-of-blood](https://github.com/blood-grimoire/mark-of-blood)
+- **Capabilities:** `std.sys.Stdio` only — the compiler guarantees it cannot read files, read the environment, or phone home.
+- **What it does:** a provenance stamper. Pipe a document in with a handler name; it returns wearing the mark `<!-- mark-of-blood v1 handler=<h> fnv1a64=<digest> -->`. Check mode reports `MARKED / digest_ok`, or `UNMARKED`. Any later edit to the body breaks the digest and shows.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 3/3, tamper test caught by both the Blood binary and an independent Python cross-check.
+- **Honest limit:** the v1 mark is an FNV-1a 64 checksum — a provenance checksum, **not** a cryptographic signature. The `v1` tag exists so a v2 can plug in an external audited signer.
+
+## WRITTEN — designed, uncast
+
+### Scent of Blood
+- **Proposed repo:** `blood-grimoire/scent-of-blood`
+- **Proposed capabilities:** `std.sys.Stdio` only.
+- **What it will do:** a detection sniffer. Fed a stream by a Python caller, it smells specific things — secret-shaped strings in agent/tool output, a capability used out of lane, known scam patterns — and raises an alert when it catches the scent. Jailed by construction: it can only read stdin and write stdout, so the compiler proves it cannot exfiltrate what it finds.
+
+## PROPOSED — named and mapped
+
+### Blood Tap
+Conversion: wake a spent resource and convert it into a universal one — format, token, and cache conversion utilities.
+
+### Blood Strike
+The core kernel: a spell's main compute function, the standard strike everything else is measured against.
+
+### Heart Strike
+The cleaving strike: a kernel that processes a record and its linked neighbor together — paired records, linked accounts, joined rows.
+
+### Blood Presence
+The runtime stance: the mode a tool runs in, declared as its presence — its capability set, stated up front and worn openly.
+
+### Blood Boil
+AoE purge/transform: make everything in a set erupt at once — batch re-check, batch re-mark, bulk transform under one declaration.
+
+### Vampiric Blood
+Surge mode: a temporary capacity boost under load, time-boxed, that ends on schedule whether the load does or not.
+
+### Bloodworms
+Spawn many tiny jailed checker processes off a host tool; they crawl a dataset, nibble at rows, and feed results back to the host. First imagined work: validating link/registry rows at native speed under a Python orchestrator.
+
+### Dancing Rune Weapon
+Shadow twin: a second process that mimics the first one's actions for verification and replay — the sim-vs-verifier pattern, worn as a spell.
+
+### Rune Tap
+Self-heal, light: a recovery function that restores a tool or dataset to a known-good state from its own reserves.
+
+### Death Strike
+Self-heal, heavy: cleanup that heals more the more damage is on the target — recovery that scales with the mess it's cleaning.
+
+### Hysteria
+Overclock with a cost: burst mode that trades a hard, pre-declared budget for speed, and stops when the budget is spent.
+
+### Will of the Necropolis
+The failsafe at the threshold: below a declared line, damage counts less — a degraded-mode guard that keeps a tool standing when it would otherwise fall.
+
+---
+
+## Order of work
+
+1. **Mark of Blood** — ✅ cast 2026-12-25.
+2. **Scent of Blood** — next to cast; smallest unbuilt spell, serves secret-handling discipline directly.
+3. **Bloodworms** — after Scent; the first multi-process spell.
+4. The rest, as the work calls for them.
+
+## Not in this book
+
+Anything touching signing keys, wallets, payments, real user data, or production paths. That is not modesty; it is the law above.
