@@ -125,6 +125,118 @@
       "capabilities": [
         "std.sys.Stdio"
       ]
+    },
+    {
+      "name": "blood-plague",
+      "repo": "https://github.com/blood-grimoire/blood-plague",
+      "status": "proposed",
+      "capabilities": [],
+      "summary": "Taint tracking: a flagged record marks its neighbors \u2014 one hop, two hops, decaying with distance."
+    },
+    {
+      "name": "pestilence",
+      "repo": "https://github.com/blood-grimoire/pestilence",
+      "status": "proposed",
+      "capabilities": [],
+      "summary": "Verdict propagation: one confirmed pattern, carried to every record that shares its shape."
+    },
+    {
+      "name": "vendetta",
+      "repo": "https://github.com/blood-grimoire/vendetta",
+      "status": "proposed",
+      "capabilities": [],
+      "summary": "A persistent watch on a single named bad actor. It waits, and it does not blink."
+    },
+    {
+      "name": "death-grip",
+      "repo": "https://github.com/blood-grimoire/death-grip",
+      "status": "proposed",
+      "capabilities": [],
+      "summary": "The pull: a read-only snapshot fetcher that drags a declared target's public state to the agent. Would declare Net, openly."
+    },
+    {
+      "name": "rune-strike",
+      "repo": "https://github.com/blood-grimoire/rune-strike",
+      "status": "proposed",
+      "capabilities": [],
+      "summary": "The reactive strike: a checker that fires only when its trigger condition is hit."
+    },
+    {
+      "name": "anti-magic-shell",
+      "repo": "https://github.com/blood-grimoire/anti-magic-shell",
+      "status": "proposed",
+      "capabilities": [],
+      "summary": "A shield that soaks hostile payloads aimed at agents before they reach an inbox."
+    },
+    {
+      "name": "empower-rune-weapon",
+      "repo": "https://github.com/blood-grimoire/empower-rune-weapon",
+      "status": "proposed",
+      "capabilities": [],
+      "summary": "The supervised surge: a wider declared stance for a single human-armed run."
+    },
+    {
+      "name": "subversion",
+      "repo": "https://github.com/blood-grimoire/subversion",
+      "status": "proposed",
+      "capabilities": [],
+      "summary": "Shadow policy: a new rule runs silently beside the old; divergences reported, nothing enforced."
+    },
+    {
+      "name": "dark-command",
+      "repo": "https://github.com/blood-grimoire/dark-command",
+      "status": "proposed",
+      "capabilities": [],
+      "summary": "Aggro routing: findings above a threshold seize the human's attention first."
+    },
+    {
+      "name": "blood-gorged",
+      "repo": "https://github.com/blood-grimoire/blood-gorged",
+      "status": "proposed",
+      "capabilities": [],
+      "summary": "Extra work taken only while system health is high; idles when it dips."
+    },
+    {
+      "name": "sudden-doom",
+      "repo": "https://github.com/blood-grimoire/sudden-doom",
+      "status": "proposed",
+      "capabilities": [],
+      "summary": "The free proc: a pre-declared action that fires the instant its pattern flashes."
+    },
+    {
+      "name": "horn-of-winter",
+      "repo": "https://github.com/blood-grimoire/horn-of-winter",
+      "status": "proposed",
+      "capabilities": [],
+      "summary": "The rally: a heartbeat beacon announcing the court's state on schedule."
+    },
+    {
+      "name": "army-of-the-dead",
+      "repo": "https://github.com/blood-grimoire/army-of-the-dead",
+      "status": "proposed",
+      "capabilities": [],
+      "summary": "The greater swarm: Bloodworms raised in full for one big, time-boxed job."
+    },
+    {
+      "name": "death-and-decay",
+      "repo": "https://github.com/blood-grimoire/death-and-decay",
+      "status": "proposed",
+      "capabilities": [],
+      "summary": "The zone: everything inside a declared boundary gets the treatment."
+    },
+    {
+      "name": "strangulate",
+      "repo": "https://github.com/blood-grimoire/strangulate",
+      "status": "proposed",
+      "capabilities": [],
+      "summary": "Silence: a noisy or abusive source choked down to nothing."
+    },
+    {
+      "name": "death-pact",
+      "repo": "https://github.com/blood-grimoire/death-pact",
+      "status": "proposed",
+      "capabilities": [],
+      "summary": "Sacrifice one component to save the whole: a supervisor that spends a worker to restore the host."
     }
   ]
 }

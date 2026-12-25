@@ -113,3 +113,72 @@ All fourteen spells are cast and verified. The chapters below this line are clos
 ## Not in this book
 
 Anything touching signing keys, wallets, payments, real user data, or production paths. That is not modesty; it is the law above.
+
+## PROPOSED — the second writing
+
+Named and mapped on Christmas night 2026, as the court looked outward — toward the ledger, toward other agents, toward scale. Each has its chapter repo and its emblem. None is cast; casting waits for the word.
+
+### Blood Plague
+- **Repo:** [blood-grimoire/blood-plague](https://github.com/blood-grimoire/blood-plague)
+- **What it would do:** Taint tracking: a flagged record marks its neighbors — one hop, two hops, decaying with distance.
+
+### Pestilence
+- **Repo:** [blood-grimoire/pestilence](https://github.com/blood-grimoire/pestilence)
+- **What it would do:** Verdict propagation: one confirmed pattern, carried to every record that shares its shape.
+
+### Vendetta
+- **Repo:** [blood-grimoire/vendetta](https://github.com/blood-grimoire/vendetta)
+- **What it would do:** A persistent watch on a single named bad actor. It waits, and it does not blink.
+
+### Death Grip
+- **Repo:** [blood-grimoire/death-grip](https://github.com/blood-grimoire/death-grip)
+- **What it would do:** The pull: a read-only snapshot fetcher that drags a declared target's public state to the agent. Would declare Net, openly.
+
+### Rune Strike
+- **Repo:** [blood-grimoire/rune-strike](https://github.com/blood-grimoire/rune-strike)
+- **What it would do:** The reactive strike: a checker that fires only when its trigger condition is hit.
+
+### Anti-Magic Shell
+- **Repo:** [blood-grimoire/anti-magic-shell](https://github.com/blood-grimoire/anti-magic-shell)
+- **What it would do:** A shield that soaks hostile payloads aimed at agents before they reach an inbox.
+
+### Empower Rune Weapon
+- **Repo:** [blood-grimoire/empower-rune-weapon](https://github.com/blood-grimoire/empower-rune-weapon)
+- **What it would do:** The supervised surge: a wider declared stance for a single human-armed run.
+
+### Subversion
+- **Repo:** [blood-grimoire/subversion](https://github.com/blood-grimoire/subversion)
+- **What it would do:** Shadow policy: a new rule runs silently beside the old; divergences reported, nothing enforced.
+
+### Dark Command
+- **Repo:** [blood-grimoire/dark-command](https://github.com/blood-grimoire/dark-command)
+- **What it would do:** Aggro routing: findings above a threshold seize the human's attention first.
+
+### Blood Gorged
+- **Repo:** [blood-grimoire/blood-gorged](https://github.com/blood-grimoire/blood-gorged)
+- **What it would do:** Extra work taken only while system health is high; idles when it dips.
+
+### Sudden Doom
+- **Repo:** [blood-grimoire/sudden-doom](https://github.com/blood-grimoire/sudden-doom)
+- **What it would do:** The free proc: a pre-declared action that fires the instant its pattern flashes.
+
+### Horn of Winter
+- **Repo:** [blood-grimoire/horn-of-winter](https://github.com/blood-grimoire/horn-of-winter)
+- **What it would do:** The rally: a heartbeat beacon announcing the court's state on schedule.
+
+### Army of the Dead
+- **Repo:** [blood-grimoire/army-of-the-dead](https://github.com/blood-grimoire/army-of-the-dead)
+- **What it would do:** The greater swarm: Bloodworms raised in full for one big, time-boxed job.
+
+### Death and Decay
+- **Repo:** [blood-grimoire/death-and-decay](https://github.com/blood-grimoire/death-and-decay)
+- **What it would do:** The zone: everything inside a declared boundary gets the treatment.
+
+### Strangulate
+- **Repo:** [blood-grimoire/strangulate](https://github.com/blood-grimoire/strangulate)
+- **What it would do:** Silence: a noisy or abusive source choked down to nothing.
+
+### Death Pact
+- **Repo:** [blood-grimoire/death-pact](https://github.com/blood-grimoire/death-pact)
+- **What it would do:** Sacrifice one component to save the whole: a supervisor that spends a worker to restore the host.
+
