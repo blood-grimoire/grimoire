@@ -254,10 +254,15 @@
     },
     {
       "name": "blood-census",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-census",
-      "capabilities": [],
-      "summary": "Read account information and return it in a normalized shape with provenance."
+      "capabilities": [
+        "pkg/http",
+        "std.sys.Fs",
+        "std.sys.Clock",
+        "std.sys.Stdio"
+      ],
+      "summary": "Read-only XRPL account observer (Ledger writing, on the Communion chain): Gate destination policy, a wire-enforced response limit, integer-only drops-to-XRP rendering, lsf flag names, and a witness line. Never signs, never submits."
     },
     {
       "name": "blood-ties",
@@ -473,6 +478,39 @@
         "std.sys.Stdio"
       ],
       "summary": "Deterministic HTTP test server (Communion writing): serves canned fixture responses on loopback only, written in Blood on pkg/http's server side, with a deterministic 404 for unlisted paths."
+    },
+    {
+      "name": "blood-reach",
+      "status": "cast",
+      "repo": "https://github.com/blood-grimoire/blood-reach",
+      "capabilities": [
+        "pkg/http",
+        "std.sys.Fs",
+        "std.sys.Stdio"
+      ],
+      "summary": "Bounded HTTP GET (Communion writing): Vessel validation, Gate destination policy, the policy as the pkg/http client configuration, and a response limit enforced at the wire. Prints a FETCHED receipt, the Gate DENY verbatim, or EXCEEDED."
+    },
+    {
+      "name": "blood-petition",
+      "status": "cast",
+      "repo": "https://github.com/blood-grimoire/blood-petition",
+      "capabilities": [
+        "pkg/http",
+        "std.sys.Fs",
+        "std.sys.Stdio"
+      ],
+      "summary": "Restricted HTTP POST (Communion writing) for read operations that ride POST (XRPL JSON-RPC reads): the Communion chain plus a template body whose key=value values are JSON-escaped data. Never signs, submits nothing."
+    },
+    {
+      "name": "blood-mind",
+      "status": "cast",
+      "repo": "https://github.com/blood-grimoire/blood-mind",
+      "capabilities": [
+        "pkg/http",
+        "std.sys.Fs",
+        "std.sys.Stdio"
+      ],
+      "summary": "Bounded local inference caller (Communion writing): one prompt of at most 4096 bytes to one named local model endpoint, Gate-judged with the private-address exception explicit in the policy, the reply bounded at the wire and returned as data."
     }
   ]
 }

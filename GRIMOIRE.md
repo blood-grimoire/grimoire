@@ -132,6 +132,29 @@ The communication writing, adopted 2026-12-25 (see `strategy/COMMUNION-ADOPTED-2
 - **What it does:** the deterministic test server every later Communion spell tests against. Canned responses from a fixture file (path → status, headers, body), served by `pkg/http`'s own server side — the whole spell is Blood, no companion runner. An unlisted path earns a deterministic 404. It speaks to COM-11 as evidence practice.
 - **Receipts:** `blood check` ok, lint 0 findings, tests 4/4, binary 685,104 bytes, live run served all three fixtures byte-exact plus the deterministic 404, and an independent Python predictor AGREEs with the live server on every response.
 
+The second batch followed on Mike's advance green light, cast 2026-12-25: the chain itself — Vessel's parse, Gate's judgement, the policy as the transport configuration, a limit at the wire — carrying real requests.
+
+### Blood Reach
+- **Repo:** [blood-grimoire/blood-reach](https://github.com/blood-grimoire/blood-reach)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; plus this spell's own Fs read of the policy file and Stdio. Enforced: the Gate judgement runs before any request is built, the parsed policy becomes the `ClientFetchConfig`, and the response limit is enforced by `pkg/http` at the wire.
+- **What it does:** a bounded HTTP GET, and the first Communion spell that fetches. One policy document speaks for both the judge and the client, so the two cannot drift apart. A DENY prints the Gate verdict verbatim with no wire contact; a body past the limit earns EXCEEDED and no body; a status is reported, never judged. It speaks to COM-03, COM-06, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 4/4, binary 1,766,400 bytes, live run against Blood Mock (allow, deny-before-wire, the deterministic 404, exceeded at the wire), and an independent Python cross-check AGREEs byte for byte on all four cases.
+
+### Blood Petition
+- **Repo:** [blood-grimoire/blood-petition](https://github.com/blood-grimoire/blood-petition)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set, reported as declared; plus Fs reads of the policy and template files and Stdio. Enforced as Reach enforces, with the body built only after the judgement.
+- **What it does:** a restricted HTTP POST for read operations that ride POST. XRPL JSON-RPC reads are POSTs, and the court classifies an operation by its semantics, not by its method — the adoption record rules it, and the chapter repeats it in its own text. The body comes from a template with `{{key}}` places filled by key=value arguments, every value JSON-escaped so a value stays data. The spell never signs and submits nothing: a mutation stands outside this spell. It speaks to COM-03, COM-06, COM-07, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 7/7, binary 1,754,944 bytes, live runs against Blood Mock and against the public XRPL testnet node (`server_info` build 3.5.0; a real `account_info`), and an independent Python cross-check AGREEs on all six cases, the live answers against a curl control.
+
+### Blood Mind
+- **Repo:** [blood-grimoire/blood-mind](https://github.com/blood-grimoire/blood-mind)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set, reported as declared; plus Fs reads of the policy and prompt files and Stdio. Enforced as Reach enforces, with a 4096-byte prompt fence before the wire.
+- **What it does:** a bounded local inference caller, the writing's local-AI first fruit. One prompt goes to one named local model endpoint as an OpenAI-shaped chat completion; the reply returns bounded at the wire, as data, never as an instruction. Locality is an exception, never an ambience: the Terratran1 policy names one host and one port and carries the private-address exception in the open. It speaks to COM-03, COM-06, COM-08, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 5/5, binary 1,826,560 bytes, cross-check AGREE on the tier (a) mechanics against a Mock chat-completion fixture. **Tier (b) stands open:** the live attempt against Terratran1 (`100.70.136.87:1234`) on 2026-12-25 earned POST_ERROR in about 3 ms — the failure sits at the network layer, an environment finding with no theory attached. The chapter records both tiers apart.
+
+### Blood Census
+- Cast in the Ledger writing below, on this same chain — the second batch's Ledger fruit. Its entry and receipts stand there.
+
 ---
 
 ## Order of work
@@ -217,6 +240,8 @@ Named and mapped on Christmas night 2026, as the court looked outward — toward
 
 Named on 2026-12-25 from SOL's strategic review, as the court looked at the ledger itself. Twelve spells for XRPL work: inspection, validation, exact arithmetic. First versions work on synthetic fixtures or public ledger data. Network access stays in an existing trusted adapter. The spell computes and validates. The spell never signs.
 
+Blood Census cast on 2026-12-25, the first of this writing, on the Communion chain. The other eleven stand proposed.
+
 ### Blood Sigil
 - Repo: https://github.com/blood-grimoire/blood-sigil
 - What it would do: Validate an XRPL account address. Pure check: shape, checksum, no network.
@@ -225,9 +250,11 @@ Named on 2026-12-25 from SOL's strategic review, as the court looked at the ledg
 - Repo: https://github.com/blood-grimoire/blood-scale
 - What it would do: Convert XRP and drops without floating-point errors. Integer math only.
 
-### Blood Census
-- Repo: https://github.com/blood-grimoire/blood-census
-- What it would do: Read account information and return it in a normalized shape with provenance.
+### Blood Census — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-census](https://github.com/blood-grimoire/blood-census)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; plus an Fs read of the policy file, the Clock, and Stdio. Enforced: the Gate judgement runs before the request is built, the parsed policy becomes the `ClientFetchConfig`, and the response limit binds at the wire.
+- **What it does:** a read-only XRPL account observer — the first spell of this writing to cast, standing on the Communion chain. One method only, `account_info`, rendered in a normalized shape with provenance: integer drops arithmetic (no float ever touches the number), `lsf` flag names, and a witness line naming the node, the ledger index, and the retrieval time. The account meets a shape check before the wire — shape only; the spell does not verify the address checksum, and its chapter says so. **The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 6/6, binary 1,847,296 bytes. The headline proof is a **live read**: the live testnet census matched an independent curl control on account, balance, sequence, and flags, and a checksum-valid unknown account earned the node's own `actNotFound`. The recorded fixture (ledger 792431) stands in the chapter as the labeled lab case, not as the headline proof. Cross-check AGREEs on all five cases.
 
 ### Blood Ties
 - Repo: https://github.com/blood-grimoire/blood-ties
