@@ -96,3 +96,11 @@ The rest sits with the maintainers: reviews, matrix runs, and scans.
 - The verification mirrors the court law: a bit-exact JavaScript scalar mirror, and a headless smoke script that checks the ABI, the imports, and the parity.
 - The bench: near 4 times the mirror speed, 300,000 particles at 60 frames per second, scope stated by the author.
 - The hard limit: the repo holds no license file. The court learns the technique. The court copies no code. The Defense builder holds the repo as a studied reference under that rule.
+
+## 2026-12-25 — bloody-crystal-objects: Blood sings and ray-traces
+
+- Source: a first-hand read in the main chat, 2026-12-25. Full notes sit in `research/bloody-crystal-objects-notes.md`.
+- Repo: `NAlberti7/bloody-crystal-objects`. Playable art objects on Vercel: a glass organ under water and a glass computer with a curved screen.
+- First sighting of DSP in Blood: a synthesized organ compiles to WebAssembly and streams through an AudioWorklet. Oscillators, filters, and echoes stand in the language. The Defense sound path and SanguineOS ambience gain a proven route.
+- First sighting of a Blood CPU ray tracer. The visuals ship as pre-rendered films. The browser tracks the keys from the same camera. Heavy beauty offline, light interaction live.
+- The build pins Blood 0.0.19. The repo holds no top-level license. The court studies techniques and lifts no code.
