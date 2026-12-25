@@ -38,6 +38,12 @@ Look closely at the cover. The veins form a heart. That's the whole idea: good g
 - **GRIMOIRE.md** — the spell list: what blood magic can do, the spell-to-code vocabulary, and the order of work.
 - **REPORT.md** — the founding deep dive: hands-on verification of Blood 0.0.23 — install, effects, the capability-lockdown replication, Python interop (pipe + C ABI), timings, and the honest limits.
 
+## Court projects
+
+Projects of the court that are not spells:
+
+- [Bloodhook Defense](https://github.com/blood-grimoire/bloodhook-defense) — a lane-defense game in Blood, PROPOSED as a design seed. Shoot the red hooks, let the green hooks pay, upgrade the boom booms. The game rule is the S4 Hook rule. Major Blood commands.
+
 ## The law
 
 Blood is early pre-alpha: no backward compatibility before 1.0, an ownership checker with known gaps, and unaudited cryptography/TLS. Everything in this book is **laboratory work** — no keys, no payments, no production, no real secrets. Claims are only what the receipts show.
