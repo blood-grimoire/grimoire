@@ -1,0 +1,33 @@
+<p align="center">
+  <img src="assets/logo.png" alt="The Grimoire" width="320">
+</p>
+
+# The Grimoire
+
+**Written in Blood.**
+
+The Grimoire is a book of blood magic: tools built with the [Blood language](https://github.com/anomalyco/blood) — small, fast, native programs whose reach is proven at compile time by the language's effects system. A tool in this book can only touch what it declares. Nothing else flows.
+
+Look closely at the cover. The veins form a heart. That's the whole idea: good guys in the wolf suit — power with a heart in it, discipline over appetite, capability granted and never taken.
+
+## How the book is organized
+
+**Each spell gets its own repo.** This repo is the book itself: the index, the law, and the founding receipts.
+
+| Spell | Repo | State |
+|---|---|---|
+| Mark of Blood | `blood-grimoire/mark-of-blood` | ✅ Cast — provenance stamper, verified |
+| Scent of Blood | — | Written in the grimoire, uncast |
+
+## What's here
+
+- **GRIMOIRE.md** — the spell list: what blood magic can do, the spell-to-code vocabulary, and the order of work.
+- **REPORT.md** — the founding deep dive: hands-on verification of Blood 0.0.23 — install, effects, the capability-lockdown replication, Python interop (pipe + C ABI), timings, and the honest limits.
+
+## The law
+
+Blood is early pre-alpha: no backward compatibility before 1.0, an ownership checker with known gaps, and unaudited cryptography/TLS. Everything in this book is **laboratory work** — no keys, no payments, no production, no real secrets. Claims are only what the receipts show.
+
+## The court
+
+Founded by Mike Mingucci and Alfred, his Muse. Zee — whose Blood experiments ran in parallel from the first night — joins as co-owner.
