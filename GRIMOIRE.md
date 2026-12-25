@@ -250,15 +250,17 @@ Named and mapped on Christmas night 2026, as the court looked outward — toward
 
 Named on 2026-12-25 from SOL's strategic review, as the court looked at the ledger itself. Twelve spells for XRPL work: inspection, validation, exact arithmetic. First versions work on synthetic fixtures or public ledger data. Network access stays in an existing trusted adapter. The spell computes and validates. The spell never signs.
 
-Blood Census cast on 2026-12-25, the first of this writing, on the Communion chain. The other eleven stand proposed.
+Blood Census cast on 2026-12-25, the first of this writing, on the Communion chain. Blood Sigil and Blood Scale cast the same day, on Batch A of the exsanguination map. The other nine stand proposed.
 
-### Blood Sigil
-- Repo: https://github.com/blood-grimoire/blood-sigil
-- What it would do: Validate an XRPL account address. Pure check: shape, checksum, no network.
+### Blood Sigil — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-sigil](https://github.com/blood-grimoire/blood-sigil)
+- **Stance:** Jailed — **Capabilities:** `std.sys.Stdio` only. Enforced: the compiler's capability jail — no Fs, Env, or Net service is declared or provided, so the binary cannot read files, read the environment, or open a socket. The spell holds no keys and contains no signing code path.
+- **What it does:** the full XRPL address check — classic and X-address forms with the base58check checksum verified and the X flag rules enforced, one named failure reason per refusal. This is the check Blood Census confessed it does not run: Census checks shape only, and Sigil closes that hole. The decode path is blood-xrpl's `keys.blood`, embedded so the chapter stands alone, and pinned to xrpl-py by the cross-check over a 266-line corpus — 196 generated single-character mutations of valid addresses, every one refused, and the verdict kind in agreement with the oracle on all 265 judged lines. A seed string earns `bad_shape` here, on purpose. **The spell never signs. The spell never submits.** It speaks to COM-03 as support.
 
-### Blood Scale
-- Repo: https://github.com/blood-grimoire/blood-scale
-- What it would do: Convert XRP and drops without floating-point errors. Integer math only.
+### Blood Scale — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-scale](https://github.com/blood-grimoire/blood-scale)
+- **Stance:** Jailed — **Capabilities:** `std.sys.Stdio` only. Enforced: the compiler's capability jail — no Fs, Env, or Net service is declared or provided, so the binary cannot read files, read the environment, or open a socket.
+- **What it does:** XRP and drops conversion with integer arithmetic only — exact at the boundaries (0, 1 drop, the supply-scale figures, the u64 maximum), over-precision refused as `too_precise` and never rounded, negatives and overflow refused with the guards running before each multiply. Cross-check AGREE over a 259-line corpus: 229 conversions, 29 refusals, and a generated sweep converted in both directions. Native unit only; issued-currency amounts stand outside it. **The spell never signs. The spell never submits.** It speaks to no COM gate directly.
 
 ### Blood Census — ✅ CAST 2026-12-25
 - **Repo:** [blood-grimoire/blood-census](https://github.com/blood-grimoire/blood-census)

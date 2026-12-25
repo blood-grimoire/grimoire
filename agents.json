@@ -240,17 +240,21 @@
     },
     {
       "name": "blood-sigil",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-sigil",
-      "capabilities": [],
-      "summary": "Validate an XRPL account address. Pure check: shape, checksum, no network."
+      "capabilities": [
+        "std.sys.Stdio"
+      ],
+      "summary": "XRPL address validator (Ledger writing): classic and X-address forms with full base58check checksum verification and X flag rules, closing the checksum hole Census confessed. 196/196 single-character mutations refused. Never signs, never submits."
     },
     {
       "name": "blood-scale",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-scale",
-      "capabilities": [],
-      "summary": "Convert XRP and drops without floating-point errors. Integer math only."
+      "capabilities": [
+        "std.sys.Stdio"
+      ],
+      "summary": "XRP and drops converter (Ledger writing): integer arithmetic only, exact at the boundaries (0, 1 drop, supply scale, the u64 maximum), over-precision refused never rounded, negatives and overflow refused. Native unit only. Never signs, never submits."
     },
     {
       "name": "blood-census",
