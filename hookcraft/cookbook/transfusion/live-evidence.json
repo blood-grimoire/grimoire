@@ -1,0 +1,155 @@
+{
+ "chapter": "transfusion-the-splitter",
+ "network": "xahau-testnet",
+ "hooked": "rNJCXchxURSZVwwVgc3eJXoNn5GZsHmFAX",
+ "payer": "rKv42KxZp3fc6ipL75Rupck3BRZMasBsuu",
+ "share1": "rseevK2tdQkwQRFvbFLpfeDgNSsjonk3t9",
+ "share2": "rDaNUAnCefB5BgQdcd7xRCvYWnYoGr8FHU",
+ "parameters": {
+  "DST1": "1D0F4BACD5E4A578C8AB2F38D7B7886B313BBB7F",
+  "PCT1": "60 percent",
+  "DST2": "849E9CE0B43D982C97F5EB3037E64ED15C8BE9A6",
+  "PCT2": "40 percent",
+  "MIN": "10000000 drops (10 XAH)"
+ },
+ "install": {
+  "hash": "64A7FBD3CE5F47E5F3BD2C40A3C2210310758975525B45C802C5811B0C302441",
+  "result": "tesSUCCESS",
+  "executions": []
+ },
+ "cases": [
+  {
+   "label": "a-split-100-xah-60-40",
+   "dropsIn": "100000000",
+   "hash": "7CD1449DD086A0AB2313806B055E94EAA9713FC643D64FECACCF27FA5A2DAED3",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "split sent",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 2
+    }
+   ],
+   "balancesBefore": {
+    "hooked": "995000000",
+    "share1": "1000000000",
+    "share2": "1000000000"
+   },
+   "emitted": [
+    {
+     "to": "rseevK2tdQkwQRFvbFLpfeDgNSsjonk3t9",
+     "hash": "D5506DCC9BF6174AC269EE22CB7B1A22B803AFC5E1D221F66D61CF1D1995F1FB",
+     "amount": "60000000",
+     "fee": "20",
+     "sequence": 0,
+     "ledger": 15238373
+    },
+    {
+     "to": "rDaNUAnCefB5BgQdcd7xRCvYWnYoGr8FHU",
+     "hash": "C24D83B0B2B515AFAA787C279F61AF4E63C1EEA35531E9C5C217475FE96851E9",
+     "amount": "40000000",
+     "fee": "20",
+     "sequence": 0,
+     "ledger": 15238373
+    }
+   ],
+   "balancesAfter": {
+    "hooked": "994999960",
+    "share1": "1060000000",
+    "share2": "1040000000"
+   },
+   "reconciliation": {
+    "dropsIn": "100000000",
+    "sharesPaid": "100000000",
+    "remainderKept": "0",
+    "emittedFees": "40",
+    "hookedDelta": "-40",
+    "expectedHookedDelta": "-40",
+    "closes": true,
+    "share1Delta": "60000000",
+    "share2Delta": "40000000"
+   }
+  },
+  {
+   "label": "b-below-min-5-xah-unsplit",
+   "dropsIn": "5000000",
+   "hash": "FC3D95986E0376C27461ACF11DA397D8A158E4D9DB087F993F935F707B9C7D7A",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ],
+   "balancesBefore": {
+    "hooked": "994999960",
+    "share1": "1060000000",
+    "share2": "1040000000"
+   },
+   "balancesAfter": {
+    "hooked": "999999960",
+    "share1": "1060000000",
+    "share2": "1040000000"
+   },
+   "hookedDelta": "5000000",
+   "share1Delta": "0",
+   "share2Delta": "0"
+  },
+  {
+   "label": "c-split-50-xah-60-40",
+   "dropsIn": "50000000",
+   "hash": "7293ABADEFF25B38F922E6443F0E4FE4BD577426D045F67541359B8A00C2BC60",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "split sent",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 2
+    }
+   ],
+   "balancesBefore": {
+    "hooked": "999999960",
+    "share1": "1060000000",
+    "share2": "1040000000"
+   },
+   "emitted": [
+    {
+     "to": "rseevK2tdQkwQRFvbFLpfeDgNSsjonk3t9",
+     "hash": "9A675410567468FEBE6FC459FA96A11CBED44CB185E31019A2AC102619A23A52",
+     "amount": "30000000",
+     "fee": "20",
+     "sequence": 0,
+     "ledger": 15238379
+    },
+    {
+     "to": "rDaNUAnCefB5BgQdcd7xRCvYWnYoGr8FHU",
+     "hash": "2F5C8EDDD5421FFAA3A1EC488D7FA69BA3D136AC21634834FF0565F07915C27A",
+     "amount": "20000000",
+     "fee": "20",
+     "sequence": 0,
+     "ledger": 15238379
+    }
+   ],
+   "balancesAfter": {
+    "hooked": "999999920",
+    "share1": "1090000000",
+    "share2": "1060000000"
+   },
+   "reconciliation": {
+    "dropsIn": "50000000",
+    "sharesPaid": "50000000",
+    "remainderKept": "0",
+    "emittedFees": "40",
+    "hookedDelta": "-40",
+    "expectedHookedDelta": "-40",
+    "closes": true,
+    "share1Delta": "30000000",
+    "share2Delta": "20000000"
+   }
+  }
+ ]
+}

@@ -27,6 +27,7 @@ A Hook runs only when a transaction touches the account. A Hook has no timer. A 
 - Function: an incoming payment is split by fixed percentages. The Hook emits one payment per share account. The cookbook tithe chapter (Ch. 7) is the seed pattern.
 - Use: royalties, payroll shares, a tip jar with partners.
 - Proof: one payment in. The emitted payments land. The balances reconcile to the drop, fees named.
+- Status: BUILT 2026-12-25, working name Transfusion. Proof level: live-fired. The chapter stands at `hookcraft/cookbook/transfusion/`. Log entry 0009 records the build and the live fire. The chapter states the sum rule, the MIN floor, and the rollback-on-emission-failure choice in the open.
 
 ### 4. The Offer Guard — a price band on offers
 
