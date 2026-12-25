@@ -18,12 +18,11 @@ A spell is **CAST** when it is built and verified, **WRITTEN** when its design i
 - **Receipts:** `blood check` ok, lint 0 findings, tests 3/3, tamper test caught by both the Blood binary and an independent Python cross-check.
 - **Honest limit:** the v1 mark is an FNV-1a 64 checksum — a provenance checksum, **not** a cryptographic signature. The `v1` tag exists so a v2 can plug in an external audited signer.
 
-## WRITTEN — designed, uncast
-
 ### Scent of Blood
-- **Proposed repo:** `blood-grimoire/scent-of-blood`
-- **Proposed capabilities:** `std.sys.Stdio` only.
-- **What it will do:** a detection sniffer. Fed a stream by a Python caller, it smells specific things — secret-shaped strings in agent/tool output, a capability used out of lane, known scam patterns — and raises an alert when it catches the scent. Jailed by construction: it can only read stdin and write stdout, so the compiler proves it cannot exfiltrate what it finds.
+- **Repo:** [blood-grimoire/scent-of-blood](https://github.com/blood-grimoire/scent-of-blood)
+- **Capabilities:** `std.sys.Stdio` only — what it smells, it cannot exfiltrate; the compiler proves it.
+- **What it does:** a detection sniffer. Fed content on stdin, it reports lines that smell like secrets — **line, kind, and column only, never the matched text**. Seven v1 detectors: `github_token`, `aws_access_key`, `private_key`, `slack_token`, `api_key_sk`, `jwt`, `credential_assignment`. Findings are heuristics, not verdicts.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 5/5, planted-secret demo caught 5/5, independent Python cross-check agrees on clean and dirty files.
 
 ## PROPOSED — named and mapped
 
@@ -68,8 +67,8 @@ The failsafe at the threshold: below a declared line, damage counts less — a d
 ## Order of work
 
 1. **Mark of Blood** — ✅ cast 2026-12-25.
-2. **Scent of Blood** — next to cast; smallest unbuilt spell, serves secret-handling discipline directly.
-3. **Bloodworms** — after Scent; the first multi-process spell.
+2. **Scent of Blood** — ✅ cast 2026-12-25.
+3. **Bloodworms** — next; the first multi-process spell.
 4. The rest, as the work calls for them.
 
 ## Not in this book

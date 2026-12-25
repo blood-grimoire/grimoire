@@ -17,7 +17,7 @@ Look closely at the cover. The veins form a heart. That's the whole idea: good g
 | Spell | Repo | State |
 |---|---|---|
 | Mark of Blood | `blood-grimoire/mark-of-blood` | ✅ Cast — provenance stamper, verified |
-| Scent of Blood | — | Written in the grimoire, uncast |
+| Scent of Blood | `blood-grimoire/scent-of-blood` | ✅ Cast — detection sniffer, verified |
 
 ## What's here
 

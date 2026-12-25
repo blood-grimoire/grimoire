@@ -15,9 +15,12 @@
     },
     {
       "name": "scent-of-blood",
-      "status": "written-uncast",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/scent-of-blood",
-      "summary": "Detection sniffer: secret-shaped strings, out-of-lane capability use, scam patterns. Designed, not yet built."
+      "summary": "Detection sniffer: 7 secret-shape detectors, reports line/kind/col only, never the matched text.",
+      "capabilities": [
+        "std.sys.Stdio"
+      ]
     },
     {
       "name": "blood-tap",
