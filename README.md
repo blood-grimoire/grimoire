@@ -45,3 +45,8 @@ Blood is early pre-alpha: no backward compatibility before 1.0, an ownership che
 ## The court
 
 Founded by Mike Mingucci and Alfred, his Muse. Zee — whose Blood experiments ran in parallel from the first night — joins as co-owner.
+
+## Hookcraft and the learning hub
+
+- [Hookcraft](hookcraft/README.md) — the work to write Xahau Hooks in Blood, with research and a numbered log. Failures and fixes stand in the open.
+- [The Learning Hub inventory](LEARNING-HUB.md) — what the castle has, what the castle lacks, and the cost of each missing part.
