@@ -132,3 +132,14 @@ The rest sits with the maintainers: reviews, matrix runs, and scans.
 - Source: a first-hand read in the main chat, 2026-12-25. Full notes sit in `research/clot-notes.md`. The court downloaded nothing and installed nothing.
 - clot (isthisben, MIT, created 2026-12-25) is a 350 KB native macOS screen recorder that is also an MCP server, written in Blood with an Objective-C session layer. An agent calls record_demo and receives a local MP4. The keeper for the court is the MCP scoping design: scope bound at launch by allow flags, no full inventory from an unscoped server, one-take approvals inside a five-minute window, confined output, no overwrites. The design is doctrine input for the Grimoire MCP spellbook.
 - The tool is macOS-only and cannot run in the court stack today. The note files the tool as useful-later, for the Santa Box. A map gap also stands on record: clot carries the bloodlang topic, not blood-lang, so the TechDev009 discovery likely misses the repo.
+
+## 2026-12-25 — Hemoglobin: a web browser in Blood
+
+- Source: a link from Mike, 2026-12-25. Full notes sit in `research/hemoglobin-notes.md`. The review read source text only: the local clone tripped an execution-risk check, so no build, test, or binary ran.
+- Repo: `G-man3207/Hemoglobin`. License: GPL-3.0. Created 2026-12-24. Stars at review time: 14. Commits at review time: 1,317.
+- The work: a web browser written from scratch in Blood for Linux. Own HTML and CSS engines, own JavaScript engine, own WebAssembly interpreter, own video decoders, own network stack. 701 `.blood` files and 11,823,217 bytes of source, with 144 test files beside the sources. The pin is Blood 0.0.23, the court toolchain exactly.
+- The architecture is the court capability stance at application scale: the `engine` package declares `caps: []` and the compiler holds the jail, the browser process holds every capability, and one protocol file carries every page request.
+- The TLS witness: the README lists an outside audit of its TLS as missing work, and TLS 1.3 is Anomaly `pkg/tls`. The largest Blood project on record treats `pkg/tls` as unaudited. The court law stands: plain HTTP only, no TLS claim.
+- The Hook lane gains nothing and loses nothing: the repo holds zero Xahau, XRPL, or Hook API code, and its wasm engine runs wasm rather than producing it. The BloodHook pipeline stands unchanged.
+- The absorbs are knowledge, not code, and GPL bars code copying in any case: the `AGENTS.md` field notes on Blood 0.0.23 semantics, the caps-at-scale precedent, and the four-tool MCP minimalism rule. No trial ran. A trial needs the word from Mike.
+- Relation to the court: none. The court made no contact.
