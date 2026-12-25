@@ -45,3 +45,10 @@ The court surveyed the public Blood ecosystem on 2026-12-25. The full survey sit
 - Repo: `kaumnen/uq`. License: MIT. Stars at mining time: 15. Full notes sit in `research/two-more-sightings.md`.
 - The tool queries and converts seven data formats in one 2.4 MB binary. The tool serves an MCP server from the binary. The server cages an agent to one root folder. The design is a working reference for the court MCP spellbook.
 - **Trial run 2026-12-25 on the word from Mike.** The release binary stands on the court VM. Queries agree with Python on real court data. Conversions round-trip clean. An in-place edit changes exactly one line of a commented file. The MCP server passes a live smoke test inside its root cage. The tool is usable for daily agent work now. One claim fails in test: unsupported input exits 1, not 3.
+
+## 2026-12-25 — First Blood: Blood on Cloudflare Workers
+
+- Source: an X link from Mike, 2026-12-25. Full notes sit in `research/blood-on-cloudflare.md`.
+- Author: Steve Faulkner. Date: 2026-12-22. A small Blood example compiles to WebAssembly and runs on Cloudflare Workers. The demo ran 14 minutes after Blood 0.0.19 dropped.
+- A second sighting rides with the first. Matthew Phillips hosts Artery, an agent-designed Blood framework for Workers. The framework pairs the effect system with Workers Bindings. A function declares a need for KV or R2. The framework wires the binding.
+- The court site already runs on a Cloudflare Worker. The court builds nothing on this path yet. The notes record the path as open.
