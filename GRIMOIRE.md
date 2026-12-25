@@ -103,6 +103,37 @@ All fourteen spells are cast and verified. The chapters below this line are clos
 
 ---
 
+## CAST — the Communion writing
+
+The communication writing, adopted 2026-12-25 (see `strategy/COMMUNION-ADOPTED-2026-12-25.md`). Two paths — Native (first-party `pkg/http`, laboratory and local only) and Bridged (an independent host adapter with established TLS). Native HTTPS stays prohibited until TLS qualification. Every network spell answers to the COM battery, COM-01…12. **The battery stands 0/12: no gate is marked passed by any chapter below.** The first batch needs no WAN: four foundation spells, cast 2026-12-25.
+
+### Blood Vessel
+- **Repo:** [blood-grimoire/blood-vessel](https://github.com/blood-grimoire/blood-vessel)
+- **Stance:** Jailed — **Capabilities:** `std.sys.Stdio` only.
+- **What it does:** a URL validator. One URL per line in; one verdict per line out — the parsed scheme, host, port, path, query, and fragment, or the named failure reason (`bad_scheme`, `empty_host`, `bad_port`, `credentials_in_url`, `bad_percent`, and the rest of the court's list). Vessel validates text and fetches nothing. It speaks to COM-03 as support.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 10/10, binary 173,824 bytes, independent Python cross-check AGREEs byte for byte over a 50-entry corpus including the hostile cases (userinfo, unicode host, 0x7F in path, port 0, port 65536, port 99999).
+
+### Blood Gate
+- **Repo:** [blood-grimoire/blood-gate](https://github.com/blood-grimoire/blood-gate)
+- **Stance:** Jailed — **Capabilities:** `std.sys.Stdio`, `std.sys.Fs`, `std.sys.Env` (arguments). The spell reads exactly the policy file named on its command line; that confinement is a discipline of its code, not a sandbox, and the chapter says so.
+- **What it does:** a destination-policy gate. A policy file (allowed schemes, host patterns, allowed ports, cleartext and private-address stance) plus candidate URLs on stdin; every URL earns ALLOW, or DENY with the rule that decided it. The defaults fail closed and mirror `pkg/http`'s defaults. It speaks to COM-03.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 6/6, binary 195,536 bytes, independent Python cross-check AGREEs under both fixture policies over a 20-URL corpus hitting every rule.
+
+### Blood Measure
+- **Repo:** [blood-grimoire/blood-measure](https://github.com/blood-grimoire/blood-measure)
+- **Stance:** Jailed — **Capabilities:** `std.sys.Stdio` only.
+- **What it does:** a resource-limit measurer. A `LIMIT <max-bytes>` line, then a payload counted as raw bytes: byte count, line count, and the FNV-1a 64 digest (a checksum, not a cryptographic hash). Past the limit the verdict is EXCEEDED and names `at_byte`, the first byte over. It teaches the client side of COM-06.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 8/8, binary 147,968 bytes, independent Python cross-check AGREEs on 20 cases including binary payloads and the exact-limit boundary.
+- **Honest limit:** the spell holds its input in memory. It measures records, not endless streams.
+
+### Blood Mock
+- **Repo:** [blood-grimoire/blood-mock](https://github.com/blood-grimoire/blood-mock)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; the listener binds 127.0.0.1 only, by construction of `pkg/http`'s `listen()`.
+- **What it does:** the deterministic test server every later Communion spell tests against. Canned responses from a fixture file (path → status, headers, body), served by `pkg/http`'s own server side — the whole spell is Blood, no companion runner. An unlisted path earns a deterministic 404. It speaks to COM-11 as evidence practice.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 4/4, binary 685,104 bytes, live run served all three fixtures byte-exact plus the deterministic 404, and an independent Python predictor AGREEs with the live server on every response.
+
+---
+
 ## Order of work
 
 1. **Mark of Blood** — ✅ cast 2026-12-25.

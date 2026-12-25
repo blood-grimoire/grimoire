@@ -433,6 +433,46 @@
       "repo": "https://github.com/blood-grimoire/blood-lineage",
       "capabilities": [],
       "summary": "Trace Hook installation and replacement history on an account from ledger records, in order."
+    },
+    {
+      "name": "blood-vessel",
+      "status": "cast",
+      "repo": "https://github.com/blood-grimoire/blood-vessel",
+      "capabilities": [
+        "std.sys.Stdio"
+      ],
+      "summary": "URL validator (Communion writing): parses scheme/host/port/path/query/fragment per line and names the exact failure reason for invalid URLs. Validates text only; fetches nothing."
+    },
+    {
+      "name": "blood-gate",
+      "status": "cast",
+      "repo": "https://github.com/blood-grimoire/blood-gate",
+      "capabilities": [
+        "std.sys.Stdio",
+        "std.sys.Fs",
+        "std.sys.Env"
+      ],
+      "summary": "Destination policy gate (Communion writing): judges candidate URLs against a policy file and names the rule behind every DENY. Defaults fail closed, mirroring pkg/http."
+    },
+    {
+      "name": "blood-measure",
+      "status": "cast",
+      "repo": "https://github.com/blood-grimoire/blood-measure",
+      "capabilities": [
+        "std.sys.Stdio"
+      ],
+      "summary": "Resource-limit measurer (Communion writing): counts a byte payload exactly (bytes, lines, FNV-1a 64 digest) against a declared limit and names the first byte past it."
+    },
+    {
+      "name": "blood-mock",
+      "status": "cast",
+      "repo": "https://github.com/blood-grimoire/blood-mock",
+      "capabilities": [
+        "pkg/http",
+        "std.sys.Fs",
+        "std.sys.Stdio"
+      ],
+      "summary": "Deterministic HTTP test server (Communion writing): serves canned fixture responses on loopback only, written in Blood on pkg/http's server side, with a deterministic 404 for unlisted paths."
     }
   ]
 }
