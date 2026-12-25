@@ -78,10 +78,13 @@ A spell is **CAST** when it is built and verified, **WRITTEN** when its design i
 - **What it does:** the light self-heal — restores bruised text to a known-good state (BOM, CRLF, trailing whitespace, blank-line runs, final newline), with every mend named and counted, never silent.
 - **Receipts:** check ok, lint 0 findings, tests 4/4, 80 randomized bruised texts matching an independent implementation exactly.
 
-## PROPOSED — named and mapped
-
 ### Death Strike
-Self-heal, heavy: cleanup that heals more the more damage is on the target — recovery that scales with the mess it's cleaning.
+- **Repo:** [blood-grimoire/death-strike](https://github.com/blood-grimoire/death-strike)
+- **Capabilities:** `std.sys.Stdio` only.
+- **What it does:** the heavy self-heal — damage-scaled triage for text: every line scored (control bytes, carriage returns, trailing whitespace, duplicates, blanks), mended under the threshold, quarantined and named above it. The heal scales with the damage.
+- **Receipts:** check ok, lint 0 findings, tests 3/3, 60 randomized triages matching an independent implementation exactly.
+
+## PROPOSED — named and mapped
 
 ### Hysteria
 Overclock with a cost: burst mode that trades a hard, pre-declared budget for speed, and stops when the budget is spent.

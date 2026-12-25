@@ -101,9 +101,12 @@
     },
     {
       "name": "death-strike",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/death-strike",
-      "summary": "Heavy cleanup that scales with the damage on the target."
+      "summary": "Heavy self-heal: damage-scaled triage \u2014 mend under threshold, quarantine and name above it.",
+      "capabilities": [
+        "std.sys.Stdio"
+      ]
     },
     {
       "name": "hysteria",
