@@ -112,3 +112,11 @@ The rest sits with the maintainers: reviews, matrix runs, and scans.
 - The comparison matters more than the tools. The shelf publishes speed receipts: each tool against the incumbent, medians, named workloads. The Grimoire publishes agreement receipts: a second implementation must match. The classes complement. The court notes a method gap: the court tools publish no speed receipt, and speed is the first receipt a normie reads.
 - blood-fault stands read in full. The effect layer serves as a test double. A fault sweep checks an invariant at each failure point. A Python black-box suite checks the Blood demo from outside. The pattern is a keeper for spells that write files.
 - The nine other benchmarks are author claims, single-machine, unverified. The notes record the trust class.
+
+## 2026-12-25 — the TechDev009 catalog: the map, and the court absence in the map
+
+- Source: a full review in the main chat, 2026-12-25. The review read the whole README and analyzed the full dataset of 1,335 repos. Full notes sit in `research/techdev009-catalog-notes.md`.
+- The catalog at `TechDev009/awesome-blood` indexes 1,335 repos, curates 316, and features 32. A daily sync refreshes the data. The catalog is the ecosystem map of record.
+- The court stands absent from all 1,335 entries. The cause is mechanical: discovery needs the `blood-lang` topic, and the court repos carry none. The fix is prepared: tag the spell repos, the book, and bloodline, and the next sync picks the court up. The fix waits for the word from Mike. Topic edits are repo writes.
+- The comparison: the catalog is breadth, the Grimoire is depth. The map finds repos. The spellbook states what a spell may touch and whether the spell stands proven.
+- The finds by lane stand in the notes: an MCP cluster with a registry-over-MCP tracker, an approval-gated agent engine, an agent-memory database, a detect-secrets port at a claimed 2,200 times speed, parity porting tools, a DOOM engine in an X post, deterministic physics, a Durable Objects runtime, pure no-capability libraries at real size, and a power-loss journal with a plug-pulling simulator.
