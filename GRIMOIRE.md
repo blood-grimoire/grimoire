@@ -54,13 +54,16 @@ A spell is **CAST** when it is built and verified, **WRITTEN** when its design i
 - **What it does:** the surge governor — a token-bucket limiter that can feed: during a time-boxed surge window it grants beyond the bucket and records blood debt, repaid first from future refill. The window ends on schedule whether the load does or not.
 - **Receipts:** check ok, lint 0 findings, tests 4/4, 30 randomized surge scenarios matching an independent implementation line for line.
 
+### Blood Boil
+- **Repo:** [blood-grimoire/blood-boil](https://github.com/blood-grimoire/blood-boil)
+- **Capabilities:** `std.sys.Stdio` only.
+- **What it does:** the batch purge — a whole set of lines boiled under one declaration: trim, squeeze, lower, upper, purge, dedupe, sort, applied in the order named (order is proven to matter). Unknown ops refuse the whole boil.
+- **Receipts:** check ok, lint 0 findings, tests 4/4, 60 randomized boils matching an independent implementation exactly.
+
 ## PROPOSED — named and mapped
 
 ### Blood Presence
 The runtime stance: the mode a tool runs in, declared as its presence — its capability set, stated up front and worn openly.
-
-### Blood Boil
-AoE purge/transform: make everything in a set erupt at once — batch re-check, batch re-mark, bulk transform under one declaration.
 
 ### Dancing Rune Weapon
 Shadow twin: a second process that mimics the first one's actions for verification and replay — the sim-vs-verifier pattern, worn as a spell.

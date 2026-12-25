@@ -23,6 +23,7 @@ Look closely at the cover. The veins form a heart. That's the whole idea: good g
 | Heart Strike | `blood-grimoire/heart-strike` | ✅ Cast — cleaving kernel, verified |
 | Blood Tap | `blood-grimoire/blood-tap` | ✅ Cast — conversion tap, verified |
 | Vampiric Blood | `blood-grimoire/vampiric-blood` | ✅ Cast — surge governor, verified |
+| Blood Boil | `blood-grimoire/blood-boil` | ✅ Cast — batch purge, verified |
 
 ## What's here
 

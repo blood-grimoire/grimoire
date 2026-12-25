@@ -53,9 +53,12 @@
     },
     {
       "name": "blood-boil",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-boil",
-      "summary": "Batch purge/transform under one declaration."
+      "summary": "Batch purge/transform: a whole line set boiled under one ordered declaration of ops.",
+      "capabilities": [
+        "std.sys.Stdio"
+      ]
     },
     {
       "name": "vampiric-blood",
