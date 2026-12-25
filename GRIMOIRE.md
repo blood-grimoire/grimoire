@@ -90,10 +90,16 @@ A spell is **CAST** when it is built and verified, **WRITTEN** when its design i
 - **What it does:** overclock with a cost — frenzy levels multiply speed while bleeding a hard, pre-declared health budget; when the next job's price exceeds what remains, the frenzy breaks and the rest run at base speed. No silent overruns.
 - **Receipts:** check ok, lint 0 findings, tests 3/3, 50 randomized frenzies matching an independent implementation exactly.
 
-## PROPOSED — named and mapped
-
 ### Will of the Necropolis
-The failsafe at the threshold: below a declared line, damage counts less — a degraded-mode guard that keeps a tool standing when it would otherwise fall.
+- **Repo:** [blood-grimoire/will-of-the-necropolis](https://github.com/blood-grimoire/will-of-the-necropolis)
+- **Capabilities:** `std.sys.Stdio` only.
+- **What it does:** the failsafe at the threshold — a degraded-mode guard. Health above the floor: fallback orders for the fallen only. At or below the floor: last stand, fallbacks and hold orders for everything. A fallen probe with no declared fallback is a named breach. The fourteenth spell; the book is complete.
+- **Receipts:** check ok, lint 0 findings, tests 4/4, 50 randomized stands matching an independent implementation exactly, exit codes included.
+
+## The book is complete
+
+All fourteen spells are cast and verified. The chapters below this line are closed.
+
 
 ---
 

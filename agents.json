@@ -119,9 +119,12 @@
     },
     {
       "name": "will-of-the-necropolis",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/will-of-the-necropolis",
-      "summary": "Degraded-mode failsafe guard below a declared threshold."
+      "summary": "The degraded-mode guard: health, floor, fallbacks, hold orders, named breaches. The fourteenth spell.",
+      "capabilities": [
+        "std.sys.Stdio"
+      ]
     }
   ]
 }

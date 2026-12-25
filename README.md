@@ -29,6 +29,7 @@ Look closely at the cover. The veins form a heart. That's the whole idea: good g
 | Rune Tap | `blood-grimoire/rune-tap` | ✅ Cast — light self-heal, verified |
 | Death Strike | `blood-grimoire/death-strike` | ✅ Cast — heavy self-heal, verified |
 | Hysteria | `blood-grimoire/hysteria` | ✅ Cast — budgeted overclock, verified |
+| Will of the Necropolis | `blood-grimoire/will-of-the-necropolis` | ✅ Cast — degraded-mode guard, verified |
 
 ## What's here
 
