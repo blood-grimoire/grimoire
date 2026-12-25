@@ -2,6 +2,8 @@
 
 This page interviews the castle. It lists each part of a learning hub. It marks each part as present, partial, or missing. It gives each missing part a priority and a cost.
 
+Ecosystem sightings live in [ECOSYSTEM.md](ECOSYSTEM.md). The first entry records a public microGPT in pure Blood, with the claim and the scope of the claim.
+
 ## The name of the court
 
 The court and its apprentices carry one public name. The name is **sanguinerians**. A new sanguinerian starts as an apprentice. The book, the log, and the hub exist to teach that apprentice the craft.
