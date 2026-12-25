@@ -168,6 +168,15 @@ The second batch followed on Mike's advance green light, cast 2026-12-25: the ch
 
 Anything touching signing keys, wallets, payments, real user data, or production paths. That is not modesty; it is the law above.
 
+## Infrastructure — the blood-xrpl package
+
+Not a spell. A package, at `blood-grimoire/blood-xrpl`.
+
+- **What it is:** XRPL crypto for Blood. RIPEMD-160, key derivation and account IDs, Payment serialization, and signing glue for Ed25519 and secp256k1.
+- **Why it stands apart from the law above:** the court ruled this lane on its own terms on 2026-12-25. The package signs only on XRPL TESTNET, only with fresh throwaway keys, only in the lab. No spell in this book signs or submits. The package is not a spell, and it grants no spell a signer.
+- **Receipts:** 22 Blood tests pass, and lint reports 0 findings. Five independent Python cross-checks agree on 112 fields in total. Two capstone runs closed the pipeline end to end on testnet, with Blood at every byte step: the Ed25519 tx `EBEB9BD7…E7594763` in ledger 793004, and the secp256k1 tx `718C5F13…A1641D291` in ledger 793010. Both read tesSUCCESS, and both balances reconcile to the drop.
+- **Standing:** lab-grade, unaudited, no constant-time claim. The COM battery stands at 0 of 12 for this package. Finished is not qualified.
+
 ## PROPOSED — the second writing
 
 Named and mapped on Christmas night 2026, as the court looked outward — toward the ledger, toward other agents, toward scale. Each has its chapter repo and its emblem. None is cast; casting waits for the word.
