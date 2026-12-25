@@ -11,7 +11,7 @@ Mined 2026-12-25 in the main chat from an X post by @max_kelly (2026-12-23) and 
 
 ## The open question: an http package
 
-The court stdlib survey found no HTTP client in the Blood standard library. The fcb binaries bundle an `http` package. The package credit reads "MIT, Copyright (c) 2026 Anomaly." The location of the package is unknown. The lane needs the answer. An HTTP package changes the reach of future spells. The question stands open in this file until a sanguinerian answers the question with evidence.
+The court stdlib survey found no HTTP client in the Blood standard library. The fcb binaries bundle an `http` package. The package credit reads "MIT, Copyright (c) 2026 Anomaly." The question has an answer. The package lives in the anomalyco/blood repo at the path `pkg/http`. The package is a first-party package. The package is not part of the standard library. The full findings and a working proof sit in `research/http-in-blood.md`. A Blood program on the court VM fetched a page from a local server with the package. The fetch returned the exact served text.
 
 ## The benchmarks, with scope
 

@@ -30,6 +30,6 @@ The court surveyed the public Blood ecosystem on 2026-12-25. The full survey sit
 - Source: an X post by @max_kelly, 2026-12-23. The main chat mined the post and the repo on 2026-12-25. Full notes sit in `research/firecrawl-blood-notes.md`.
 - Repo: `kllymx/firecrawl-blood`. The tool is `fcb`. License: AGPL-3.0. Stars at mining time: 164.
 - The tool rewrites four Firecrawl Local commands in Blood. The codebase is the largest tested Blood codebase the court has found. The codebase serves as a study reference for HTTP fetch and HTML cleaning in Blood.
-- One open question matters to the court. The binaries bundle an `http` package with an Anomaly credit. The court stdlib survey found no HTTP client in the standard library. The location of the package is unknown.
+- One open question matters to the court. The binaries bundle an `http` package with an Anomaly credit. The court stdlib survey found no HTTP client in the standard library. The location is now known. The package lives at `pkg/http` in the anomalyco/blood repo. A court proof fetched a local page with the package on 2026-12-25. The findings sit in `research/http-in-blood.md`.
 - The benchmarks carry the scope in the open. On saved pages the tool beats the Rust original by a wide margin. On live pages the Rust tool wins by a small margin. The README states the limit in plain words.
 - The caveats stand in the notes file. The cloud fallback stands on by default. Any court trial turns the fallback off. No trial ran.
