@@ -26,6 +26,7 @@ Look closely at the cover. The veins form a heart. That's the whole idea: good g
 | Blood Boil | `blood-grimoire/blood-boil` | ✅ Cast — batch purge, verified |
 | Blood Presence | `blood-grimoire/blood-presence` | ✅ Cast — stance reader, verified |
 | Dancing Rune Weapon | `blood-grimoire/dancing-rune-weapon` | ✅ Cast — shadow twin, verified |
+| Rune Tap | `blood-grimoire/rune-tap` | ✅ Cast — light self-heal, verified |
 
 ## What's here
 

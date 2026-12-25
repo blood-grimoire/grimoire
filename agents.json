@@ -92,9 +92,12 @@
     },
     {
       "name": "rune-tap",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/rune-tap",
-      "summary": "Light self-heal to a known-good state."
+      "summary": "Light self-heal for bruised text: five named mends, every one reported.",
+      "capabilities": [
+        "std.sys.Stdio"
+      ]
     },
     {
       "name": "death-strike",

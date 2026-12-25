@@ -72,10 +72,13 @@ A spell is **CAST** when it is built and verified, **WRITTEN** when its design i
 - **What it does:** the shadow twin — an independent implementation of Blood Strike's stream specification plus a host that runs both weapons on the same stream and compares them: concord, or discord with the first divergent line named. The sim-vs-verifier pattern, worn as a spell.
 - **Receipts:** check ok, lint 0 findings, tests 2/2, concord on 1,000,000 values across every shared field, a planted off-by-one discord caught at line 1.
 
-## PROPOSED — named and mapped
-
 ### Rune Tap
-Self-heal, light: a recovery function that restores a tool or dataset to a known-good state from its own reserves.
+- **Repo:** [blood-grimoire/rune-tap](https://github.com/blood-grimoire/rune-tap)
+- **Capabilities:** `std.sys.Stdio` only.
+- **What it does:** the light self-heal — restores bruised text to a known-good state (BOM, CRLF, trailing whitespace, blank-line runs, final newline), with every mend named and counted, never silent.
+- **Receipts:** check ok, lint 0 findings, tests 4/4, 80 randomized bruised texts matching an independent implementation exactly.
+
+## PROPOSED — named and mapped
 
 ### Death Strike
 Self-heal, heavy: cleanup that heals more the more damage is on the target — recovery that scales with the mess it's cleaning.
