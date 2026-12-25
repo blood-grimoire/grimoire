@@ -66,6 +66,7 @@ A Hook runs only when a transaction touches the account. A Hook has no timer. A 
 
 - Function: the Hook counts tips per sender in state. At a milestone count, the Hook emits a small thank-you payment back.
 - Proof: tips accumulate in state. The milestone tip emits the thank-you. Balances reconcile.
+- Status: BUILT 2026-12-25, working name the Bloodbank. Proof level: live-fired. The chapter stands at `hookcraft/cookbook/bloodbank/`. Log entry 0010 records the build and the live fire. The chapter states the per-sender state growth and the accept-on-emission-failure choice in the open.
 
 ## The order (Alfred lean, Mike rules)
 
@@ -73,3 +74,5 @@ A Hook runs only when a transaction touches the account. A Hook has no timer. A 
 2. The Oracle Keeper. The oracle feeds the cage, the Offer Guard, and any website display.
 3. The Splitter. The parts stand proven in the cookbook. The win is quick.
 4. The rest follow by appetite.
+
+The ruled order stands complete. Mike ruled a queue of four builds on 2026-12-25: the Cage, the Oracle Keeper, the Splitter, and the Tip Jar with Memory. All four stand built at proof level live-fired: the Cage as Ribcage (log 0007), the Oracle Keeper as the Pulse (log 0008), the Splitter as Transfusion (log 0009), and the Tip Jar with Memory as the Bloodbank (log 0010). Six entries remain unbuilt: the Offer Guard, the Time Vault, the Faucet Guard, the Invoice Gate, the Two-Key Rule, and the Heartbeat Vault.

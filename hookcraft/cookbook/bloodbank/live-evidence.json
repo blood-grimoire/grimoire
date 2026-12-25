@@ -1,0 +1,204 @@
+{
+ "chapter": "bloodbank-the-tip-jar-with-memory",
+ "network": "xahau-testnet",
+ "jar": "rPieNRwRwQafVf6ctcrh4ByxskXU2NT17o",
+ "alice": "rfWfav3DP4ATKMP2WdcyWuT6iSszb1m8EP",
+ "bob": "r3WsjMsBnfxNtKuydHdABaibLSLS8vNtWe",
+ "parameters": {
+  "MIN": "1000000 drops (1 XAH)",
+  "MILE": "3",
+  "THX": "1000000 drops (1 XAH)"
+ },
+ "install": {
+  "hash": "A31F16A606AE7FDA3C1E8AEF7239C19D6A3898E6F3313667E7A23E6EF91E24FD",
+  "result": "tesSUCCESS",
+  "executions": []
+ },
+ "cases": [
+  {
+   "label": "a1-alice-tip-1",
+   "from": "rfWfav3DP4ATKMP2WdcyWuT6iSszb1m8EP",
+   "dropsIn": "2000000",
+   "hash": "805B6E042C65E83B532DBA43089F60E932FB195FBBEA89CDF7719E784A87DEEB",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ],
+   "balancesBefore": {
+    "jar": "995000000",
+    "alice": "1000000000",
+    "bob": "1000000000"
+   },
+   "emitted": null,
+   "balancesAfter": {
+    "jar": "997000000",
+    "alice": "997000000",
+    "bob": "1000000000"
+   },
+   "tipperFee": "1000000",
+   "jarDelta": "2000000"
+  },
+  {
+   "label": "a2-alice-tip-2",
+   "from": "rfWfav3DP4ATKMP2WdcyWuT6iSszb1m8EP",
+   "dropsIn": "2000000",
+   "hash": "FFC651C6E0B761152E175C9E590A54B34AF605EA16E03703B3B5FCFE01E80B43",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 3,
+     "HookEmitCount": 0
+    }
+   ],
+   "balancesBefore": {
+    "jar": "997000000",
+    "alice": "997000000",
+    "bob": "1000000000"
+   },
+   "emitted": null,
+   "balancesAfter": {
+    "jar": "999000000",
+    "alice": "994000000",
+    "bob": "1000000000"
+   },
+   "tipperFee": "1000000",
+   "jarDelta": "2000000"
+  },
+  {
+   "label": "a3-alice-tip-3-milestone",
+   "from": "rfWfav3DP4ATKMP2WdcyWuT6iSszb1m8EP",
+   "dropsIn": "2000000",
+   "hash": "D0185B4DCDD0946DD4BB1B7A47E864BCF49EC75F7C7D9411904F851C58AE4AC7",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "thanks sent",
+     "HookStateChangeCount": 3,
+     "HookEmitCount": 1
+    }
+   ],
+   "balancesBefore": {
+    "jar": "999000000",
+    "alice": "994000000",
+    "bob": "1000000000"
+   },
+   "emitted": {
+    "hash": "B8BEF7E69F180E026686A04E0C72506AD631D944660F7D632553569C859A325F",
+    "amount": "1000000",
+    "fee": "10",
+    "sequence": 0,
+    "ledger": 15238510
+   },
+   "balancesAfter": {
+    "jar": "999999990",
+    "alice": "992000000",
+    "bob": "1000000000"
+   },
+   "tipperFee": "1000000",
+   "jarDelta": "999990"
+  },
+  {
+   "label": "b-bob-tip-1",
+   "from": "r3WsjMsBnfxNtKuydHdABaibLSLS8vNtWe",
+   "dropsIn": "2000000",
+   "hash": "E0A9120D01C3AD03E3B474F7107A06EE353256262040B461EC6E4F194DD94B9D",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 2,
+     "HookEmitCount": 0
+    }
+   ],
+   "balancesBefore": {
+    "jar": "999999990",
+    "alice": "992000000",
+    "bob": "1000000000"
+   },
+   "emitted": null,
+   "balancesAfter": {
+    "jar": "1001999990",
+    "alice": "992000000",
+    "bob": "997000000"
+   },
+   "tipperFee": "1000000",
+   "jarDelta": "2000000"
+  },
+  {
+   "label": "c-alice-below-min",
+   "from": "rfWfav3DP4ATKMP2WdcyWuT6iSszb1m8EP",
+   "dropsIn": "500000",
+   "hash": "1766CE00D5801F26B8CABBA52AE909D115BB738B1E99B26DB400447603744428",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ],
+   "balancesBefore": {
+    "jar": "1001999990",
+    "alice": "992000000",
+    "bob": "997000000"
+   },
+   "emitted": null,
+   "balancesAfter": {
+    "jar": "1002499990",
+    "alice": "990500000",
+    "bob": "997000000"
+   },
+   "tipperFee": "1000000",
+   "jarDelta": "500000"
+  }
+ ],
+ "stateReadBack": {
+  "alice": {
+   "label": "alice count",
+   "index": "760D1AF4A55D323533C6E53CA7A775C2E1E4969D6451C8FDFAB8DFFB5025B105",
+   "HookStateData": "0000000000000003",
+   "value": 3,
+   "PreviousTxnID": "D0185B4DCDD0946DD4BB1B7A47E864BCF49EC75F7C7D9411904F851C58AE4AC7"
+  },
+  "bob": {
+   "label": "bob count",
+   "index": "C119225D014BCF51A5106FD9AF274EB55BEE64B6699D4E3D18A8906743A46274",
+   "HookStateData": "0000000000000001",
+   "value": 1,
+   "PreviousTxnID": "E0A9120D01C3AD03E3B474F7107A06EE353256262040B461EC6E4F194DD94B9D"
+  },
+  "tot": {
+   "label": "TOT",
+   "index": "EE4164AE7C7AF9D55954BE23E206551309C0FAA0FD009B5E99F662E025131D91",
+   "HookStateData": "0000000000000004",
+   "value": 4,
+   "PreviousTxnID": "E0A9120D01C3AD03E3B474F7107A06EE353256262040B461EC6E4F194DD94B9D"
+  }
+ },
+ "reconciliation": {
+  "aliceTips": "6500000 drops out (3 x 2000000 + 1 x 500000)",
+  "aliceTipFees": "1000000 + 1000000 + 1000000 + 1000000",
+  "thankYouIn": "1000000 drops",
+  "jarIn": "8500000 drops (6500000 alice + 2000000 bob)",
+  "jarOut": "1000000 drops thank-you",
+  "emittedFee": "10",
+  "finalBalances": {
+   "jar": "1002499990",
+   "alice": "990500000",
+   "bob": "997000000"
+  },
+  "aliceCount": 3,
+  "bobCount": 1,
+  "totCount": 4
+ }
+}
