@@ -16,79 +16,79 @@
     {
       "name": "scent-of-blood",
       "status": "written-uncast",
-      "repo": null,
+      "repo": "https://github.com/blood-grimoire/scent-of-blood",
       "summary": "Detection sniffer: secret-shaped strings, out-of-lane capability use, scam patterns. Designed, not yet built."
     },
     {
       "name": "blood-tap",
       "status": "proposed",
-      "repo": null,
+      "repo": "https://github.com/blood-grimoire/blood-tap",
       "summary": "Conversion utilities: format, token, cache."
     },
     {
       "name": "blood-strike",
       "status": "proposed",
-      "repo": null,
+      "repo": "https://github.com/blood-grimoire/blood-strike",
       "summary": "The core compute kernel pattern."
     },
     {
       "name": "heart-strike",
       "status": "proposed",
-      "repo": null,
+      "repo": "https://github.com/blood-grimoire/heart-strike",
       "summary": "Cleaving kernel: a record and its linked neighbor together."
     },
     {
       "name": "blood-presence",
       "status": "proposed",
-      "repo": null,
+      "repo": "https://github.com/blood-grimoire/blood-presence",
       "summary": "Runtime stance: a tool's declared capability set, worn openly."
     },
     {
       "name": "blood-boil",
       "status": "proposed",
-      "repo": null,
+      "repo": "https://github.com/blood-grimoire/blood-boil",
       "summary": "Batch purge/transform under one declaration."
     },
     {
       "name": "vampiric-blood",
       "status": "proposed",
-      "repo": null,
+      "repo": "https://github.com/blood-grimoire/vampiric-blood",
       "summary": "Time-boxed surge mode under load."
     },
     {
       "name": "bloodworms",
       "status": "proposed",
-      "repo": null,
+      "repo": "https://github.com/blood-grimoire/bloodworms",
       "summary": "Tiny jailed checker processes feeding results back to a host."
     },
     {
       "name": "dancing-rune-weapon",
       "status": "proposed",
-      "repo": null,
+      "repo": "https://github.com/blood-grimoire/dancing-rune-weapon",
       "summary": "Shadow-twin verifier: mimic for verification and replay."
     },
     {
       "name": "rune-tap",
       "status": "proposed",
-      "repo": null,
+      "repo": "https://github.com/blood-grimoire/rune-tap",
       "summary": "Light self-heal to a known-good state."
     },
     {
       "name": "death-strike",
       "status": "proposed",
-      "repo": null,
+      "repo": "https://github.com/blood-grimoire/death-strike",
       "summary": "Heavy cleanup that scales with the damage on the target."
     },
     {
       "name": "hysteria",
       "status": "proposed",
-      "repo": null,
+      "repo": "https://github.com/blood-grimoire/hysteria",
       "summary": "Overclock with a hard, pre-declared budget."
     },
     {
       "name": "will-of-the-necropolis",
       "status": "proposed",
-      "repo": null,
+      "repo": "https://github.com/blood-grimoire/will-of-the-necropolis",
       "summary": "Degraded-mode failsafe guard below a declared threshold."
     }
   ]
