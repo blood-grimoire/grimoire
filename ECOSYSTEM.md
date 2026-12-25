@@ -104,3 +104,11 @@ The rest sits with the maintainers: reviews, matrix runs, and scans.
 - First sighting of DSP in Blood: a synthesized organ compiles to WebAssembly and streams through an AudioWorklet. Oscillators, filters, and echoes stand in the language. The Defense sound path and SanguineOS ambience gain a proven route.
 - First sighting of a Blood CPU ray tracer. The visuals ship as pre-rendered films. The browser tracks the keys from the same camera. Heavy beauty offline, light interaction live.
 - The build pins Blood 0.0.19. The repo holds no top-level license. The court studies techniques and lifts no code.
+
+## 2026-12-25 — the ibraschwan shelf: ten tools, two receipt classes
+
+- Source: a review in the main chat, 2026-12-25. Full notes sit in `research/ibraschwan-shelf-notes.md`.
+- Author İbrahim Çoban published ten MIT Blood tools in one day: diff, pixel, scan, srt, wave, jsonl, context, touchstone, fault, trace. The author also keeps a third awesome-blood list.
+- The comparison matters more than the tools. The shelf publishes speed receipts: each tool against the incumbent, medians, named workloads. The Grimoire publishes agreement receipts: a second implementation must match. The classes complement. The court notes a method gap: the court tools publish no speed receipt, and speed is the first receipt a normie reads.
+- blood-fault stands read in full. The effect layer serves as a test double. A fault sweep checks an invariant at each failure point. A Python black-box suite checks the Blood demo from outside. The pattern is a keeper for spells that write files.
+- The nine other benchmarks are author claims, single-machine, unverified. The notes record the trust class.
