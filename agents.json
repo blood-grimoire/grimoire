@@ -59,9 +59,12 @@
     },
     {
       "name": "vampiric-blood",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/vampiric-blood",
-      "summary": "Time-boxed surge mode under load."
+      "summary": "Surge governor: token bucket plus a time-boxed feeding window; borrowed capacity becomes debt repaid first.",
+      "capabilities": [
+        "std.sys.Stdio"
+      ]
     },
     {
       "name": "bloodworms",

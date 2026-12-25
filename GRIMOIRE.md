@@ -48,6 +48,12 @@ A spell is **CAST** when it is built and verified, **WRITTEN** when its design i
 - **What it does:** conversion — a tap between the forms agents fumble: hex, base64 (RFC 4648), decimal/hex, byte counts human and back, durations both ways. Unknown conversions refused by name.
 - **Receipts:** check ok, lint 0 findings, tests 4/4, 200 random strings cross-checked against Python's stdlib in both directions.
 
+### Vampiric Blood
+- **Repo:** [blood-grimoire/vampiric-blood](https://github.com/blood-grimoire/vampiric-blood)
+- **Capabilities:** `std.sys.Stdio` only.
+- **What it does:** the surge governor — a token-bucket limiter that can feed: during a time-boxed surge window it grants beyond the bucket and records blood debt, repaid first from future refill. The window ends on schedule whether the load does or not.
+- **Receipts:** check ok, lint 0 findings, tests 4/4, 30 randomized surge scenarios matching an independent implementation line for line.
+
 ## PROPOSED — named and mapped
 
 ### Blood Presence
@@ -55,9 +61,6 @@ The runtime stance: the mode a tool runs in, declared as its presence — its ca
 
 ### Blood Boil
 AoE purge/transform: make everything in a set erupt at once — batch re-check, batch re-mark, bulk transform under one declaration.
-
-### Vampiric Blood
-Surge mode: a temporary capacity boost under load, time-boxed, that ends on schedule whether the load does or not.
 
 ### Dancing Rune Weapon
 Shadow twin: a second process that mimics the first one's actions for verification and replay — the sim-vs-verifier pattern, worn as a spell.
