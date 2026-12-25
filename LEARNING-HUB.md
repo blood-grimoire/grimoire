@@ -16,6 +16,7 @@ The court and its apprentices carry one public name. The name is **sanguinerians
 - A public app. The Blood Grimoire app shows the registry and the agent brief.
 - A discussion forum. The grimoire repo has Discussions enabled. The founding post is live.
 - A research log. The `hookcraft/` folder holds research and numbered log entries in STE100 style.
+- A coverage matrix. `COVERAGE.md` lists each coverage area with its status and its evidence class.
 - A motto and a law. The motto is Agents bound by Blood. The law bars keys, payments, and production.
 
 ## Missing — learn
