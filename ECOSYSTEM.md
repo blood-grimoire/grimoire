@@ -81,3 +81,10 @@ The rest sits with the maintainers: reviews, matrix runs, and scans.
 - The toolchain pin is Blood 0.0.23. The pin matches the court toolchain exactly. The doctor command enforces the pin.
 - The architecture follows the Elm pattern. Blood tests drive the rendered screen with no device. Each generated app ships an AGENTS.md for coding agents.
 - The limits are plain: early alpha, simulator trials only, no real phone yet. The court files the project as a future-use reference. The court adopts nothing today.
+
+## 2026-12-25 — the other books
+
+- Source: a first-hand check in the main chat, 2026-12-25. Full notes sit in `research/rival-books-notes.md`.
+- The Book of Blood is an independent community guide: 16 chapters that teach the language. Live examples run in the page as Blood WebAssembly modules with zero host imports. JavaScript only draws the result. The court notes the pattern for the game build: a zero-import core is the cleanest guest.
+- A second guide exists: Blood: The Complete Guide, a free PDF of 198 pages, examples tested on Blood 0.0.19.
+- The distinction stands in the notes. The rivals are textbooks. The Grimoire is a spellbook: working programs, cast and cross-checked, one living on a ledger. No collision. The gravity helps every book in the room.
