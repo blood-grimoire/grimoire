@@ -1,0 +1,72 @@
+# The Hookcraft backlog — Hooks to develop
+
+Filed 2026-12-25 from a planning pass with Mike. Each entry names the function, the shape, and the proof the chapter needs. The law stands for every entry: testnet first, throwaway accounts, no mainnet without a separate word from Mike.
+
+## The capability model (the shape every design must fit)
+
+A Hook runs only when a transaction touches the account. A Hook has no timer. A Hook has no network access. A Hook sees the triggering transaction, ledger objects the Hook slots, and the Hook own state. A Hook can do four things: accept, roll back, write state, and emit transactions. Every design in this list is a composition of those four moves. The brain lives off-chain. The Hook is the reflex and the cage.
+
+## The list
+
+### 1. The Cage — a guard Hook for a trading account
+
+- Function: the Hook vetoes outgoing transactions from the account. Rules: a max size per transaction, an allowlist of destinations, a daily cap in Hook state, a kill-switch parameter.
+- Why first: the pattern completes the caged-autonomy shape. An off-chain agent proposes trades. The cage disposes, on-chain, and the agent cannot exceed the cage even if the agent fails or is compromised.
+- Proof: install on a throwaway account. Fire an in-rules trade (accept), an over-size trade (rollback), an off-allowlist trade (rollback), and the kill switch (all rollback).
+
+### 2. The Oracle Keeper — a validated price intake
+
+- Function: one authorized updater account sends the price in a transaction. The Hook checks the sender, checks the price against sanity bounds and a max change per update, and writes price plus ledger time to Hook state. Any website reads the state through the node API.
+- Why second: the oracle feeds the Cage and the Offer Guard below. The website read is off-chain and free. The Hook guarantees only authorized, in-bounds updates ever land.
+- Proof: an update from the updater lands. An update from a stranger rolls back. An out-of-bounds jump rolls back. The state read returns the stored price and time.
+
+### 3. The Splitter — shares on receipt
+
+- Function: an incoming payment is split by fixed percentages. The Hook emits one payment per share account. The cookbook tithe chapter (Ch. 7) is the seed pattern.
+- Use: royalties, payroll shares, a tip jar with partners.
+- Proof: one payment in. The emitted payments land. The balances reconcile to the drop, fees named.
+
+### 4. The Offer Guard — a price band on offers
+
+- Function: the Hook reads the Oracle Keeper state. An OfferCreate from the account rolls back when the offer price stands outside a parameter band around the oracle price.
+- Why: the trading cage gains a price input. The account cannot fat-finger an offer far from market.
+- Proof: an in-band offer stands. An out-of-band offer rolls back.
+
+### 5. The Time Vault — a savings lock
+
+- Function: the Hook accepts incoming payments. Outgoing payments roll back until a ledger time set by parameter. After the time, outgoing payments pass.
+- Proof: an early withdrawal rolls back. A withdrawal after the time passes. Testnet ledger time drives both proofs.
+
+### 6. The Faucet Guard — a rate limiter
+
+- Function: the Hook counts claims per account per period in Hook state. Claims past the cap roll back. The period resets by ledger time in state.
+- Use: giveaway and faucet accounts that must not drain.
+- Proof: claims to the cap pass. The next claim rolls back. A claim in the next period passes.
+
+### 7. The Invoice Gate — exact-match intake
+
+- Function: the Hook accepts a payment only when the amount equals a parameter amount and a memo or parameter carries the invoice mark. A wrong payment emits a refund payment back to the sender.
+- Proof: the exact payment lands. A wrong-amount payment rolls back or refunds, with the emitted refund in the ledger evidence.
+
+### 8. The Two-Key Rule — a threshold approval
+
+- Function: an outgoing transaction above a parameter threshold rolls back unless a matching approval payment from a second named account stands in state within a window. The approval writes state. The spend consumes the approval.
+- Proof: a large spend without approval rolls back. An approval lands. The same spend passes. A second spend without a fresh approval rolls back.
+
+### 9. The Heartbeat Vault — a dead-man drip
+
+- Function: the owner sends a heartbeat transaction. The Hook writes the heartbeat ledger time to state. A claim transaction from the beneficiary rolls back while the heartbeat is fresh. After the expiry window, the claim emits the balance to the beneficiary.
+- Limit, stated plainly: the Hook cannot act alone. A person or agent must send the claim. The vault is reactive, never autonomous.
+- Proof: a claim inside the window rolls back. A heartbeat moves the window. A claim after expiry emits.
+
+### 10. The Tip Jar with Memory
+
+- Function: the Hook counts tips per sender in state. At a milestone count, the Hook emits a small thank-you payment back.
+- Proof: tips accumulate in state. The milestone tip emits the thank-you. Balances reconcile.
+
+## The order (Alfred lean, Mike rules)
+
+1. The Cage. The cage completes the agent story and guards every later trading design.
+2. The Oracle Keeper. The oracle feeds the cage, the Offer Guard, and any website display.
+3. The Splitter. The parts stand proven in the cookbook. The win is quick.
+4. The rest follow by appetite.
