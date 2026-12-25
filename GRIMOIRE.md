@@ -36,13 +36,16 @@ A spell is **CAST** when it is built and verified, **WRITTEN** when its design i
 - **What it does:** the core kernel. Two pure functions — fold (the same heartbeat as Mark of Blood's checksum) and mix (SplitMix64 finalizer) — shipped as Blood functions, as a C ABI shared library for any language, and as a Stdio CLI striking integer streams in one pass.
 - **Receipts:** check ok, lint 0 findings, tests 3/3, 1,000,000 integers struck in 0.061s with output matching an independent implementation exactly, 1,000 random ctypes fold+mix pairs in agreement.
 
+### Heart Strike
+- **Repo:** [blood-grimoire/heart-strike](https://github.com/blood-grimoire/heart-strike)
+- **Capabilities:** none — the cleaving kernel declares no services.
+- **What it does:** Blood Strike's twin: strikes two paired streams at once — both checksums, agreement/parting counts, total divergence, and a cleave checksum where identical pairs fold zero, so agreement cancels and parting rings loud. Ships as Blood functions, a C ABI library, and a Stdio CLI.
+- **Receipts:** check ok, lint 0 findings, tests 3/3, 1,000,000 pairs cleaved in 0.149s with every field matching an independent implementation, 1,000 random ctypes pairs in agreement.
+
 ## PROPOSED — named and mapped
 
 ### Blood Tap
 Conversion: wake a spent resource and convert it into a universal one — format, token, and cache conversion utilities.
-
-### Heart Strike
-The cleaving strike: a kernel that processes a record and its linked neighbor together — paired records, linked accounts, joined rows.
 
 ### Blood Presence
 The runtime stance: the mode a tool runs in, declared as its presence — its capability set, stated up front and worn openly.

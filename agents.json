@@ -37,9 +37,10 @@
     },
     {
       "name": "heart-strike",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/heart-strike",
-      "summary": "Cleaving kernel: a record and its linked neighbor together."
+      "summary": "The cleaving kernel: paired-record comparison in one pass; agreement cancels in the cleave checksum.",
+      "capabilities": []
     },
     {
       "name": "blood-presence",
