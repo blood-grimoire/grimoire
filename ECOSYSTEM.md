@@ -61,3 +61,15 @@ The court surveyed the public Blood ecosystem on 2026-12-25. The full survey sit
 - The game uses no image files and no model files. The models rise from nine shapes in Blood code. The only sound files are voices.
 - The tests live in Blood. One test plays a whole run and wins. The verification culture of the ecosystem shows again.
 - A sibling game stands in the README under the name Bloody Santa. The games corner of the ecosystem exists at day three.
+
+## 2026-12-25 — the court knocks
+
+Mike gave the word on 2026-12-25. The court submitted the Grimoire to all three lists. Five pull requests stand open. Each request states the court status exactly: spells at Cast, nothing Verified, nothing production.
+
+- neiii/awesome-blood, PR 65: five entries — the Grimoire, Mark of Blood, Bloodworms, Blood Presence, Scent of Blood.
+- AkashPriyadarshii/awesome-blood, PRs 14, 15, 16: the Grimoire, Mark of Blood, Scent of Blood. The list compile-tests each entry. The matrix stamps Blood 0.0.19. The court spells stand on 0.0.23. The PR bodies state the difference in the open.
+- hashgraph-online/awesome-blood, PR 56: three entries — the Grimoire, Mark of Blood, Scent of Blood, with the `blood-resource.json` addresses in the body.
+
+SanguineOS stands in no entry. The site is HTML and JavaScript, not Blood. Each Grimoire entry points to the book. The book links the site. The placement stays honest.
+
+The rest sits with the maintainers: reviews, matrix runs, and scans.
