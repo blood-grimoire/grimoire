@@ -66,10 +66,13 @@ A spell is **CAST** when it is built and verified, **WRITTEN** when its design i
 - **What it does:** the stance, read aloud. Scans a Blood program's source and renders its presence card: the services it may touch, its class (pure/stdio/io/open), law flags for the exfiltration shapes (net_with_fs, net_with_env), and a digest fingerprint of the stance. Run over the whole court, all nine cast spells stand in one presence — Host,Stdio, one shared digest, all clean.
 - **Receipts:** check ok, lint 0 findings, tests 4/4, court scan 9/9 with the cross-check in agreement on every card.
 
-## PROPOSED — named and mapped
-
 ### Dancing Rune Weapon
-Shadow twin: a second process that mimics the first one's actions for verification and replay — the sim-vs-verifier pattern, worn as a spell.
+- **Repo:** [blood-grimoire/dancing-rune-weapon](https://github.com/blood-grimoire/dancing-rune-weapon)
+- **Capabilities:** the twin is `std.sys.Stdio` only.
+- **What it does:** the shadow twin — an independent implementation of Blood Strike's stream specification plus a host that runs both weapons on the same stream and compares them: concord, or discord with the first divergent line named. The sim-vs-verifier pattern, worn as a spell.
+- **Receipts:** check ok, lint 0 findings, tests 2/2, concord on 1,000,000 values across every shared field, a planted off-by-one discord caught at line 1.
+
+## PROPOSED — named and mapped
 
 ### Rune Tap
 Self-heal, light: a recovery function that restores a tool or dataset to a known-good state from its own reserves.

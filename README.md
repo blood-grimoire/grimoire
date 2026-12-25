@@ -25,6 +25,7 @@ Look closely at the cover. The veins form a heart. That's the whole idea: good g
 | Vampiric Blood | `blood-grimoire/vampiric-blood` | ✅ Cast — surge governor, verified |
 | Blood Boil | `blood-grimoire/blood-boil` | ✅ Cast — batch purge, verified |
 | Blood Presence | `blood-grimoire/blood-presence` | ✅ Cast — stance reader, verified |
+| Dancing Rune Weapon | `blood-grimoire/dancing-rune-weapon` | ✅ Cast — shadow twin, verified |
 
 ## What's here
 
