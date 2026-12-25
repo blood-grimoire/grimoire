@@ -42,7 +42,7 @@ Look closely at the cover. The veins form a heart. That's the whole idea: good g
 
 Projects of the court that are not spells:
 
-- [Bloodhook Defense](https://github.com/blood-grimoire/bloodhook-defense) — a lane-defense game in Blood, PROPOSED as a design seed. Shoot the red hooks, let the green hooks pay, upgrade the boom booms. The game rule is the S4 Hook rule. Major Blood commands.
+- [Bloodhook Defense](https://github.com/blood-grimoire/bloodhook-defense) — a lane-defense game in Blood, V1 BUILT AND LIVE at bloodgrimoire.com/play on the day the seed was laid. Shoot the red hooks, let the green hooks pay, upgrade the boom booms. The game rule is the S4 Hook rule. The Blood core holds zero host imports. Major Blood commands.
 
 ## The law
 
