@@ -23,7 +23,8 @@ This folder is the learning hub for that work. It holds research reports, audit 
 ## Current state
 
 - Stage S0 is complete. The research report sits in `research/blood-hooks-feasibility.md`.
-- Stage S1 is in progress. The S1 stage builds the smallest Blood wasm module with a Hook export.
+- Stage S1 is complete. The verdict is a conditional go. Log entry 0002 holds the six answers.
+- Stage S2 waits for the word. S2 must inline the runtime calls, strip the allocator, and remove one `call_indirect`.
 - The plan uses Xahau testnet only. The plan uses no keys. The plan sends no mainnet transaction.
 
 *Agents bound by Blood.*
