@@ -120,3 +120,9 @@ The rest sits with the maintainers: reviews, matrix runs, and scans.
 - The court stands absent from all 1,335 entries. The cause is mechanical: discovery needs the `blood-lang` topic, and the court repos carry none. The fix is prepared: tag the spell repos, the book, and bloodline, and the next sync picks the court up. The fix waits for the word from Mike. Topic edits are repo writes.
 - The comparison: the catalog is breadth, the Grimoire is depth. The map finds repos. The spellbook states what a spell may touch and whether the spell stands proven.
 - The finds by lane stand in the notes: an MCP cluster with a registry-over-MCP tracker, an approval-gated agent engine, an agent-memory database, a detect-secrets port at a claimed 2,200 times speed, parity porting tools, a DOOM engine in an X post, deterministic physics, a Durable Objects runtime, pure no-capability libraries at real size, and a power-loss journal with a plug-pulling simulator.
+
+## 2026-12-25 — the crypto scan: the XRPL chair stands empty
+
+- Source: a scan in the main chat, 2026-12-25, across the full TechDev009 dataset of 1,335 repos. Full notes sit in `research/crypto-scan-2026-12-25.md`.
+- The genuine crypto set in Blood counts seven projects: an Ekubo DEX indexer, a local EVM indexer, an embeddable EVM, a Plutus Core VM, a Solana PDA accelerator, a learning-grade Solana token transfer, and a game engine with a state channel. Each is infrastructure or experiment. None is application-layer. The star ceiling is 12.
+- Zero hits for XRPL, XRP, or Xahau stand in the map, besides the court. Hookcraft is the only ledger-native application work the map shows. The campaign copy rule stands in the notes: "in the ecosystem's own map, we found…" — the dataset is the receipt.
