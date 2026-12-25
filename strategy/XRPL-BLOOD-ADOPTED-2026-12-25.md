@@ -18,3 +18,7 @@ The sustainability table stands as an internal sketch. C0BRA holds no public pri
 ## One claim stands flagged, not adopted
 
 SOL credits Blood with built-in property-based testing and finite-state model checking. The lane grepped the language docs and site on 2026-12-25. The search found no evidence for either feature. Effects and replaceable test services stand verified. The two named features stand unverified. No court document repeats them as fact.
+
+## Correction, appended 2026-12-25 — the verify flag
+
+The flag above stands corrected on one point. The lane first grepped the language docs and site and found no evidence. A later source check, prompted by the Gemini review, found `pkg/verify` in the anomalyco tree: a first-party, pure Blood verification library (caps empty) that ships property-based testing with shrinking (`pbt.blood`) and finite-state model checking (`model.blood`: explicit state models, exhaustive walks, liveness properties, linearizability and conformance engines). Its verdict type scopes itself honestly: a Proved verdict is a proof, a Bounded verdict is not, a Sampled verdict is evidence and never a proof. SOL's claim therefore stands substantially right at the package level. The features live in a first-party package, not in the core language. The lane flag was scoped too narrow and is corrected here in SOL's favor. No court build uses pkg/verify yet. Any future use names the package as the source.
