@@ -44,4 +44,4 @@ The court surveyed the public Blood ecosystem on 2026-12-25. The full survey sit
 
 - Repo: `kaumnen/uq`. License: MIT. Stars at mining time: 15. Full notes sit in `research/two-more-sightings.md`.
 - The tool queries and converts seven data formats in one 2.4 MB binary. The tool serves an MCP server from the binary. The server cages an agent to one root folder. The design is a working reference for the court MCP spellbook.
-- A trial of the tool needs the word from Mike. No install ran.
+- **Trial run 2026-12-25 on the word from Mike.** The release binary stands on the court VM. Queries agree with Python on real court data. Conversions round-trip clean. An in-place edit changes exactly one line of a commented file. The MCP server passes a live smoke test inside its root cage. The tool is usable for daily agent work now. One claim fails in test: unsupported input exits 1, not 3.
