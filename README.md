@@ -4,6 +4,8 @@
 
 # The Grimoire
 
+**Agents bound by Blood.**
+
 **Written in Blood.**
 
 The Grimoire is a book of blood magic: tools built with the [Blood language](https://github.com/anomalyco/blood) — small, fast, native programs whose reach is proven at compile time by the language's effects system. A tool in this book can only touch what it declares. Nothing else flows.
