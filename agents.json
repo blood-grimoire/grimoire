@@ -237,6 +237,90 @@
       "status": "proposed",
       "capabilities": [],
       "summary": "Sacrifice one component to save the whole: a supervisor that spends a worker to restore the host."
+    },
+    {
+      "name": "blood-sigil",
+      "status": "proposed",
+      "repo": "https://github.com/blood-grimoire/blood-sigil",
+      "capabilities": [],
+      "summary": "Validate an XRPL account address. Pure check: shape, checksum, no network."
+    },
+    {
+      "name": "blood-scale",
+      "status": "proposed",
+      "repo": "https://github.com/blood-grimoire/blood-scale",
+      "capabilities": [],
+      "summary": "Convert XRP and drops without floating-point errors. Integer math only."
+    },
+    {
+      "name": "blood-census",
+      "status": "proposed",
+      "repo": "https://github.com/blood-grimoire/blood-census",
+      "capabilities": [],
+      "summary": "Read account information and return it in a normalized shape with provenance."
+    },
+    {
+      "name": "blood-ties",
+      "status": "proposed",
+      "repo": "https://github.com/blood-grimoire/blood-ties",
+      "capabilities": [],
+      "summary": "Inspect trust lines: who trusts whom, for what, and how much."
+    },
+    {
+      "name": "blood-relic",
+      "status": "proposed",
+      "repo": "https://github.com/blood-grimoire/blood-relic",
+      "capabilities": [],
+      "summary": "Inspect NFT ownership on the ledger."
+    },
+    {
+      "name": "blood-echo",
+      "status": "proposed",
+      "repo": "https://github.com/blood-grimoire/blood-echo",
+      "capabilities": [],
+      "summary": "Inspect a validated transaction and return its facts in a stable shape."
+    },
+    {
+      "name": "blood-mirror",
+      "status": "proposed",
+      "repo": "https://github.com/blood-grimoire/blood-mirror",
+      "capabilities": [],
+      "summary": "Compare independent ledger responses and report where they disagree."
+    },
+    {
+      "name": "blood-covenant",
+      "status": "proposed",
+      "repo": "https://github.com/blood-grimoire/blood-covenant",
+      "capabilities": [],
+      "summary": "Validate an unsigned transaction against a policy before anyone is asked to sign."
+    },
+    {
+      "name": "blood-oath",
+      "status": "proposed",
+      "repo": "https://github.com/blood-grimoire/blood-oath",
+      "capabilities": [],
+      "summary": "Bind an approval to an exact transaction digest, so a yes names one transaction and no other."
+    },
+    {
+      "name": "blood-seal",
+      "status": "proposed",
+      "repo": "https://github.com/blood-grimoire/blood-seal",
+      "capabilities": [],
+      "summary": "Produce a structured verification receipt that a third party can check."
+    },
+    {
+      "name": "blood-ward",
+      "status": "proposed",
+      "repo": "https://github.com/blood-grimoire/blood-ward",
+      "capabilities": [],
+      "summary": "Reject prohibited transaction fields before a transaction moves further."
+    },
+    {
+      "name": "blood-oracle",
+      "status": "proposed",
+      "repo": "https://github.com/blood-grimoire/blood-oracle",
+      "capabilities": [],
+      "summary": "Return normalized ledger observations with provenance attached."
     }
   ]
 }

@@ -182,3 +182,55 @@ Named and mapped on Christmas night 2026, as the court looked outward — toward
 - **Repo:** [blood-grimoire/death-pact](https://github.com/blood-grimoire/death-pact)
 - **What it would do:** Sacrifice one component to save the whole: a supervisor that spends a worker to restore the host.
 
+## PROPOSED — the third writing (the Ledger writing)
+
+Named on 2026-12-25 from SOL's strategic review, as the court looked at the ledger itself. Twelve spells for XRPL work: inspection, validation, exact arithmetic. First versions work on synthetic fixtures or public ledger data. Network access stays in an existing trusted adapter. The spell computes and validates. The spell never signs.
+
+### Blood Sigil
+- Repo: https://github.com/blood-grimoire/blood-sigil
+- What it would do: Validate an XRPL account address. Pure check: shape, checksum, no network.
+
+### Blood Scale
+- Repo: https://github.com/blood-grimoire/blood-scale
+- What it would do: Convert XRP and drops without floating-point errors. Integer math only.
+
+### Blood Census
+- Repo: https://github.com/blood-grimoire/blood-census
+- What it would do: Read account information and return it in a normalized shape with provenance.
+
+### Blood Ties
+- Repo: https://github.com/blood-grimoire/blood-ties
+- What it would do: Inspect trust lines: who trusts whom, for what, and how much.
+
+### Blood Relic
+- Repo: https://github.com/blood-grimoire/blood-relic
+- What it would do: Inspect NFT ownership on the ledger.
+
+### Blood Echo
+- Repo: https://github.com/blood-grimoire/blood-echo
+- What it would do: Inspect a validated transaction and return its facts in a stable shape.
+
+### Blood Mirror
+- Repo: https://github.com/blood-grimoire/blood-mirror
+- What it would do: Compare independent ledger responses and report where they disagree.
+
+### Blood Covenant
+- Repo: https://github.com/blood-grimoire/blood-covenant
+- What it would do: Validate an unsigned transaction against a policy before anyone is asked to sign.
+
+### Blood Oath
+- Repo: https://github.com/blood-grimoire/blood-oath
+- What it would do: Bind an approval to an exact transaction digest, so a yes names one transaction and no other.
+
+### Blood Seal
+- Repo: https://github.com/blood-grimoire/blood-seal
+- What it would do: Produce a structured verification receipt that a third party can check.
+
+### Blood Ward
+- Repo: https://github.com/blood-grimoire/blood-ward
+- What it would do: Reject prohibited transaction fields before a transaction moves further.
+
+### Blood Oracle
+- Repo: https://github.com/blood-grimoire/blood-oracle
+- What it would do: Return normalized ledger observations with provenance attached.
+
