@@ -143,3 +143,9 @@ The rest sits with the maintainers: reviews, matrix runs, and scans.
 - The Hook lane gains nothing and loses nothing: the repo holds zero Xahau, XRPL, or Hook API code, and its wasm engine runs wasm rather than producing it. The BloodHook pipeline stands unchanged.
 - The absorbs are knowledge, not code, and GPL bars code copying in any case: the `AGENTS.md` field notes on Blood 0.0.23 semantics, the caps-at-scale precedent, and the four-tool MCP minimalism rule. No trial ran. A trial needs the word from Mike.
 - Relation to the court: none. The court made no contact.
+
+## 2026-12-25 — oh-my-blood: an agent harness in Blood, signal not tool
+
+- Source: a first-hand read in the main chat, 2026-12-25. Full notes sit in `research/omb-notes.md`. The court downloaded nothing and installed nothing.
+- oh-my-blood (G-man3207, MIT, Blood 0.0.20) is a minimal terminal coding agent in Blood: one 6.6 MB binary, bring-your-own model, tools, subagents, resumable sessions. The keepsakes are the benchmark method (a fake model server, hidden tests, raw data in the repo, the author discounting his own headline) and the size receipts (6.6 MB, 52 ms start, 5.8 MB RAM).
+- The verdict stands in the author own warning: the harness sends real API keys over unaudited Blood TLS and runs model commands without approval gates. Three strikes against court law. Signal, not a tool.
