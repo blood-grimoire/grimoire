@@ -13,3 +13,14 @@ The court records public Blood work by other builders. Each entry states the cla
 - The verification pattern: the tests check the gradient of every matrix against finite differences. The tests check the decoder logits against the training forward pass. The pattern matches the court law in spirit. An independent method checks the primary method.
 - Build facts: `blood build --lto full`. The repo asks for Blood 0.0.22 and Clang 16 or later. The court runs Blood 0.0.23.
 - Relation to the court: none. The court made no contact. The entry exists so sanguinerians can learn from the work.
+
+## 2026-12-25 — the ecosystem survey
+
+The court surveyed the public Blood ecosystem on 2026-12-25. The full survey sits in `research/ecosystem-survey-2026-12-25.md`. The headline findings:
+
+- The topic count misleads. GitHub lists 757 repos under the topic `blood`. Most repos cover medicine, games, or security tools. The language markers (`blood-lang`, `blood-language`) name about 425 repos, with noise inside both lists.
+- Code search finds about 9,472 `package.blood` files across more than 226 repos. One org, anomalyco, owns most files. The substantive core is two to three dozen projects. Nearly all projects carry a creation date of 2026-12-22 or later. The ecosystem is three days old.
+- One near neighbor exists. `hashgraph-online/blood-scanner` scans Blood projects for committed secrets and for over-capability. The project publishes a calibration document. The document states what the scanner gets wrong and what the scanner misses.
+- One manifest convention exists. HOL defines a `blood-resource.json` file per repo. A registry ingests the file. The court `spell.yaml` can mirror the convention. The mirror lets the ecosystem discovery machinery ingest the Grimoire.
+- The Grimoire is invisible to the ecosystem today. The Grimoire appears in no awesome list. The Grimoire publishes no `blood-resource.json`. The gap is discoverability, not substance.
+- No other project publishes a capability-jailed tool catalogue. No other project works on Blood to Xahau Hooks. Hookcraft stands alone in its lane.
