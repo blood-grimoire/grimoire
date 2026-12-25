@@ -13,6 +13,7 @@ A Hook runs only when a transaction touches the account. A Hook has no timer. A 
 - Function: the Hook vetoes outgoing transactions from the account. Rules: a max size per transaction, an allowlist of destinations, a daily cap in Hook state, a kill-switch parameter.
 - Why first: the pattern completes the caged-autonomy shape. An off-chain agent proposes trades. The cage disposes, on-chain, and the agent cannot exceed the cage even if the agent fails or is compromised.
 - Proof: install on a throwaway account. Fire an in-rules trade (accept), an over-size trade (rollback), an off-allowlist trade (rollback), and the kill switch (all rollback).
+- Status: BUILT 2026-12-25, working name Ribcage. Proof level: live-fired. The chapter stands at `hookcraft/cookbook/ribcage/`. Log entry 0007 records the build and the live fire. Version 1 guards outgoing native Payments; the kill switch covers every outgoing type. The chapter write-up states the v1 limits in the open.
 
 ### 2. The Oracle Keeper — a validated price intake
 

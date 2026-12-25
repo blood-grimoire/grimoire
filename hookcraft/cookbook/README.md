@@ -13,6 +13,10 @@ The cookbook holds one Blood spell per Hook API function family. Stage S4 proved
 7. `07-etxn-emit/` — emitted transactions, `etxn_reserve`, `etxn_details`, `etxn_fee_base`, and `emit`. Proof level: live-fired. The first live attempt failed, and the chapter records the failure and the fix.
 8. `08-util-conversions/` — address conversions, `util_accid` and `util_raddr`. Proof level: validated and stub-checked.
 
+## Beyond the eight
+
+- `ribcage/` — the Cage, backlog build 1. A guard Hook over outgoing transactions: a per-transaction maximum, a destination allowlist, a daily cap in state, and a kill switch, all set by parameters. Proof level: live-fired. Log entry 0007 records the build.
+
 ## The shape of a chapter
 
 Each chapter folder holds five files. The file `main.blood` holds the Blood source of the spell. The file `package.blood` holds the package declaration. The file `module.wasm` holds the built module after the pipeline. The file `hook-validate.json` holds the validator result from the public testnet. The file `README.md` holds the write-up. A live-fired chapter also holds a `live-evidence.json` file. The evidence file holds addresses, transaction hashes, and balances. The evidence file holds no seeds.

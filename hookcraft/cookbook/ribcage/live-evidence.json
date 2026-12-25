@@ -1,0 +1,155 @@
+{
+ "chapter": "ribcage-the-cage",
+ "network": "xahau-testnet",
+ "caged": "rLDg9iqtNWSMhZJEr89TWLKsesKP5bTNqj",
+ "friend": "rUvgQPr6aPA8SVXCg3YBan2LdpzfmV3BdQ",
+ "stranger": "rMgny47oUHs9s8YA5LkwyJDHyPrt1Chi7T",
+ "parameters": {
+  "MAXTX": "20000000 drops (20 XAH)",
+  "DCAP": "35000000 drops (35 XAH)",
+  "ALW1": "82D052573E8DBDA04E5965DC42D68CB711764DA2"
+ },
+ "install1": {
+  "label": "rules-only",
+  "hash": "CC4C4947589CEC6AE8C61C3690F3FAE8D43EAE44DE1E2D677EB9B9C78F1DC632",
+  "result": "tesSUCCESS",
+  "executions": []
+ },
+ "payments": [
+  {
+   "label": "a-in-rules-10-XAH-to-friend",
+   "drops": "10000000",
+   "destination": "rUvgQPr6aPA8SVXCg3YBan2LdpzfmV3BdQ",
+   "hash": "750F9915F426CFAB3A879A9357061AB5C8F50956C8D68194FEC87E9A2831C5E0",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "b-over-size-25-XAH-to-friend",
+   "drops": "25000000",
+   "destination": "rUvgQPr6aPA8SVXCg3YBan2LdpzfmV3BdQ",
+   "hash": "434A941C05235FBD65D2707A0BB4808431E55749B0636E95CA45BCBD85C67722",
+   "result": "tecHOOK_REJECTED",
+   "executions": [
+    {
+     "HookReturnCode": "2",
+     "HookReturnString": "over max tx",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "c-off-allowlist-10-XAH-to-stranger",
+   "drops": "10000000",
+   "destination": "rMgny47oUHs9s8YA5LkwyJDHyPrt1Chi7T",
+   "hash": "D236F90948EA640EFE12B119F821AF2DBCA2042006B01707AE7006C811FD797A",
+   "result": "tecHOOK_REJECTED",
+   "executions": [
+    {
+     "HookReturnCode": "4",
+     "HookReturnString": "destination not allowed",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "d1-cap-approach-15-XAH-to-friend",
+   "drops": "15000000",
+   "destination": "rUvgQPr6aPA8SVXCg3YBan2LdpzfmV3BdQ",
+   "hash": "739ADAF0FAABF691B2F3C44A51B4C2281CF964FB3FD45B37EE202C1F70247D7A",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 3,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "d2-cap-reached-10-XAH-to-friend",
+   "drops": "10000000",
+   "destination": "rUvgQPr6aPA8SVXCg3YBan2LdpzfmV3BdQ",
+   "hash": "D3BD3E6ECC46058CB933FEA238CFDBBD8A882A8CC2C68ABC2AFC580F2DBD8959",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 3,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "d3-past-cap-5-XAH-to-friend",
+   "drops": "5000000",
+   "destination": "rUvgQPr6aPA8SVXCg3YBan2LdpzfmV3BdQ",
+   "hash": "123ECE1EFD9A0D4561BC1CA1A1B4FAA47A876E16CF50B0D61AA70CF6FD8AA332",
+   "result": "tecHOOK_REJECTED",
+   "executions": [
+    {
+     "HookReturnCode": "5",
+     "HookReturnString": "over daily cap",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "e-killed-5-XAH-to-friend",
+   "drops": "5000000",
+   "destination": "rUvgQPr6aPA8SVXCg3YBan2LdpzfmV3BdQ",
+   "hash": "471B99717AFDB65C513019B168D7052AB7DDDE53745D80754BDDE95C5F57D079",
+   "result": "tecHOOK_REJECTED",
+   "executions": [
+    {
+     "HookReturnCode": "1",
+     "HookReturnString": "kill switch on",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  }
+ ],
+ "stateReadBack": {
+  "DAY": {
+   "raw-key": {
+    "error": "malformedRequest"
+   },
+   "right-aligned-32": {
+    "index": "D9590FE1BB62ED089359B33F5D839DA36F216E5EF16C525E47635F5B7278F6D7",
+    "HookStateData": "000000000000267F",
+    "value": 9855,
+    "PreviousTxnID": "750F9915F426CFAB3A879A9357061AB5C8F50956C8D68194FEC87E9A2831C5E0"
+   }
+  },
+  "TOT": {
+   "raw-key": {
+    "error": "malformedRequest"
+   },
+   "right-aligned-32": {
+    "index": "84A007FBF33ED7D5FEEAAFBF7C3D610B9AC09286D945EF8D1FB8364AF50326B6",
+    "HookStateData": "0000000002160EC0",
+    "value": 35000000,
+    "PreviousTxnID": "D3BD3E6ECC46058CB933FEA238CFDBBD8A882A8CC2C68ABC2AFC580F2DBD8959"
+   }
+  }
+ },
+ "install2": {
+  "label": "kill-switch-armed",
+  "hash": "C0F77E7D71CFACE6DB7381E43BEA4AF483EFAB132C2524D9CBA06B82A0796F3F",
+  "result": "tesSUCCESS",
+  "executions": []
+ }
+}
