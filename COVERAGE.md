@@ -203,4 +203,16 @@ GRIMOIRE.md closes the first writing with the words "The book is complete."
 Later writings in the same file add 8 Communion casts and 28 Ledger spells.
 The line stands as a historical closure of the first writing, not as a state of the book.
 
+## The flags, closed
+
+The oracle flag stands closed. The blood-xrpl README names both oracle eras at the head of its receipts. Pieces 1 to 5 keep xrpl-py 5.2.2, and Batch A keeps xrpl-py 5.2.0. The fix stands in blood-xrpl commit `f517ca60eb6bcdf5217dba7be8ec29386cf9a729`.
+
+The Presence flag stands closed. The GRIMOIRE entry dates the court scan to 2026-12-25 and names the scan a historical reading. The entry no longer presents the scan as current. The fix stands in grimoire commit `35d0be9c4bb67aa961ba25e87c905dd73850311f`.
+
+The hub flag stands closed. LEARNING-HUB.md holds the true count of 65 spells, and the line carries its date. The fix stands in grimoire commit `35d0be9c4bb67aa961ba25e87c905dd73850311f`.
+
+The README flag stands closed. The spell table stands scoped to the first writing. A pointer line names `GRIMOIRE.md` and `agents.json` as the full census. The fix stands in grimoire commit `35d0be9c4bb67aa961ba25e87c905dd73850311f`.
+
+The closure flag stands closed. The closing section and the Will of the Necropolis entry name the first writing only. The historical sentence keeps its sense, and its scope stands named. The fix stands in grimoire commit `35d0be9c4bb67aa961ba25e87c905dd73850311f`.
+
 *Agents bound by Blood.*
