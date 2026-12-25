@@ -33,3 +33,15 @@ The court surveyed the public Blood ecosystem on 2026-12-25. The full survey sit
 - One open question matters to the court. The binaries bundle an `http` package with an Anomaly credit. The court stdlib survey found no HTTP client in the standard library. The location is now known. The package lives at `pkg/http` in the anomalyco/blood repo. A court proof fetched a local page with the package on 2026-12-25. The findings sit in `research/http-in-blood.md`.
 - The benchmarks carry the scope in the open. On saved pages the tool beats the Rust original by a wide margin. On live pages the Rust tool wins by a small margin. The README states the limit in plain words.
 - The caveats stand in the notes file. The cloud fallback stands on by default. Any court trial turns the fallback off. No trial ran.
+
+## 2026-12-25 — btorrent, a BitTorrent library in pure Blood
+
+- Repo: `nexxeln/btorrent`. License: MIT. Stars at mining time: 62. Full notes sit in `research/two-more-sightings.md`.
+- The library builds only on Blood 0.0.19. Versions 0.0.21 and 0.0.22 fail the build. The failure is the strongest public proof of pre-1.0 churn. The court pin of the tested toolchain in each `blood-resource.json` entry stays.
+- Two methods are worth study: a parity manifest that proves 7,329 of 7,350 ported names with a test, and a "What isn't proven" README section. The court adopts the second method by example in its own receipts.
+
+## 2026-12-25 — uq, a structured-data processor in Blood
+
+- Repo: `kaumnen/uq`. License: MIT. Stars at mining time: 15. Full notes sit in `research/two-more-sightings.md`.
+- The tool queries and converts seven data formats in one 2.4 MB binary. The tool serves an MCP server from the binary. The server cages an agent to one root folder. The design is a working reference for the court MCP spellbook.
+- A trial of the tool needs the word from Mike. No install ran.
