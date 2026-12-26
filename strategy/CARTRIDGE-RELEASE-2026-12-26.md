@@ -399,3 +399,154 @@ The house seed's custody is a Worker secret — beta shape.
 Anything of value waits for the Bloodlock judge shape.
 The mainnet read path runs through one public node;
 its rate limits are a known pressure.
+
+## First mainnet issuance — appended receipt, 2026-12-26
+
+The float has landed.
+The first mainnet issuance is complete.
+It is verified on the ledger.
+This section is the amendment the float section promised.
+
+### The funding, as observed
+
+Mike funded the house with 3 XRP, by his hand.
+His words: "Funded with 3 to start for now."
+The sizing is his call.
+The court's recommendation of 25 XRP stands as a
+recommendation only.
+The funded float is 3 XRP.
+
+Funding transaction
+2E2F734948C3EC745A599B3BA6C369C77F96B73BEDE3FE7B60D05F8CF5B97CAE,
+ledger 109256056.
+From rJz7ooSyXQKEiS5dSucEyjxz5t6Ewded6n.
+Delivered 3,000,000 drops, tesSUCCESS.
+That payment created the house account.
+
+Two 10-drop payments from third-party accounts also
+reached the house:
+18045F69A4F3B11A9A234251BCFB276E672EFE1F4D77516897683116129C945C,
+ledger 109256063, before this run; and
+1D64D7692854FECA741C854B264246BC801617859DE3DA2A0E618CB88C640A92,
+ledger 109256117, during this run.
+They are not ours.
+They are recorded because the balances do not reconcile
+without them.
+
+### The player and the activation
+
+The court's lab mainnet player is
+rnUH12gyKQR9UUrKLVY9h8bTdpAaB3iG2n.
+It is a fresh Ed25519 account.
+Its seed stands in a mode-600 lab file only.
+It is never printed.
+
+Activation transaction
+D44DF0E5F1F154D180C0A18ECCEBE776DBE2201D176552477A81A4FBD6241DFD,
+ledger 109256111.
+House to player, 1,000,000 drops, fee 10 drops, tesSUCCESS.
+The payment came from the float, sent with the lab-held
+house key.
+The Worker secret was not touched.
+The player balance after activation was 1,000,000 drops:
+its base reserve, held in full.
+
+### The ceremony and the genesis
+
+The player ran the ceremony of Section B3.
+It signed the template of Section B2, destination the
+mainnet house, sign-only.
+The template was never submitted.
+The player signed twice in the run.
+The signatures are byte-identical.
+
+The creation request went to the deployed endpoint,
+POST /create at house.bloodgrimoire.com, mainnet profile,
+template-tx credential.
+The endpoint verified the credential, rolled, and issued.
+
+Created: Primus, Knight, ability Bulwark.
+Primus is the court's first mainnet character.
+The roll: STR 12, DEX 8, VIT 14, INT 3, WIS 6, LUK 8.
+Every value sits inside the published Knight bands.
+
+Genesis transaction
+E316F8B35C882B6B5C8EE2294502B25D84581607A739E4CEB7BAED53DA5B3069,
+ledger 109256177.
+House to player, 1 drop delivered, fee 100 drops,
+tesSUCCESS, validated.
+The memo type is BLOODCART/1.
+The envelope is 270 bytes.
+
+### Attempts that failed, recorded plainly
+
+The first activation attempt died before any send.
+The VM's bracketed-IPv6 no_proxy value breaks the
+client's URL parsing.
+The release record names this wall from the First Build.
+The fix is in-process sanitization.
+No funds moved.
+
+The first /create request never reached the Worker.
+The edge refused the client's default signature
+(Cloudflare error 1010).
+A ledger check proved no genesis existed before the
+retry.
+
+The second /create request was refused by the endpoint:
+"template signature does not verify."
+The cause stood in the lab signer, not in the endpoint.
+It computed the signature over the encoding with an
+empty SigningPubKey.
+XRPL signing data carries the real SigningPubKey.
+The lab signer was fixed to place the key before
+signing.
+The endpoint's refusal cost the float nothing.
+The lab registry briefly held the refused attempt's
+derived key.
+The successful run replaced it.
+The verification below used the replaced key.
+
+### Ledger-alone verification
+
+The sheet was recomputed from the mainnet trail alone.
+The path: account_tx from a public mainnet node
+(s1.ripple.com), the lab-held ceremony key, and the
+published derivation in tools/recompute.py.
+No house involvement.
+
+The recomputation reads:
+CHAIN valid.
+NAME Primus. CLASS Knight. ABILITY Bulwark.
+XP 0. LEVEL 1.
+STR 12, DEX 8, VIT 14, INT 3, WIS 6, LUK 8.
+EVENTS 1.
+It matches the house receipt value for value.
+
+### Float accounting
+
+House, total received: 3,000,020 drops
+(3,000,000 funding; 20 third-party dust).
+House, total sent: 1,000,111 drops
+(activation 1,000,000 + fee 10; genesis 1 + fee 100).
+House closing balance: 1,999,909 drops.
+Of this, 1,000,000 drops is the base reserve.
+The reserve does not spend.
+Spendable balance: 999,909 drops.
+
+Per-entry cost as deployed is 101 drops:
+1 drop per entry plus the endpoint's 100-drop fee.
+Runway on the spendable balance: 9,900 entries.
+At the growth plan's 11-drop figure, the same balance
+runs 90,900 entries.
+The difference is the endpoint's fee.
+It is named here so the plan's number is not mistaken
+for the deployed one.
+
+Player closing balance: 1,000,011 drops
+(1,000,000 activation, 10 third-party dust, 1 genesis
+drop).
+
+Mainnet spends in this issuance were only the
+activation and the genesis.
+No other mainnet payment was made.
