@@ -84,6 +84,7 @@
 * [The SanguineOS App Lineup](strategy/SOS-APP-LINEUP-2026-12-25.md)
 * [SanguineOS Wave 1 — the Hand Tools](strategy/SOS-WAVE-1-2026-12-25.md)
 * [Bloodhound — Search the Castle](strategy/SOS-BLOODHOUND-2026-12-25.md)
+* [The Cartridge Spike — BLOODCART/1](strategy/CARTRIDGE-SPIKE-2026-12-26.md)
 * [Interview Rulings — Six Questions Closed](strategy/RULINGS-2026-12-25.md)
 * [Bloodlock v0 — Judge-Held Key Custody](strategy/BLOODLOCK-V0-2026-12-26.md)
 * [SOL — Hookcraft Closure Audit](strategy/SOL-HOOKCRAFT-REVIEW-2026-12-26.md)
