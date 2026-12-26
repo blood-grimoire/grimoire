@@ -1,0 +1,93 @@
+{
+ "chapter": "valve-the-faucet-guard",
+ "network": "xahau-testnet",
+ "install": {
+  "hash": "E2B372778A483F66DB407F23B6BC32CD278A4D4FA3CFBB1315C25CFF3F954C0D",
+  "result": "tesSUCCESS"
+ },
+ "steps": [
+  {
+   "label": "a-alice-claim-1",
+   "hash": "EEA6DB772B7AA5F09E3627C955FF35523A6DE52F0D33CB45173D711B5BFD70E7",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "dripped",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 1
+    }
+   ]
+  },
+  {
+   "label": "b-alice-claim-2",
+   "hash": "DC800C18C2DE5FA81414DF0F9F3465ACFA2B6AA3F70493ED32FB05580D1267A0",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "dripped",
+     "HookStateChangeCount": 3,
+     "HookEmitCount": 1
+    }
+   ]
+  },
+  {
+   "label": "c-bob-claim-1",
+   "hash": "508FD9C334E9A774B085E9230EF13F1803DB239A5BA11136CB6C4A9A8941F05F",
+   "result": "tesSUCCESS",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "dripped",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 1
+    }
+   ]
+  },
+  {
+   "label": "d-alice-claim-3-capped",
+   "hash": "EF956BB6D582F27AF245831A96F8923797D217038550B82FB2DA4B5A8EDF73D8",
+   "result": "tecHOOK_REJECTED",
+   "executions": [
+    {
+     "HookReturnCode": "1",
+     "HookReturnString": "claim cap reached",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "e-alice-claim-new-period",
+   "hash": "3E9ED0CFB1E235F42D35A2413A75F0B5B9B622DFF57E40B6FFABE9FD26C4AFC0",
+   "result": "tesSUCCESS",
+   "ledger": 15250371,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "dripped",
+     "HookStateChangeCount": 2,
+     "HookEmitCount": 1
+    }
+   ]
+  }
+ ],
+ "aliceBalanceBeforeClaim1": "1000000000",
+ "aliceBalanceAfterDrip1": "1000943890",
+ "firstRunnerCrash": "ledger_entry read failed with malformedRequest: the idHex helper sent the account ID as comma decimals. The runner stopped before the state reads and the new-period claim. The fix and this closing run stand in the log entry.",
+ "faucet": "rn4aUFiHx3DyxpENEsoAm7foMSntWDEWuV",
+ "alice": "r4Qk7MdgcYqAkfgLx4FAULpyQimzg3R9hA",
+ "bob": "rp272EdRivsTApugZEvPgkG4sUn5CwfHAZ",
+ "stateAfterCap": {
+  "note": "Read by the closing runner after the first runner crashed. The count entries persist across the period boundary until the next claim, so the values are the values the capped claim left.",
+  "aliceCount": 2,
+  "bobCount": 1,
+  "alicePeriodStart": 851584361
+ },
+ "ledgerTimeAtLateClaim": 851584531,
+ "stateAfterNewPeriod": {
+  "aliceCount": 1,
+  "alicePeriodStart": 851584532
+ }
+}

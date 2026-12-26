@@ -1,0 +1,350 @@
+/// Backlog build 8: the Invoice Gate, working name the Toll.
+///
+/// The rule set stands one invoice at the gate account. A
+/// payment that matches the invoice exactly passes and
+/// counts. Every other payment to the gate goes back.
+/// - A transaction that is not a Payment accepts at once.
+/// - A Payment that names another account as destination
+///   accepts. The Hook guards payments that arrive at the
+///   gate account. An outgoing payment accepts untouched.
+///   The Hook own emitted refund names the payer as
+///   destination, so an emission accepts too.
+/// - A Payment from the gate account itself accepts.
+/// - A missing or short AMT parameter means no invoice
+///   stands. The gate then accepts every payment. The
+///   chapter states the choice in the open: an installer
+///   who sets no amount builds an open gate, not a sealed
+///   one. The gate has no money of its own at risk in an
+///   unmatched payment, because the refund path below
+///   returns money. The open default matches the tool: a
+///   gate with no invoice is a doorway, and the counting
+///   door is the install with an amount. A zero AMT stands
+///   as an invoice of zero drops. No payment can match it,
+///   so every payment refunds.
+/// - AMT holds the invoice amount in drops, plain
+///   big-endian. DTAG holds the invoice mark, a
+///   DestinationTag value, plain big-endian. A missing or
+///   short DTAG falls back to 4294967295, the largest tag
+///   value. No sane invoice carries that mark, so a gate
+///   with an amount and no mark refunds every real payment
+///   until the installer sets the mark. The chapter states
+///   the trap in the open.
+/// - An incoming Payment with a non-native amount rolls
+///   back with "not native XAH" and code 2. The refund
+///   template is a native payment. The Hook cannot refund
+///   an issued amount in kind, and the chapter does not
+///   pretend otherwise.
+/// - A failed sender read rolls back with "account read
+///   failed" and code 5. A refund needs a named payer.
+/// - The match test: the drops equal AMT and the
+///   DestinationTag equals DTAG. A match accepts with
+///   "paid" and increments the CNT state entry. The CNT
+///   value is the count of paid invoices, 8 bytes, plain
+///   big-endian. A failed state write rolls back with
+///   "state failed" and code 6.
+/// - A non-match emits a full refund of the received drops
+///   to the sender and accepts with "refunded". The gate
+///   keeps nothing. The payer pays the network fee on the
+///   wrong payment. The chapter states the cost in the
+///   open.
+/// - Emission failure policy: a failed emission step rolls
+///   the payment back with "refund failed" and code 3. On
+///   a rollback the sender keeps the money, because the
+///   payment never lands. The protection is equivalent.
+///   The rollback is the honest signal that the refund
+///   machinery itself failed.
+namespace toll
+
+/// The Hook API functions this module needs, declared by exact C symbol.
+/// The `_g` return type is i32. Every other function returns i64.
+extern service HookApi {
+    fn g(id: u32, maxiter: u32) -> i32 = "_g"
+    fn accept(msg: [u8], error_code: i64) -> i64 = "accept"
+    fn rollback(msg: [u8], error_code: i64) -> i64 = "rollback"
+    fn otxn_type() -> i64 = "otxn_type"
+    fn otxn_field(mut buf: [u8], field_id: u32) -> i64 = "otxn_field"
+    fn hook_account(mut buf: [u8]) -> i64 = "hook_account"
+    fn hook_param(mut buf: [u8], name: [u8]) -> i64 = "hook_param"
+    fn read_state(mut buf: [u8], key: [u8]) -> i64 = "state"
+    fn state_set(data: [u8], key: [u8]) -> i64 = "state_set"
+    fn ledger_seq() -> i64 = "ledger_seq"
+    fn etxn_reserve(count: u32) -> i64 = "etxn_reserve"
+    fn etxn_details(mut buf: [u8]) -> i64 = "etxn_details"
+    fn etxn_fee_base(buf: [u8]) -> i64 = "etxn_fee_base"
+    fn emit(mut hash_out: [u8], txn: [u8]) -> i64 = "emit"
+}
+
+/// sfAccount: type code 8, field code 1, packed as (8 << 16) | 1.
+priv const SF_ACCOUNT: u32 = 524289
+/// sfAmount: type code 6, field code 1, packed as (6 << 16) | 1.
+priv const SF_AMOUNT: u32 = 393217
+/// sfDestination: type code 8, field code 3, packed as (8 << 16) | 3.
+priv const SF_DESTINATION: u32 = 524291
+/// sfDestinationTag: type code 2, field code 14, packed as (2 << 16) | 14.
+priv const SF_DEST_TAG: u32 = 131086
+/// ttPAYMENT.
+priv const TT_PAYMENT: i64 = 0
+/// The DTAG fallback: 4294967295, the largest tag value.
+priv const DEFAULT_DTAG: u64 = 4294967295
+
+/// The Hook entry point.
+@export("hook")
+pub fn hook(reserved: u32) -> i64 needs { HookApi } {
+    HookApi.g(1, 1)
+
+    // Scope. A transaction that is not a Payment accepts at once.
+    if HookApi.otxn_type() != TT_PAYMENT {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // Arrival. The Hook guards payments that name the hook
+    // account as destination. Any other payment accepts. The
+    // check proceeds only on a positive match.
+    let dest = [0u8; 20]
+    let mine = [0u8; 20]
+    let dest_len = HookApi.otxn_field(mut dest, SF_DESTINATION)
+    let mine_len = HookApi.hook_account(mut mine)
+    let arrived = false
+    if dest_len == 20 && mine_len == 20 {
+        arrived = true
+        let i: u64 = 0
+        while i < 20 {
+            if dest[i] != mine[i] { arrived = false }
+            i = i + 1
+        }
+    }
+    if !arrived {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // The sender. The Account field names the payer. The
+    // read must return 20 bytes. A failed read rolls the
+    // payment back. A refund needs a named payer.
+    let sender = [0u8; 20]
+    let slen = HookApi.otxn_field(mut sender, SF_ACCOUNT)
+    if slen != 20 {
+        HookApi.rollback([97u8, 99u8, 99u8, 111u8, 117u8, 110u8, 116u8, 32u8, 114u8, 101u8, 97u8, 100u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 5)
+        return 0
+    }
+
+    // The gate does not gate itself. A payment from the gate
+    // account to the gate account accepts.
+    let own = true
+    let q: u64 = 0
+    while q < 20 {
+        if sender[q] != mine[q] { own = false }
+        q = q + 1
+    }
+    if own {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // The invoice amount. AMT holds the amount in drops,
+    // plain big-endian. A missing or short AMT means no
+    // invoice stands, and the gate accepts the payment as
+    // ordinary money.
+    let abuf = [0u8; 8]
+    let alen = HookApi.hook_param(mut abuf, [65u8, 77u8, 84u8])
+    if alen != 8 {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+    let invoice = (abuf[0].to_u64() << 56)
+        | (abuf[1].to_u64() << 48)
+        | (abuf[2].to_u64() << 40)
+        | (abuf[3].to_u64() << 32)
+        | (abuf[4].to_u64() << 24)
+        | (abuf[5].to_u64() << 16)
+        | (abuf[6].to_u64() << 8)
+        | abuf[7].to_u64()
+
+    // The invoice mark. DTAG holds the tag value, plain
+    // big-endian. A missing or short DTAG falls back to the
+    // largest tag value.
+    let tbuf = [0u8; 8]
+    let tlen = HookApi.hook_param(mut tbuf, [68u8, 84u8, 65u8, 71u8])
+    let mark: u64 = DEFAULT_DTAG
+    if tlen == 8 {
+        mark = (tbuf[0].to_u64() << 56)
+            | (tbuf[1].to_u64() << 48)
+            | (tbuf[2].to_u64() << 40)
+            | (tbuf[3].to_u64() << 32)
+            | (tbuf[4].to_u64() << 24)
+            | (tbuf[5].to_u64() << 16)
+            | (tbuf[6].to_u64() << 8)
+            | tbuf[7].to_u64()
+    }
+
+    // The amount. A native amount writes exactly 8 bytes.
+    // Any other read means an issued amount. The refund
+    // template cannot refund an issued amount in kind, so
+    // the payment rolls back.
+    let amt = [0u8; 8]
+    let amt_len = HookApi.otxn_field(mut amt, SF_AMOUNT)
+    if amt_len != 8 {
+        HookApi.rollback([110u8, 111u8, 116u8, 32u8, 110u8, 97u8, 116u8, 105u8, 118u8, 101u8, 32u8, 88u8, 65u8, 72u8], 2)
+        return 0
+    }
+    let drops = ((amt[0] & 63u8).to_u64() << 56)
+        | (amt[1].to_u64() << 48)
+        | (amt[2].to_u64() << 40)
+        | (amt[3].to_u64() << 32)
+        | (amt[4].to_u64() << 24)
+        | (amt[5].to_u64() << 16)
+        | (amt[6].to_u64() << 8)
+        | amt[7].to_u64()
+
+    // The payment mark. A payment with no DestinationTag
+    // field carries no mark and cannot match.
+    let tagbuf = [0u8; 4]
+    let tag_len = HookApi.otxn_field(mut tagbuf, SF_DEST_TAG)
+    let tag: u64 = 4294967294
+    if tag_len == 4 {
+        tag = ((tagbuf[0].to_u32() << 24)
+            | (tagbuf[1].to_u32() << 16)
+            | (tagbuf[2].to_u32() << 8)
+            | tagbuf[3].to_u32()).to_u64()
+    }
+
+    // The match test. The drops equal the invoice and the
+    // mark equals the invoice mark. A match counts and
+    // accepts as paid.
+    if drops == invoice && tag == mark {
+        let ccur = [0u8; 8]
+        let clen = HookApi.read_state(mut ccur, [67u8, 78u8, 84u8])
+        let cnt: u64 = 0
+        if clen == 8 {
+            cnt = (ccur[0].to_u64() << 56)
+                | (ccur[1].to_u64() << 48)
+                | (ccur[2].to_u64() << 40)
+                | (ccur[3].to_u64() << 32)
+                | (ccur[4].to_u64() << 24)
+                | (ccur[5].to_u64() << 16)
+                | (ccur[6].to_u64() << 8)
+                | ccur[7].to_u64()
+        }
+        let new_cnt = cnt + 1u64
+        let out = [0u8; 8]
+        out[0] = ((new_cnt >> 56) & 255u64).to_u8()
+        out[1] = ((new_cnt >> 48) & 255u64).to_u8()
+        out[2] = ((new_cnt >> 40) & 255u64).to_u8()
+        out[3] = ((new_cnt >> 32) & 255u64).to_u8()
+        out[4] = ((new_cnt >> 24) & 255u64).to_u8()
+        out[5] = ((new_cnt >> 16) & 255u64).to_u8()
+        out[6] = ((new_cnt >> 8) & 255u64).to_u8()
+        out[7] = (new_cnt & 255u64).to_u8()
+        let wlen = HookApi.state_set(out, [67u8, 78u8, 84u8])
+        if wlen != 8 {
+            HookApi.rollback([115u8, 116u8, 97u8, 116u8, 101u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 6)
+            return 0
+        }
+        HookApi.accept([112u8, 97u8, 105u8, 100u8], 0)
+        return 0
+    }
+
+    // The refund. The payment is not the invoice payment.
+    // The Hook reserves exactly one emission and sends the
+    // full received drops back to the sender. A failed step
+    // rolls the payment back. On a rollback the sender
+    // keeps the money, because the payment never lands.
+    if HookApi.etxn_reserve(1u32) < 0 {
+        HookApi.rollback([114u8, 101u8, 102u8, 117u8, 110u8, 100u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 3)
+        return 0
+    }
+
+    // Build the Payment template once. The template is 238
+    // bytes, byte-identical in shape to the Chapter 7
+    // template. The field order follows the serialized
+    // order. Byte map: 0-2 TransactionType Payment; 3-7
+    // Flags 0; 8-12 Sequence 0; 13-18 FirstLedgerSequence
+    // (patched); 19-24 LastLedgerSequence (patched); 25-33
+    // Amount (patched to the refund); 34-42 Fee (patched
+    // per emission; the field starts as a serialized zero
+    // amount, 0x40 then seven zero bytes, because eight
+    // zero bytes are not a valid amount encoding and the
+    // fee pricing call rejects them); 43-77 SigningPubKey,
+    // 33 zero bytes; 78-99 Account (patched once); 100-121
+    // Destination (patched to the sender); 122-237
+    // EmitDetails (written per emission, in place, through
+    // a slice view of the tail). The EmitDetails region
+    // carries a counting pattern, not zeros. A long zero
+    // run in the literal would lower to memory.fill. Hooks
+    // forbid bulk-memory instructions.
+    let txn = [18u8, 0u8, 0u8, 34u8, 0u8, 0u8, 0u8, 0u8, 36u8, 0u8, 0u8, 0u8, 0u8, 32u8, 26u8, 0u8, 0u8, 0u8, 0u8, 32u8, 27u8, 0u8, 0u8, 0u8, 0u8, 97u8, 64u8, 0u8, 0u8, 0u8, 0u8, 15u8, 66u8, 64u8, 104u8, 64u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 115u8, 33u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 129u8, 20u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 131u8, 20u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 9u8, 10u8, 11u8, 12u8, 13u8, 14u8, 15u8, 16u8, 17u8, 18u8, 19u8, 20u8, 21u8, 22u8, 23u8, 24u8, 25u8, 26u8, 27u8, 28u8, 29u8, 30u8, 31u8, 32u8, 33u8, 34u8, 35u8, 36u8, 37u8, 38u8, 39u8, 40u8, 41u8, 42u8, 43u8, 44u8, 45u8, 46u8, 47u8, 48u8, 49u8, 50u8, 51u8, 52u8, 53u8, 54u8, 55u8, 56u8, 57u8, 58u8, 59u8, 60u8, 61u8, 62u8, 63u8, 64u8, 65u8, 66u8, 67u8, 68u8, 69u8, 70u8, 71u8, 72u8, 73u8, 74u8, 75u8, 76u8, 77u8, 78u8, 79u8, 80u8, 81u8, 82u8, 83u8, 84u8, 85u8, 86u8, 87u8, 88u8, 89u8, 90u8, 91u8, 92u8, 93u8, 94u8, 95u8, 96u8, 97u8, 98u8, 99u8, 100u8, 101u8, 102u8, 103u8, 104u8, 105u8, 106u8, 107u8, 108u8, 109u8, 110u8, 111u8, 112u8, 113u8, 114u8, 115u8]
+
+    // The ledger window: first sequence is the current
+    // ledger plus one. Last sequence is four ledgers later.
+    let fls = (HookApi.ledger_seq() + 1).to_u64()
+    txn[15] = ((fls >> 24) & 255u64).to_u8()
+    txn[16] = ((fls >> 16) & 255u64).to_u8()
+    txn[17] = ((fls >> 8) & 255u64).to_u8()
+    txn[18] = (fls & 255u64).to_u8()
+    let lls = fls + 4u64
+    txn[21] = ((lls >> 24) & 255u64).to_u8()
+    txn[22] = ((lls >> 16) & 255u64).to_u8()
+    txn[23] = ((lls >> 8) & 255u64).to_u8()
+    txn[24] = (lls & 255u64).to_u8()
+
+    // The account field holds the hook account.
+    let a: u64 = 0
+    while a < 20 {
+        txn[80 + a] = mine[a]
+        a = a + 1
+    }
+
+    // The amount field: a serialized native amount, the
+    // full received drops, at bytes 26 to 33. The gate
+    // keeps nothing.
+    let sv = 4611686018427387904u64 + drops
+    txn[26] = ((sv >> 56) & 255u64).to_u8()
+    txn[27] = ((sv >> 48) & 255u64).to_u8()
+    txn[28] = ((sv >> 40) & 255u64).to_u8()
+    txn[29] = ((sv >> 32) & 255u64).to_u8()
+    txn[30] = ((sv >> 24) & 255u64).to_u8()
+    txn[31] = ((sv >> 16) & 255u64).to_u8()
+    txn[32] = ((sv >> 8) & 255u64).to_u8()
+    txn[33] = (sv & 255u64).to_u8()
+    // The destination field at bytes 102 to 121 holds the
+    // sender. The refund goes back to the payer.
+    let d: u64 = 0
+    while d < 20 {
+        txn[102 + d] = sender[d]
+        d = d + 1
+    }
+    // Write the EmitDetails field directly into the
+    // template tail. A Blood slice is a view into the parent
+    // array. The call receives the tail address and the tail
+    // length, and the field lands in place.
+    if HookApi.etxn_details(mut txn[122..238]) < 0 {
+        HookApi.rollback([114u8, 101u8, 102u8, 117u8, 110u8, 100u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 3)
+        return 0
+    }
+    // Price the template. Write the fee as a serialized
+    // native amount into the fee field at bytes 35 to 42.
+    let fee = HookApi.etxn_fee_base(txn)
+    if fee < 0 {
+        HookApi.rollback([114u8, 101u8, 102u8, 117u8, 110u8, 100u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 3)
+        return 0
+    }
+    let fv = 4611686018427387904u64 + fee.to_u64()
+    txn[35] = ((fv >> 56) & 255u64).to_u8()
+    txn[36] = ((fv >> 48) & 255u64).to_u8()
+    txn[37] = ((fv >> 40) & 255u64).to_u8()
+    txn[38] = ((fv >> 32) & 255u64).to_u8()
+    txn[39] = ((fv >> 24) & 255u64).to_u8()
+    txn[40] = ((fv >> 16) & 255u64).to_u8()
+    txn[41] = ((fv >> 8) & 255u64).to_u8()
+    txn[42] = (fv & 255u64).to_u8()
+    // Emit. Success returns 32 and writes the hash.
+    let hash = [0u8; 32]
+    if HookApi.emit(mut hash, txn) != 32 {
+        HookApi.rollback([114u8, 101u8, 102u8, 117u8, 110u8, 100u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 3)
+        return 0
+    }
+
+    HookApi.accept([114u8, 101u8, 102u8, 117u8, 110u8, 100u8, 101u8, 100u8], 0)
+    0
+}

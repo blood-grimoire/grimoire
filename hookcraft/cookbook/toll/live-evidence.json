@@ -1,0 +1,73 @@
+{
+ "chapter": "toll-the-invoice-gate",
+ "network": "xahau-testnet",
+ "gate": "rndbsufUHGuqPp1dmw74sTsiSfkXpvgbvM",
+ "payer": "r3bWZabC9swmQoT9HppMsebkYRQZxQD3bF",
+ "install": {
+  "hash": "800523F9A40D707113730BE1FDD1197A7DB4FDD4C480F310AC3FEFF2FD25200E",
+  "result": "tesSUCCESS",
+  "executions": []
+ },
+ "steps": [
+  {
+   "label": "a-exact-2000000-tag-4242",
+   "hash": "DAC5A61B3BB73230A40175C5DD2D6BE85C4B6BD89A1476683205587630ACC72E",
+   "result": "tesSUCCESS",
+   "ledger": 15250383,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "paid",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "b-wrong-amount-1500000-tag-4242",
+   "hash": "711D40A3F0CF31B8988C6929A2A6BAA856975B337CDCC488D46F6FF8A70F02FA",
+   "result": "tesSUCCESS",
+   "ledger": 15250385,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "refunded",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 1
+    }
+   ]
+  },
+  {
+   "label": "c-wrong-mark-2000000-tag-999",
+   "hash": "3748483727FEBF522D7C3C8329F505362F2EF1AC5D886EC3E0C4A19FD8BAD751",
+   "result": "tesSUCCESS",
+   "ledger": 15250388,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "refunded",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 1
+    }
+   ]
+  },
+  {
+   "label": "d-no-mark-2000000",
+   "hash": "09D15108938507990F8DE711124F768B21ED679081C445E54942CE1E9F313B26",
+   "result": "tesSUCCESS",
+   "ledger": 15250390,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "refunded",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 1
+    }
+   ]
+  }
+ ],
+ "cntAfterExact": 1,
+ "payerBalanceBeforeWrongAmount": "997945113",
+ "payerBalanceAfterRefund": "997890226",
+ "cntAtEnd": 1
+}

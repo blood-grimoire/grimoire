@@ -1,0 +1,61 @@
+{
+ "chapter": "hourglass-the-time-vault",
+ "network": "xahau-testnet",
+ "vault": "rLNa64CKbTSZ3CXwKA6s9a5yafv8sPNr3F",
+ "funder": "rntiiBSembKZWTmu6xQFTQXeUYQmeMrZQx",
+ "dest": "rh17TLKnDqp8rUHNEHjYqP5xxcpiTBnnhB",
+ "unlockLedgerTime": 851583980,
+ "unlockISO": "2026-12-26T07:06:20.000Z",
+ "installLedgerTime": 851583830,
+ "install": {
+  "hash": "4FF8E69B135F3F8CFA15ABB4A08DDEA4901A489CEB36AED83E5DFC426123E33A",
+  "result": "tesSUCCESS",
+  "executions": []
+ },
+ "steps": [
+  {
+   "label": "a-deposit-5000000",
+   "hash": "AD4A76B02CA74C5BED4D9F37664DCCEEEB1D1E624EC6174D98AA2550E36EB980",
+   "result": "tesSUCCESS",
+   "ledger": 15250139,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "b-early-withdrawal-1000000",
+   "hash": "CBC1531663BB9E530488C1B265C3C87217749DAEAACAF1DF461FBBC003C0A6C3",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15250141,
+   "executions": [
+    {
+     "HookReturnCode": "1",
+     "HookReturnString": "still locked",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "c-late-withdrawal-1000000",
+   "hash": "F916CE1B254BEB39A6F1C558DF61FAC7794922A3154FACF72547C4C22E974D86",
+   "result": "tesSUCCESS",
+   "ledger": 15250193,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  }
+ ],
+ "ledgerTimeAtEarlyWithdrawal": 851583840,
+ "ledgerTimeAtLateWithdrawal": 851583992
+}

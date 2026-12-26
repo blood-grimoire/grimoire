@@ -1,0 +1,9 @@
+Package {
+    name: "hooks-cookbook-valve"
+    version: "0.0.1"
+    entry: "valve.hook"
+    ffi: Ffi {
+        symbols: ["_g", "accept", "rollback", "otxn_type", "otxn_field", "hook_account", "hook_param", "state", "state_set", "ledger_last_time", "ledger_seq", "etxn_reserve", "etxn_details", "etxn_fee_base", "emit", "hook"]
+        common: Link { ld_flags: ["--allow-undefined", "--export-memory"] }
+    }
+}

@@ -1,0 +1,112 @@
+/// Backlog build 6: the Time Vault, working name the Hourglass.
+///
+/// The rule set locks outgoing payments until a ledger time.
+/// - An incoming transaction always accepts. The vault takes
+///   deposits from anyone at any time.
+/// - An outgoing transaction that is not a Payment accepts.
+///   Version 1 guards the payment door only. The chapter
+///   states this limit in the open.
+/// - An outgoing Payment before the unlock time rolls back
+///   with "still locked". The UNLOCK parameter holds the
+///   unlock time in Ripple-epoch seconds, plain big-endian.
+/// - An outgoing Payment at or after the unlock time accepts.
+/// - A missing or short UNLOCK parameter means no unlock time
+///   stands. Every outgoing Payment then rolls back with
+///   "no unlock time". The vault fails closed. An installer
+///   who sets no time builds a vault that never opens, and
+///   must reinstall to change it. The chapter states the
+///   choice in the open.
+/// - A failed ledger time read rolls back with "no ledger
+///   time". A lock that cannot read the clock fails closed.
+/// The Hook keeps no state. The parameter is the whole lock.
+namespace hourglass
+
+/// The Hook API functions this module needs, declared by exact C symbol.
+/// The `_g` return type is i32. Every other function returns i64.
+extern service HookApi {
+    fn g(id: u32, maxiter: u32) -> i32 = "_g"
+    fn accept(msg: [u8], error_code: i64) -> i64 = "accept"
+    fn rollback(msg: [u8], error_code: i64) -> i64 = "rollback"
+    fn otxn_type() -> i64 = "otxn_type"
+    fn otxn_field(mut buf: [u8], field_id: u32) -> i64 = "otxn_field"
+    fn hook_account(mut buf: [u8]) -> i64 = "hook_account"
+    fn hook_param(mut buf: [u8], name: [u8]) -> i64 = "hook_param"
+    fn ledger_last_time() -> i64 = "ledger_last_time"
+}
+
+/// sfAccount: type code 8, field code 1, packed as (8 << 16) | 1.
+priv const SF_ACCOUNT: u32 = 524289
+/// ttPAYMENT.
+priv const TT_PAYMENT: i64 = 0
+
+/// The Hook entry point.
+@export("hook")
+pub fn hook(reserved: u32) -> i64 needs { HookApi } {
+    HookApi.g(1, 1)
+
+    // Direction. The transaction is outgoing when its Account
+    // field names the hook account. Any other transaction is
+    // incoming. Incoming transactions accept at once, always.
+    // A failed read rolls back. A lock that cannot tell
+    // direction fails closed.
+    let acct = [0u8; 20]
+    let mine = [0u8; 20]
+    let acct_len = HookApi.otxn_field(mut acct, SF_ACCOUNT)
+    let mine_len = HookApi.hook_account(mut mine)
+    if acct_len != 20 || mine_len != 20 {
+        HookApi.rollback([97u8, 99u8, 99u8, 111u8, 117u8, 110u8, 116u8, 32u8, 114u8, 101u8, 97u8, 100u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 6)
+        return 0
+    }
+    let outgoing = true
+    let i: u64 = 0
+    while i < 20 {
+        if acct[i] != mine[i] { outgoing = false }
+        i = i + 1
+    }
+    if !outgoing {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // Scope. Version 1 guards outgoing Payments only. An
+    // outgoing transaction of any other type accepts here.
+    if HookApi.otxn_type() != TT_PAYMENT {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // The unlock time. The UNLOCK parameter holds the time in
+    // Ripple-epoch seconds, plain big-endian. A missing or
+    // short UNLOCK means no unlock time stands. The payment
+    // rolls back. The vault fails closed.
+    let ubuf = [0u8; 8]
+    let ulen = HookApi.hook_param(mut ubuf, [85u8, 78u8, 76u8, 79u8, 67u8, 75u8])
+    if ulen != 8 {
+        HookApi.rollback([110u8, 111u8, 32u8, 117u8, 110u8, 108u8, 111u8, 99u8, 107u8, 32u8, 116u8, 105u8, 109u8, 101u8], 2)
+        return 0
+    }
+    let unlock = (ubuf[0].to_u64() << 56)
+        | (ubuf[1].to_u64() << 48)
+        | (ubuf[2].to_u64() << 40)
+        | (ubuf[3].to_u64() << 32)
+        | (ubuf[4].to_u64() << 24)
+        | (ubuf[5].to_u64() << 16)
+        | (ubuf[6].to_u64() << 8)
+        | ubuf[7].to_u64()
+
+    // The clock. Ledger time is Ripple-epoch seconds. A failed
+    // read rolls back. A lock that cannot read the clock
+    // fails closed.
+    let now = HookApi.ledger_last_time()
+    if now < 0 {
+        HookApi.rollback([110u8, 111u8, 32u8, 108u8, 101u8, 100u8, 103u8, 101u8, 114u8, 32u8, 116u8, 105u8, 109u8, 101u8], 3)
+        return 0
+    }
+    if now.to_u64() < unlock {
+        HookApi.rollback([115u8, 116u8, 105u8, 108u8, 108u8, 32u8, 108u8, 111u8, 99u8, 107u8, 101u8, 100u8], 1)
+        return 0
+    }
+
+    HookApi.accept([111u8, 107u8], 0)
+    0
+}

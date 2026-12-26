@@ -1,0 +1,451 @@
+/// Backlog build 7: the Faucet Guard, working name the Valve.
+///
+/// The rule set rations claims on a faucet account. A claim
+/// is an incoming Payment that carries the claim mark,
+/// DestinationTag 3. The Hook counts claims per claimant in
+/// a time period and emits one drip per allowed claim.
+/// - A transaction that is not a Payment accepts at once.
+/// - A Payment that names another account as destination
+///   accepts. The Hook guards payments that arrive at the
+///   faucet account. An outgoing payment accepts untouched.
+///   The Hook own emitted drip is outgoing, so an emission
+///   accepts too.
+/// - A Payment from the faucet account itself accepts. The
+///   faucet does not claim from itself.
+/// - A Payment without the claim mark accepts as ordinary
+///   money. A donation to the faucet needs no tag. The mark
+///   is DestinationTag 3, a constant of this chapter. The
+///   Pulse chapter sets the precedent for tag doors.
+/// - A claim with a non-native amount rolls back with
+///   "not native XAH" and code 2. A knock must be a plain
+///   native payment. The chapter states the choice in the
+///   open.
+/// - A failed sender read rolls back with "account read
+///   failed" and code 5. The Hook cannot ration a claimant
+///   the Hook cannot name.
+/// - The period rule: state holds two entries per claimant.
+///   The count entry stands under the claimant account ID as
+///   its key. The period entry stands under the claimant
+///   account ID plus the byte 0x50, the letter P. Both values
+///   are 8 bytes, plain big-endian. The count value is the
+///   claims count in the current period. The period value is
+///   the period start in ledger time. A claim with no period
+///   entry, or with a period that PER seconds have passed,
+///   opens a new period: the count restarts at zero and the
+///   start is the current ledger time. PER holds the period
+///   length in seconds, plain big-endian. A missing or short
+///   PER falls back to 86400, one day. A PER of 0 reads as
+///   the fallback.
+/// - The cap rule: a claim at a count that already stands at
+///   CAP rolls back with "claim cap reached" and code 1. CAP
+///   holds the claims per period, plain big-endian. A
+///   missing or short CAP falls back to 3. A CAP of 0 reads
+///   as the fallback.
+/// - An allowed claim increments the count, writes the count
+///   and the period start, and emits one drip of DRIP drops
+///   to the claimant. DRIP holds the drip size in drops,
+///   plain big-endian. A missing or short DRIP falls back to
+///   1000000 drops, 1 XAH. A DRIP of 0 reads as the fallback.
+///   A zero drip is not a valid payment, and the fallback
+///   keeps the door honest.
+/// - A failed state write rolls back with "state failed"
+///   and code 6. A failed ledger time read rolls back with
+///   "no ledger time" and code 4.
+/// - Emission failure policy: a failed emission step rolls
+///   the claim back with "drip failed" and code 3. The drip
+///   is the purpose of the claim. Transfusion set the same
+///   policy for the same reason: a partial performance is a
+///   broken promise. A rolled-back claim discards its count
+///   write, so a failed drip never consumes allowance.
+/// - A successful claim accepts with "dripped". Any other
+///   accepted transaction accepts with "ok".
+/// - The knock amount does not matter. A claim is the mark,
+///   not the money. A claimant knocks with any native
+///   amount, and the faucet answers with the drip. The
+///   chapter states the choice in the open.
+namespace valve
+
+/// The Hook API functions this module needs, declared by exact C symbol.
+/// The `_g` return type is i32. Every other function returns i64.
+extern service HookApi {
+    fn g(id: u32, maxiter: u32) -> i32 = "_g"
+    fn accept(msg: [u8], error_code: i64) -> i64 = "accept"
+    fn rollback(msg: [u8], error_code: i64) -> i64 = "rollback"
+    fn otxn_type() -> i64 = "otxn_type"
+    fn otxn_field(mut buf: [u8], field_id: u32) -> i64 = "otxn_field"
+    fn hook_account(mut buf: [u8]) -> i64 = "hook_account"
+    fn hook_param(mut buf: [u8], name: [u8]) -> i64 = "hook_param"
+    fn read_state(mut buf: [u8], key: [u8]) -> i64 = "state"
+    fn state_set(data: [u8], key: [u8]) -> i64 = "state_set"
+    fn ledger_last_time() -> i64 = "ledger_last_time"
+    fn ledger_seq() -> i64 = "ledger_seq"
+    fn etxn_reserve(count: u32) -> i64 = "etxn_reserve"
+    fn etxn_details(mut buf: [u8]) -> i64 = "etxn_details"
+    fn etxn_fee_base(buf: [u8]) -> i64 = "etxn_fee_base"
+    fn emit(mut hash_out: [u8], txn: [u8]) -> i64 = "emit"
+}
+
+/// sfAccount: type code 8, field code 1, packed as (8 << 16) | 1.
+priv const SF_ACCOUNT: u32 = 524289
+/// sfAmount: type code 6, field code 1, packed as (6 << 16) | 1.
+priv const SF_AMOUNT: u32 = 393217
+/// sfDestination: type code 8, field code 3, packed as (8 << 16) | 3.
+priv const SF_DESTINATION: u32 = 524291
+/// sfDestinationTag: type code 2, field code 14, packed as (2 << 16) | 14.
+priv const SF_DEST_TAG: u32 = 131086
+/// ttPAYMENT.
+priv const TT_PAYMENT: i64 = 0
+/// The claim mark: DestinationTag 3.
+priv const CLAIM_TAG: u32 = 3
+/// The CAP fallback: 3 claims per period.
+priv const DEFAULT_CAP: u64 = 3
+/// The PER fallback: 86400 seconds, one day.
+priv const DEFAULT_PER: u64 = 86400
+/// The DRIP fallback: 1000000 drops, 1 XAH.
+priv const DEFAULT_DRIP: u64 = 1000000
+
+/// The Hook entry point.
+@export("hook")
+pub fn hook(reserved: u32) -> i64 needs { HookApi } {
+    HookApi.g(1, 1)
+
+    // Scope. A transaction that is not a Payment accepts at once.
+    if HookApi.otxn_type() != TT_PAYMENT {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // Arrival. The Hook guards payments that name the hook
+    // account as destination. Any other payment accepts. The
+    // check proceeds only on a positive match, as Transfusion
+    // and Bloodbank do.
+    let dest = [0u8; 20]
+    let mine = [0u8; 20]
+    let dest_len = HookApi.otxn_field(mut dest, SF_DESTINATION)
+    let mine_len = HookApi.hook_account(mut mine)
+    let arrived = false
+    if dest_len == 20 && mine_len == 20 {
+        arrived = true
+        let i: u64 = 0
+        while i < 20 {
+            if dest[i] != mine[i] { arrived = false }
+            i = i + 1
+        }
+    }
+    if !arrived {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // The sender. The Account field names the claimant. The
+    // read must return 20 bytes. A failed read rolls the
+    // payment back. The Hook cannot ration a claimant the
+    // Hook cannot name.
+    let sender = [0u8; 20]
+    let slen = HookApi.otxn_field(mut sender, SF_ACCOUNT)
+    if slen != 20 {
+        HookApi.rollback([97u8, 99u8, 99u8, 111u8, 117u8, 110u8, 116u8, 32u8, 114u8, 101u8, 97u8, 100u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 5)
+        return 0
+    }
+
+    // The faucet does not claim from itself. A payment from
+    // the faucet account to the faucet account accepts.
+    let own = true
+    let q: u64 = 0
+    while q < 20 {
+        if sender[q] != mine[q] { own = false }
+        q = q + 1
+    }
+    if own {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // The mark. A claim carries DestinationTag 3. A payment
+    // without the mark, or with another tag, accepts as
+    // ordinary money. The faucet takes donations untagged.
+    let tagbuf = [0u8; 4]
+    let tag_len = HookApi.otxn_field(mut tagbuf, SF_DEST_TAG)
+    let marked = false
+    if tag_len == 4 {
+        let tag = (tagbuf[0].to_u32() << 24)
+            | (tagbuf[1].to_u32() << 16)
+            | (tagbuf[2].to_u32() << 8)
+            | tagbuf[3].to_u32()
+        if tag == CLAIM_TAG { marked = true }
+    }
+    if !marked {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // The claim stands. The knock must be native. A native
+    // amount writes exactly 8 bytes. Any other read means an
+    // issued amount, and the claim rolls back.
+    let amt = [0u8; 8]
+    let amt_len = HookApi.otxn_field(mut amt, SF_AMOUNT)
+    if amt_len != 8 {
+        HookApi.rollback([110u8, 111u8, 116u8, 32u8, 110u8, 97u8, 116u8, 105u8, 118u8, 101u8, 32u8, 88u8, 65u8, 72u8], 2)
+        return 0
+    }
+
+    // The parameters. CAP, PER, and DRIP each hold a plain
+    // big-endian u64. A missing or short value falls back to
+    // the chapter default. A value of 0 reads as the fallback
+    // in all three: a zero cap would seal the faucet, a zero
+    // period would never hold a window, and a zero drip is
+    // not a valid payment.
+    let cpbuf = [0u8; 8]
+    let cplen = HookApi.hook_param(mut cpbuf, [67u8, 65u8, 80u8])
+    let cap: u64 = DEFAULT_CAP
+    if cplen == 8 {
+        cap = (cpbuf[0].to_u64() << 56)
+            | (cpbuf[1].to_u64() << 48)
+            | (cpbuf[2].to_u64() << 40)
+            | (cpbuf[3].to_u64() << 32)
+            | (cpbuf[4].to_u64() << 24)
+            | (cpbuf[5].to_u64() << 16)
+            | (cpbuf[6].to_u64() << 8)
+            | cpbuf[7].to_u64()
+    }
+    if cap == 0 { cap = DEFAULT_CAP }
+    let prbuf = [0u8; 8]
+    let prlen = HookApi.hook_param(mut prbuf, [80u8, 69u8, 82u8])
+    let per: u64 = DEFAULT_PER
+    if prlen == 8 {
+        per = (prbuf[0].to_u64() << 56)
+            | (prbuf[1].to_u64() << 48)
+            | (prbuf[2].to_u64() << 40)
+            | (prbuf[3].to_u64() << 32)
+            | (prbuf[4].to_u64() << 24)
+            | (prbuf[5].to_u64() << 16)
+            | (prbuf[6].to_u64() << 8)
+            | prbuf[7].to_u64()
+    }
+    if per == 0 { per = DEFAULT_PER }
+    let drbuf = [0u8; 8]
+    let drlen = HookApi.hook_param(mut drbuf, [68u8, 82u8, 73u8, 80u8])
+    let drip: u64 = DEFAULT_DRIP
+    if drlen == 8 {
+        drip = (drbuf[0].to_u64() << 56)
+            | (drbuf[1].to_u64() << 48)
+            | (drbuf[2].to_u64() << 40)
+            | (drbuf[3].to_u64() << 32)
+            | (drbuf[4].to_u64() << 24)
+            | (drbuf[5].to_u64() << 16)
+            | (drbuf[6].to_u64() << 8)
+            | drbuf[7].to_u64()
+    }
+    if drip == 0 { drip = DEFAULT_DRIP }
+
+    // The clock. The period rule runs on ledger time. A
+    // failed read rolls the claim back. A guard that cannot
+    // read the clock fails closed.
+    let now_i = HookApi.ledger_last_time()
+    if now_i < 0 {
+        HookApi.rollback([110u8, 111u8, 32u8, 108u8, 101u8, 100u8, 103u8, 101u8, 114u8, 32u8, 116u8, 105u8, 109u8, 101u8], 4)
+        return 0
+    }
+    let now = now_i.to_u64()
+
+    // The period entry. The key is the claimant account ID
+    // plus the byte 0x50, the letter P. The value is the
+    // period start in ledger time, 8 bytes, plain big-endian.
+    // A return of 8 means the key exists.
+    let pkey = [0u8; 21]
+    let pi: u64 = 0
+    while pi < 20 {
+        pkey[pi] = sender[pi]
+        pi = pi + 1
+    }
+    pkey[20] = 80u8
+    let pcur = [0u8; 8]
+    let plen = HookApi.read_state(mut pcur, pkey)
+    let start: u64 = 0
+    let have_start = false
+    if plen == 8 {
+        start = (pcur[0].to_u64() << 56)
+            | (pcur[1].to_u64() << 48)
+            | (pcur[2].to_u64() << 40)
+            | (pcur[3].to_u64() << 32)
+            | (pcur[4].to_u64() << 24)
+            | (pcur[5].to_u64() << 16)
+            | (pcur[6].to_u64() << 8)
+            | pcur[7].to_u64()
+        have_start = true
+    }
+    // The expiry test runs by subtraction, so no sum can
+    // overflow. A period expires when the elapsed time
+    // reaches PER.
+    let fresh = !have_start
+    if have_start && now >= start && now - start >= per {
+        fresh = true
+    }
+
+    // The count entry. The key is the claimant account ID.
+    // The value is the claims count in the current period.
+    // A fresh period restarts the count at zero and moves
+    // the start to now.
+    let count: u64 = 0
+    if !fresh {
+        let ccur = [0u8; 8]
+        let clen = HookApi.read_state(mut ccur, sender)
+        if clen == 8 {
+            count = (ccur[0].to_u64() << 56)
+                | (ccur[1].to_u64() << 48)
+                | (ccur[2].to_u64() << 40)
+                | (ccur[3].to_u64() << 32)
+                | (ccur[4].to_u64() << 24)
+                | (ccur[5].to_u64() << 16)
+                | (ccur[6].to_u64() << 8)
+                | ccur[7].to_u64()
+        }
+    }
+    if fresh { start = now }
+
+    // The cap. A claim at a count that already stands at CAP
+    // rolls back. The state stays untouched, so the period
+    // ages on its own clock.
+    if count >= cap {
+        HookApi.rollback([99u8, 108u8, 97u8, 105u8, 109u8, 32u8, 99u8, 97u8, 112u8, 32u8, 114u8, 101u8, 97u8, 99u8, 104u8, 101u8, 100u8], 1)
+        return 0
+    }
+    let new_count = count + 1u64
+
+    // Write the new count. The write must return 8. Any
+    // other return rolls the claim back. A rolled-back
+    // transaction discards its state writes, so the state
+    // only ever holds accepted claims.
+    let out = [0u8; 8]
+    out[0] = ((new_count >> 56) & 255u64).to_u8()
+    out[1] = ((new_count >> 48) & 255u64).to_u8()
+    out[2] = ((new_count >> 40) & 255u64).to_u8()
+    out[3] = ((new_count >> 32) & 255u64).to_u8()
+    out[4] = ((new_count >> 24) & 255u64).to_u8()
+    out[5] = ((new_count >> 16) & 255u64).to_u8()
+    out[6] = ((new_count >> 8) & 255u64).to_u8()
+    out[7] = (new_count & 255u64).to_u8()
+    let wlen = HookApi.state_set(out, sender)
+    if wlen != 8 {
+        HookApi.rollback([115u8, 116u8, 97u8, 116u8, 101u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 6)
+        return 0
+    }
+    // Write the period start. The write lands on every
+    // allowed claim. A claim inside the period rewrites the
+    // same start value. A fresh period writes the new start.
+    let sout = [0u8; 8]
+    sout[0] = ((start >> 56) & 255u64).to_u8()
+    sout[1] = ((start >> 48) & 255u64).to_u8()
+    sout[2] = ((start >> 40) & 255u64).to_u8()
+    sout[3] = ((start >> 32) & 255u64).to_u8()
+    sout[4] = ((start >> 24) & 255u64).to_u8()
+    sout[5] = ((start >> 16) & 255u64).to_u8()
+    sout[6] = ((start >> 8) & 255u64).to_u8()
+    sout[7] = (start & 255u64).to_u8()
+    let swlen = HookApi.state_set(sout, pkey)
+    if swlen != 8 {
+        HookApi.rollback([115u8, 116u8, 97u8, 116u8, 101u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 6)
+        return 0
+    }
+
+    // The drip. The Hook reserves exactly one emission. A
+    // failed step rolls the claim back. The drip is the
+    // purpose of the claim, and the failure policy stands
+    // in the chapter header.
+    if HookApi.etxn_reserve(1u32) < 0 {
+        HookApi.rollback([100u8, 114u8, 105u8, 112u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 3)
+        return 0
+    }
+
+    // Build the Payment template once. The template is 238
+    // bytes, byte-identical in shape to the Chapter 7 and
+    // Bloodbank template. The field order follows the
+    // serialized order. Byte map: 0-2 TransactionType
+    // Payment; 3-7 Flags 0; 8-12 Sequence 0; 13-18
+    // FirstLedgerSequence (patched); 19-24
+    // LastLedgerSequence (patched); 25-33 Amount (patched
+    // to the drip); 34-42 Fee (patched per emission; the
+    // field starts as a serialized zero amount, 0x40 then
+    // seven zero bytes, because eight zero bytes are not a
+    // valid amount encoding and the fee pricing call rejects
+    // them); 43-77 SigningPubKey, 33 zero bytes; 78-99
+    // Account (patched once); 100-121 Destination (patched
+    // to the claimant); 122-237 EmitDetails (written per
+    // emission, in place, through a slice view of the tail).
+    // The EmitDetails region carries a counting pattern, not
+    // zeros. A long zero run in the literal would lower to
+    // memory.fill. Hooks forbid bulk-memory instructions.
+    let txn = [18u8, 0u8, 0u8, 34u8, 0u8, 0u8, 0u8, 0u8, 36u8, 0u8, 0u8, 0u8, 0u8, 32u8, 26u8, 0u8, 0u8, 0u8, 0u8, 32u8, 27u8, 0u8, 0u8, 0u8, 0u8, 97u8, 64u8, 0u8, 0u8, 0u8, 0u8, 15u8, 66u8, 64u8, 104u8, 64u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 115u8, 33u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 129u8, 20u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 131u8, 20u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 9u8, 10u8, 11u8, 12u8, 13u8, 14u8, 15u8, 16u8, 17u8, 18u8, 19u8, 20u8, 21u8, 22u8, 23u8, 24u8, 25u8, 26u8, 27u8, 28u8, 29u8, 30u8, 31u8, 32u8, 33u8, 34u8, 35u8, 36u8, 37u8, 38u8, 39u8, 40u8, 41u8, 42u8, 43u8, 44u8, 45u8, 46u8, 47u8, 48u8, 49u8, 50u8, 51u8, 52u8, 53u8, 54u8, 55u8, 56u8, 57u8, 58u8, 59u8, 60u8, 61u8, 62u8, 63u8, 64u8, 65u8, 66u8, 67u8, 68u8, 69u8, 70u8, 71u8, 72u8, 73u8, 74u8, 75u8, 76u8, 77u8, 78u8, 79u8, 80u8, 81u8, 82u8, 83u8, 84u8, 85u8, 86u8, 87u8, 88u8, 89u8, 90u8, 91u8, 92u8, 93u8, 94u8, 95u8, 96u8, 97u8, 98u8, 99u8, 100u8, 101u8, 102u8, 103u8, 104u8, 105u8, 106u8, 107u8, 108u8, 109u8, 110u8, 111u8, 112u8, 113u8, 114u8, 115u8]
+
+    // The ledger window: first sequence is the current
+    // ledger plus one. Last sequence is four ledgers later.
+    let fls = (HookApi.ledger_seq() + 1).to_u64()
+    txn[15] = ((fls >> 24) & 255u64).to_u8()
+    txn[16] = ((fls >> 16) & 255u64).to_u8()
+    txn[17] = ((fls >> 8) & 255u64).to_u8()
+    txn[18] = (fls & 255u64).to_u8()
+    let lls = fls + 4u64
+    txn[21] = ((lls >> 24) & 255u64).to_u8()
+    txn[22] = ((lls >> 16) & 255u64).to_u8()
+    txn[23] = ((lls >> 8) & 255u64).to_u8()
+    txn[24] = (lls & 255u64).to_u8()
+
+    // The account field holds the hook account.
+    let a: u64 = 0
+    while a < 20 {
+        txn[80 + a] = mine[a]
+        a = a + 1
+    }
+
+    // The amount field: a serialized native amount, the
+    // drip in drops, at bytes 26 to 33.
+    let sv = 4611686018427387904u64 + drip
+    txn[26] = ((sv >> 56) & 255u64).to_u8()
+    txn[27] = ((sv >> 48) & 255u64).to_u8()
+    txn[28] = ((sv >> 40) & 255u64).to_u8()
+    txn[29] = ((sv >> 32) & 255u64).to_u8()
+    txn[30] = ((sv >> 24) & 255u64).to_u8()
+    txn[31] = ((sv >> 16) & 255u64).to_u8()
+    txn[32] = ((sv >> 8) & 255u64).to_u8()
+    txn[33] = (sv & 255u64).to_u8()
+    // The destination field at bytes 102 to 121 holds the
+    // claimant. The drip goes back to the knocker.
+    let d: u64 = 0
+    while d < 20 {
+        txn[102 + d] = sender[d]
+        d = d + 1
+    }
+    // Write the EmitDetails field directly into the
+    // template tail. A Blood slice is a view into the parent
+    // array. The call receives the tail address and the tail
+    // length, and the field lands in place.
+    if HookApi.etxn_details(mut txn[122..238]) < 0 {
+        HookApi.rollback([100u8, 114u8, 105u8, 112u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 3)
+        return 0
+    }
+    // Price the template. Write the fee as a serialized
+    // native amount into the fee field at bytes 35 to 42.
+    let fee = HookApi.etxn_fee_base(txn)
+    if fee < 0 {
+        HookApi.rollback([100u8, 114u8, 105u8, 112u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 3)
+        return 0
+    }
+    let fv = 4611686018427387904u64 + fee.to_u64()
+    txn[35] = ((fv >> 56) & 255u64).to_u8()
+    txn[36] = ((fv >> 48) & 255u64).to_u8()
+    txn[37] = ((fv >> 40) & 255u64).to_u8()
+    txn[38] = ((fv >> 32) & 255u64).to_u8()
+    txn[39] = ((fv >> 24) & 255u64).to_u8()
+    txn[40] = ((fv >> 16) & 255u64).to_u8()
+    txn[41] = ((fv >> 8) & 255u64).to_u8()
+    txn[42] = (fv & 255u64).to_u8()
+    // Emit. Success returns 32 and writes the hash.
+    let hash = [0u8; 32]
+    if HookApi.emit(mut hash, txn) != 32 {
+        HookApi.rollback([100u8, 114u8, 105u8, 112u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 3)
+        return 0
+    }
+
+    HookApi.accept([100u8, 114u8, 105u8, 112u8, 112u8, 101u8, 100u8], 0)
+    0
+}

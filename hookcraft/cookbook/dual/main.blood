@@ -1,0 +1,314 @@
+/// Backlog build 9: the Two-Key Rule, working name the Dual.
+///
+/// The rule set puts a second key on large spends. A spend
+/// above a threshold stands only while a fresh approval
+/// from a named second account stands in state. One
+/// approval covers one spend.
+/// - A transaction that is not a Payment accepts at once.
+///   Version 1 guards the payment door only. The chapter
+///   states the limit in the open.
+/// - The approval door: an incoming Payment with
+///   DestinationTag 9 writes an approval. The mark is a
+///   constant of this chapter. The Pulse and Valve chapters
+///   set the precedent for tag doors. The sender must be
+///   the APPR account. APPR holds the second account ID,
+///   20 bytes. A tag-9 payment from any other sender rolls
+///   back with "not the second key" and code 4. A missing
+///   or short APPR means no approval can ever stand. Every
+///   tag-9 knock then rolls back, and every large spend
+///   rolls back for want of an approval. The chapter
+///   states the fail-closed shape in the open.
+/// - An approval writes the ATIM state entry. The value is
+///   the ledger time of the approval, 8 bytes, plain
+///   big-endian. A failed state write rolls back with
+///   "state failed" and code 5. The approval accepts with
+///   "approved". The approval is the signed knock. The
+///   amount and the amount form of the knock are free. The
+///   chapter states the choice in the open.
+/// - An incoming Payment without the mark accepts as
+///   ordinary money. The vault takes deposits from anyone.
+/// - The spend door: an outgoing Payment with a non-native
+///   amount rolls back with "not native XAH" and code 3.
+///   The cage reads native amounts only. The Ribcage set
+///   the precedent.
+/// - A spend at or below THRESH accepts. THRESH holds the
+///   threshold in drops, plain big-endian. A missing or
+///   short THRESH falls back to 10000000 drops, 10 XAH. A
+///   THRESH of 0 reads as the fallback.
+/// - A spend above THRESH reads ATIM. A missing entry, or
+///   an entry of zero, rolls back with "no approval" and
+///   code 1. The approval age is the ledger time minus
+///   ATIM, by subtraction, so no sum can overflow. An age
+///   above WIN rolls back with "approval stale" and code
+///   2. WIN holds the window in seconds, plain big-endian.
+///   A missing or short WIN falls back to 3600, one hour.
+///   A WIN of 0 reads as the fallback. An approval from a
+///   later ledger time than the spend reads as fresh. The
+///   clock skew case fails open by one window at most, and
+///   the chapter states the shape in the open.
+/// - A failed ledger time read on the spend door rolls
+///   back with "no ledger time" and code 6.
+/// - A fresh approval is consumed. The Hook writes eight
+///   zero bytes over ATIM before the spend accepts. One
+///   approval covers one spend. A second large spend needs
+///   a second knock. A failed consume write rolls back
+///   with "state failed" and code 5. The approval then
+///   stands unspent, and the spender may retry.
+namespace dual
+
+/// The Hook API functions this module needs, declared by exact C symbol.
+/// The `_g` return type is i32. Every other function returns i64.
+extern service HookApi {
+    fn g(id: u32, maxiter: u32) -> i32 = "_g"
+    fn accept(msg: [u8], error_code: i64) -> i64 = "accept"
+    fn rollback(msg: [u8], error_code: i64) -> i64 = "rollback"
+    fn otxn_type() -> i64 = "otxn_type"
+    fn otxn_field(mut buf: [u8], field_id: u32) -> i64 = "otxn_field"
+    fn hook_account(mut buf: [u8]) -> i64 = "hook_account"
+    fn hook_param(mut buf: [u8], name: [u8]) -> i64 = "hook_param"
+    fn read_state(mut buf: [u8], key: [u8]) -> i64 = "state"
+    fn state_set(data: [u8], key: [u8]) -> i64 = "state_set"
+    fn ledger_last_time() -> i64 = "ledger_last_time"
+}
+
+/// sfAccount: type code 8, field code 1, packed as (8 << 16) | 1.
+priv const SF_ACCOUNT: u32 = 524289
+/// sfAmount: type code 6, field code 1, packed as (6 << 16) | 1.
+priv const SF_AMOUNT: u32 = 393217
+/// sfDestination: type code 8, field code 3, packed as (8 << 16) | 3.
+priv const SF_DESTINATION: u32 = 524291
+/// sfDestinationTag: type code 2, field code 14, packed as (2 << 16) | 14.
+priv const SF_DEST_TAG: u32 = 131086
+/// ttPAYMENT.
+priv const TT_PAYMENT: i64 = 0
+/// The approval mark: DestinationTag 9.
+priv const APPROVAL_TAG: u32 = 9
+/// The THRESH fallback: 10000000 drops, 10 XAH.
+priv const DEFAULT_THRESH: u64 = 10000000
+/// The WIN fallback: 3600 seconds, one hour.
+priv const DEFAULT_WIN: u64 = 3600
+
+/// The Hook entry point.
+@export("hook")
+pub fn hook(reserved: u32) -> i64 needs { HookApi } {
+    HookApi.g(1, 1)
+
+    // Scope. A transaction that is not a Payment accepts at
+    // once. Version 1 guards the payment door only.
+    if HookApi.otxn_type() != TT_PAYMENT {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // Direction. The transaction is incoming when its
+    // Destination field names the hook account. The
+    // transaction is outgoing when its Account field names
+    // the hook account and the destination does not. Any
+    // other payment accepts. The reads must return 20
+    // bytes each. A failed read rolls the payment back. A
+    // two-key rule that cannot tell direction fails closed.
+    let dest = [0u8; 20]
+    let sender = [0u8; 20]
+    let mine = [0u8; 20]
+    let dest_len = HookApi.otxn_field(mut dest, SF_DESTINATION)
+    let send_len = HookApi.otxn_field(mut sender, SF_ACCOUNT)
+    let mine_len = HookApi.hook_account(mut mine)
+    if dest_len != 20 || send_len != 20 || mine_len != 20 {
+        HookApi.rollback([97u8, 99u8, 99u8, 111u8, 117u8, 110u8, 116u8, 32u8, 114u8, 101u8, 97u8, 100u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 7)
+        return 0
+    }
+    let incoming = true
+    let ii: u64 = 0
+    while ii < 20 {
+        if dest[ii] != mine[ii] { incoming = false }
+        ii = ii + 1
+    }
+    let outgoing = false
+    if !incoming {
+        outgoing = true
+        let oi: u64 = 0
+        while oi < 20 {
+            if sender[oi] != mine[oi] { outgoing = false }
+            oi = oi + 1
+        }
+    }
+    if !incoming && !outgoing {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    if incoming {
+        // The approval door. A Payment with DestinationTag
+        // 9 is a knock. Any other incoming Payment accepts
+        // as ordinary money.
+        let tagbuf = [0u8; 4]
+        let tag_len = HookApi.otxn_field(mut tagbuf, SF_DEST_TAG)
+        let marked = false
+        if tag_len == 4 {
+            let tag = (tagbuf[0].to_u32() << 24)
+                | (tagbuf[1].to_u32() << 16)
+                | (tagbuf[2].to_u32() << 8)
+                | tagbuf[3].to_u32()
+            if tag == APPROVAL_TAG { marked = true }
+        }
+        if !marked {
+            HookApi.accept([111u8, 107u8], 0)
+            return 0
+        }
+        // The knock stands or falls on the sender. The
+        // APPR parameter holds the second account ID. A
+        // missing or short APPR means no approval can ever
+        // stand, and the knock rolls back.
+        let appr = [0u8; 20]
+        let alen = HookApi.hook_param(mut appr, [65u8, 80u8, 80u8, 82u8])
+        let is_second = false
+        if alen == 20 {
+            is_second = true
+            let si: u64 = 0
+            while si < 20 {
+                if sender[si] != appr[si] { is_second = false }
+                si = si + 1
+            }
+        }
+        if !is_second {
+            HookApi.rollback([110u8, 111u8, 116u8, 32u8, 116u8, 104u8, 101u8, 32u8, 115u8, 101u8, 99u8, 111u8, 110u8, 100u8, 32u8, 107u8, 101u8, 121u8], 4)
+            return 0
+        }
+        // Write the approval time. The clock must answer.
+        // A failed read rolls the knock back. An approval
+        // with no time is no approval.
+        let now_i = HookApi.ledger_last_time()
+        if now_i < 0 {
+            HookApi.rollback([110u8, 111u8, 32u8, 108u8, 101u8, 100u8, 103u8, 101u8, 114u8, 32u8, 116u8, 105u8, 109u8, 101u8], 6)
+            return 0
+        }
+        let now = now_i.to_u64()
+        let out = [0u8; 8]
+        out[0] = ((now >> 56) & 255u64).to_u8()
+        out[1] = ((now >> 48) & 255u64).to_u8()
+        out[2] = ((now >> 40) & 255u64).to_u8()
+        out[3] = ((now >> 32) & 255u64).to_u8()
+        out[4] = ((now >> 24) & 255u64).to_u8()
+        out[5] = ((now >> 16) & 255u64).to_u8()
+        out[6] = ((now >> 8) & 255u64).to_u8()
+        out[7] = (now & 255u64).to_u8()
+        let wlen = HookApi.state_set(out, [65u8, 84u8, 73u8, 77u8])
+        if wlen != 8 {
+            HookApi.rollback([115u8, 116u8, 97u8, 116u8, 101u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 5)
+            return 0
+        }
+        HookApi.accept([97u8, 112u8, 112u8, 114u8, 111u8, 118u8, 101u8, 100u8], 0)
+        return 0
+    }
+
+    // The spend door. The amount must stand native. A
+    // native amount writes exactly 8 bytes. Any other read
+    // means an issued amount, and the spend rolls back.
+    // The cage reads native amounts only.
+    let amt = [0u8; 8]
+    let amt_len = HookApi.otxn_field(mut amt, SF_AMOUNT)
+    if amt_len != 8 {
+        HookApi.rollback([110u8, 111u8, 116u8, 32u8, 110u8, 97u8, 116u8, 105u8, 118u8, 101u8, 32u8, 88u8, 65u8, 72u8], 3)
+        return 0
+    }
+    let drops = ((amt[0] & 63u8).to_u64() << 56)
+        | (amt[1].to_u64() << 48)
+        | (amt[2].to_u64() << 40)
+        | (amt[3].to_u64() << 32)
+        | (amt[4].to_u64() << 24)
+        | (amt[5].to_u64() << 16)
+        | (amt[6].to_u64() << 8)
+        | amt[7].to_u64()
+
+    // The threshold. THRESH holds the threshold in drops,
+    // plain big-endian. A missing or short THRESH falls
+    // back to the chapter default. A THRESH of 0 reads as
+    // the fallback.
+    let thbuf = [0u8; 8]
+    let thlen = HookApi.hook_param(mut thbuf, [84u8, 72u8, 82u8, 69u8, 83u8, 72u8])
+    let thresh: u64 = DEFAULT_THRESH
+    if thlen == 8 {
+        thresh = (thbuf[0].to_u64() << 56)
+            | (thbuf[1].to_u64() << 48)
+            | (thbuf[2].to_u64() << 40)
+            | (thbuf[3].to_u64() << 32)
+            | (thbuf[4].to_u64() << 24)
+            | (thbuf[5].to_u64() << 16)
+            | (thbuf[6].to_u64() << 8)
+            | thbuf[7].to_u64()
+    }
+    if thresh == 0 { thresh = DEFAULT_THRESH }
+    if drops <= thresh {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // The spend is large. The approval must stand. A
+    // missing ATIM entry, or an entry of zero, means no
+    // approval stands.
+    let abuf = [0u8; 8]
+    let alen2 = HookApi.read_state(mut abuf, [65u8, 84u8, 73u8, 77u8])
+    let atim: u64 = 0
+    if alen2 == 8 {
+        atim = (abuf[0].to_u64() << 56)
+            | (abuf[1].to_u64() << 48)
+            | (abuf[2].to_u64() << 40)
+            | (abuf[3].to_u64() << 32)
+            | (abuf[4].to_u64() << 24)
+            | (abuf[5].to_u64() << 16)
+            | (abuf[6].to_u64() << 8)
+            | abuf[7].to_u64()
+    }
+    if atim == 0 {
+        HookApi.rollback([110u8, 111u8, 32u8, 97u8, 112u8, 112u8, 114u8, 111u8, 118u8, 97u8, 108u8], 1)
+        return 0
+    }
+
+    // The window. WIN holds the window in seconds, plain
+    // big-endian. A missing or short WIN falls back to the
+    // chapter default. A WIN of 0 reads as the fallback.
+    let wbuf = [0u8; 8]
+    let wlen2 = HookApi.hook_param(mut wbuf, [87u8, 73u8, 78u8])
+    let win: u64 = DEFAULT_WIN
+    if wlen2 == 8 {
+        win = (wbuf[0].to_u64() << 56)
+            | (wbuf[1].to_u64() << 48)
+            | (wbuf[2].to_u64() << 40)
+            | (wbuf[3].to_u64() << 32)
+            | (wbuf[4].to_u64() << 24)
+            | (wbuf[5].to_u64() << 16)
+            | (wbuf[6].to_u64() << 8)
+            | wbuf[7].to_u64()
+    }
+    if win == 0 { win = DEFAULT_WIN }
+
+    // The age test. The clock must answer. The age runs by
+    // subtraction. An approval from a later ledger time
+    // than the spend reads as fresh.
+    let now_i2 = HookApi.ledger_last_time()
+    if now_i2 < 0 {
+        HookApi.rollback([110u8, 111u8, 32u8, 108u8, 101u8, 100u8, 103u8, 101u8, 114u8, 32u8, 116u8, 105u8, 109u8, 101u8], 6)
+        return 0
+    }
+    let now2 = now_i2.to_u64()
+    let age: u64 = 0
+    if now2 > atim { age = now2 - atim }
+    if age > win {
+        HookApi.rollback([97u8, 112u8, 112u8, 114u8, 111u8, 118u8, 97u8, 108u8, 32u8, 115u8, 116u8, 97u8, 108u8, 101u8], 2)
+        return 0
+    }
+
+    // Consume the approval. Eight zero bytes over ATIM
+    // leave no approval standing. One approval covers one
+    // spend. A failed write rolls the spend back, and the
+    // approval stands unspent.
+    let zero = [0u8; 8]
+    let clen = HookApi.state_set(zero, [65u8, 84u8, 73u8, 77u8])
+    if clen != 8 {
+        HookApi.rollback([115u8, 116u8, 97u8, 116u8, 101u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 5)
+        return 0
+    }
+
+    HookApi.accept([111u8, 107u8], 0)
+    0
+}

@@ -34,27 +34,32 @@ A Hook runs only when a transaction touches the account. A Hook has no timer. A 
 - Function: the Hook reads the Oracle Keeper state. An OfferCreate from the account rolls back when the offer price stands outside a parameter band around the oracle price.
 - Why: the trading cage gains a price input. The account cannot fat-finger an offer far from market.
 - Proof: an in-band offer stands. An out-of-band offer rolls back.
+- Status: BUILT 2026-12-25, working name the Bridle. Proof level: live-fired. The chapter stands at `hookcraft/cookbook/bridle/`. Log entry 0011 records the build and the live fire. Version 1 prices the XAH-sell shape only: TakerGets native and TakerPays issued. The chapter records the `float_sto_set` header finding in the open: on this node the conversion expects the serialized amount with its field header byte in front, and Chapter 5's raw-buffer form misparses.
 
 ### 5. The Time Vault — a savings lock
 
 - Function: the Hook accepts incoming payments. Outgoing payments roll back until a ledger time set by parameter. After the time, outgoing payments pass.
 - Proof: an early withdrawal rolls back. A withdrawal after the time passes. Testnet ledger time drives both proofs.
+- Status: BUILT 2026-12-25, working name the Hourglass. Proof level: live-fired. The chapter stands at `hookcraft/cookbook/hourglass/`. Log entry 0012 records the build and the live fire. Version 1 guards outgoing Payments only. A missing UNLOCK parameter means the vault never opens. The chapter states both limits in the open.
 
 ### 6. The Faucet Guard — a rate limiter
 
 - Function: the Hook counts claims per account per period in Hook state. Claims past the cap roll back. The period resets by ledger time in state.
 - Use: giveaway and faucet accounts that must not drain.
 - Proof: claims to the cap pass. The next claim rolls back. A claim in the next period passes.
+- Status: BUILT 2026-12-25, working name the Valve. Proof level: live-fired. The chapter stands at `hookcraft/cookbook/valve/`. Log entry 0013 records the build and the live fire. A claim is an incoming Payment with DestinationTag 3. An allowed claim emits one drip. The chapter states the per-account ration and the fixed-window shape in the open.
 
 ### 7. The Invoice Gate — exact-match intake
 
 - Function: the Hook accepts a payment only when the amount equals a parameter amount and a memo or parameter carries the invoice mark. A wrong payment emits a refund payment back to the sender.
 - Proof: the exact payment lands. A wrong-amount payment rolls back or refunds, with the emitted refund in the ledger evidence.
+- Status: BUILT 2026-12-25, working name the Toll. Proof level: live-fired. The chapter stands at `hookcraft/cookbook/toll/`. Log entry 0014 records the build and the live fire. The mark is a parameter DestinationTag value. A wrong payment refunds in full by emission. A missing AMT parameter means no invoice stands and the gate accepts all payments. The chapter states the open-gate choice in the open.
 
 ### 8. The Two-Key Rule — a threshold approval
 
 - Function: an outgoing transaction above a parameter threshold rolls back unless a matching approval payment from a second named account stands in state within a window. The approval writes state. The spend consumes the approval.
 - Proof: a large spend without approval rolls back. An approval lands. The same spend passes. A second spend without a fresh approval rolls back.
+- Status: BUILT 2026-12-25, working name the Dual. Proof level: live-fired. The chapter stands at `hookcraft/cookbook/dual/`. Log entry 0015 records the build and the live fire. The approval is a DestinationTag 9 knock from the named second account. The approval covers a window, not a named spend. Version 1 guards outgoing Payments only. The chapter states both limits in the open.
 
 ### 9. The Heartbeat Vault — a dead-man drip
 

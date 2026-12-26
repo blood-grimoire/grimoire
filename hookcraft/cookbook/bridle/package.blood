@@ -1,0 +1,9 @@
+Package {
+    name: "hooks-cookbook-bridle"
+    version: "0.0.1"
+    entry: "bridle.hook"
+    ffi: Ffi {
+        symbols: ["_g", "accept", "rollback", "otxn_type", "otxn_field", "hook_account", "hook_param", "state_foreign", "float_sto_set", "float_set", "float_compare", "float_divide", "hook"]
+        common: Link { ld_flags: ["--allow-undefined", "--export-memory"] }
+    }
+}

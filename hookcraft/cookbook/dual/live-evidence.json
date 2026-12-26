@@ -1,0 +1,131 @@
+{
+ "chapter": "dual-the-two-key-rule",
+ "network": "xahau-testnet",
+ "vault": "rwhqs3ueLtXMSTqWvN9FhYuG8i3aspmHhG",
+ "second": "rHVoRRHkoshzSkrHGUCV6SYzoF7zGrr6Fr",
+ "dest": "rEgcwnvkW7XXxzWDgQrZVBkhUA3S8Uwsnf",
+ "stranger": "rHfbKm6MZJMhKh2vio9gJdGUYAe6kxJD8T",
+ "install": {
+  "hash": "571E41F3FBA7CDF72F81551B223461B102671BE6C7BDC73DA4E3671A8F7BA9E5",
+  "result": "tesSUCCESS",
+  "executions": []
+ },
+ "steps": [
+  {
+   "label": "a-big-spend-no-approval",
+   "hash": "53FD40453128E9079A4CEB2A3CBF421DC4292C87279D7D2F5C77CB4E2507C30C",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15250430,
+   "executions": [
+    {
+     "HookReturnCode": "1",
+     "HookReturnString": "no approval",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "b-stranger-knock",
+   "hash": "42201547DCD92BB7B6C77F24CB0221581C0CB10D5539103AC99F56F0CE8A23E6",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15250432,
+   "executions": [
+    {
+     "HookReturnCode": "4",
+     "HookReturnString": "not the second key",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "c-small-spend",
+   "hash": "CF39F17C2950433EC3B5CAFF2B7F5B8036493468D7FB2E256780A9251434E54D",
+   "result": "tesSUCCESS",
+   "ledger": 15250434,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "d-second-knock",
+   "hash": "AB3306FC05BD0E6B2B795D95BD3E598BA1875FEBF23A74538A3564E76FCE0D9E",
+   "result": "tesSUCCESS",
+   "ledger": 15250436,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "approved",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "e-big-spend-stale",
+   "hash": "F325118F08A2807E8AE3BA969A53620B02B6424DE085FFEB5E8B132DA25FECAE",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15250483,
+   "executions": [
+    {
+     "HookReturnCode": "2",
+     "HookReturnString": "approval stale",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "f-fresh-knock",
+   "hash": "A7F3941B8733768804EABAB8DA464D31D32A2E44504C63969CABE8DFF4E48184",
+   "result": "tesSUCCESS",
+   "ledger": 15250485,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "approved",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "g-big-spend-approved",
+   "hash": "77CF0CB0B3C167AE2633C7CF57E5A8A84AF13DE492A44EC5EDC649D94EFEA369",
+   "result": "tesSUCCESS",
+   "ledger": 15250487,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "h-big-spend-no-approval-again",
+   "hash": "7D10C8440BB943729D3A6DAAA6582B84021FF40B6FDC9CDF5670927791C2E51D",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15250489,
+   "executions": [
+    {
+     "HookReturnCode": "1",
+     "HookReturnString": "no approval",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  }
+ ],
+ "atimAfterKnock": 851584732,
+ "ledgerTimeAtStaleSpend": 851584871,
+ "atimAfterFreshKnock": 851584881,
+ "atimAfterConsume": 0
+}
