@@ -14,6 +14,7 @@ The court records public Blood work by other builders. Each entry states the cla
 - The honest limits stand in the notes. The README never states "written in Blood" in words, and the `.blood` tree is the evidence. The install path is a script piped from curl into a shell, a path court rules would never run unexamined, with the full source open beside it.
 - The repo carries no topics at all, not even `blood`. The awesome-blood discovery machinery will not see the repo until the author adds a tag. The gap stands wider here than in any earlier sighting.
 - The court has not run the program. No trial and no adoption stands ordered. Either one needs the word from Mike.
+- Court disposition, ruled by Mike on 2026-12-25: BloodQL is study material until the court has a box to run it — no install, no run, no code adoption — and the Santa Box is the machine named for it.
 - Relation to the court: none. The court made no contact.
 
 ## 2026-12-25 — blood-web3: a Solana accelerator with Blood inside
