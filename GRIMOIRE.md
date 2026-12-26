@@ -17,7 +17,7 @@ Three states govern execution. Each state names a different fact. No state impli
 
 The MCP spellbook server enforces the third state. The server runs only authorized binaries. The server checks the digest before every run. The server runs the child with a scrubbed environment. The server never builds a spell. The list stands in `mcp/authorized.json`. The re-pin steps stand in `mcp/README.md`.
 
-The current position stands plain. 37 spells stand at Cast. Qualification stands at 0 of 12 for the Communion writing. Qualification stands unbegun for every other writing. Two spells stand authorized: Mark of Blood and Blood Tap. Authorization lives in the MCP list and in the operator's hand, and nowhere else.
+The current position stands plain. 41 spells stand at Cast. Qualification stands at 0 of 12 for the Communion writing. Qualification stands unbegun for every other writing. Two spells stand authorized: Mark of Blood and Blood Tap. Authorization lives in the MCP list and in the operator's hand, and nowhere else.
 
 ---
 
@@ -264,7 +264,7 @@ Named and mapped on Christmas night 2026, as the court looked outward — toward
 
 Named on 2026-12-25 from SOL's strategic review, as the court looked at the ledger itself. Twelve spells for XRPL work: inspection, validation, exact arithmetic. First versions work on synthetic fixtures or public ledger data. Network access stays in an existing trusted adapter. The spell computes and validates. The spell never signs.
 
-Blood Census cast on 2026-12-25, the first of this writing, on the Communion chain. Blood Sigil and Blood Scale cast the same day, on Batch A of the exsanguination map. At inscription the other nine stood proposed. Five more of the first twelve cast in Batch B on 2026-12-25. Four of the first twelve stand proposed today: Blood Covenant, Blood Oath, Blood Seal, and Blood Ward.
+Blood Census cast on 2026-12-25, the first of this writing, on the Communion chain. Blood Sigil and Blood Scale cast the same day, on Batch A of the exsanguination map. At inscription the other nine stood proposed. Five more of the first twelve cast in Batch B on 2026-12-25. The last four of the first twelve cast in Batch C on 2026-12-25: Blood Covenant, Blood Oath, Blood Seal, and Blood Ward. Zero of the first twelve stand proposed today.
 
 ### Blood Sigil — ✅ CAST 2026-12-25
 - **Repo:** [blood-grimoire/blood-sigil](https://github.com/blood-grimoire/blood-sigil)
@@ -308,21 +308,29 @@ Blood Census cast on 2026-12-25, the first of this writing, on the Communion cha
 - **What it does:** The spell reads one account (account_info) from two independent public nodes, pinned to the same validated ledger, and reports whether the two nodes agree. Node B is the public testnet Clio server, a different software stack reading the same ledger. A disagreement is a successful observation: agree=false, the fields named, exit 0. **The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
 - **Receipts:** `blood check` ok, lint 0 findings, tests 3 of 3, binary 1,819,072 bytes. The headline proof: the spell read the quiet fixture account from the live rippled node and the live Clio server, pinned to ledger 794979, and all four fields agreed; the cross-check's pinned controls from both nodes matched the spell's field lines. Cross-check `mirror.py` AGREEs on all 4 cases.
 
-### Blood Covenant
-- Repo: https://github.com/blood-grimoire/blood-covenant
-- What it would do: Validate an unsigned transaction against a policy before anyone is asked to sign.
+### Blood Covenant — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-covenant](https://github.com/blood-grimoire/blood-covenant)
+- **Stance:** Jailed — **Capabilities:** `std.sys.Stdio` and `std.sys.Fs` (one read: the policy file named on the command line). Enforced: the compiler's capability jail — no Net service is declared or provided. The codec, the address derivation, and the amount reader come from the shared blood-xrpl package by path dependency. No copy stands embedded.
+- **What it does:** the policy judge for one unsigned transaction. The policy file names allowed and denied types, fee and amount ceilings in drops, a destination allowlist compared on account ID bytes, an unsigned-state requirement, and an expiry ceiling. The verdict stands between preparation and any request to sign. An unknown policy line is a policy error, never ignored. **This spell is not the Blood Covenant framework.** The framework is an agent mandate system, inscribed in this book and sequenced, and it is not built. This spell holds no mandate store and runs no agent. This spell is the bounded verification substrate that shares the name, and its chapter names the distinction so no reader confuses the two. **The spell never signs. The spell never submits.**
+- **Receipts:** `blood check` ok, lint 0 findings, tests 13/13, binary 219,024 bytes. The headline proof: the cross-check's Python mirror, written from the chapter spec, agrees with the Blood verdict on 162 of 162 policy-and-blob pairs at Level 1, and the Level 2 adversarial battery stands 21 of 21 — unknown policy lines, malformed values, truncated and empty and non-hex blobs, an IOU under a drops ceiling, an unlisted destination, an absent expiry, signed and keyed blobs under require_unsigned, and the ceiling edges. Chapter commit `8de373d`.
 
-### Blood Oath
-- Repo: https://github.com/blood-grimoire/blood-oath
-- What it would do: Bind an approval to an exact transaction digest, so a yes names one transaction and no other.
+### Blood Oath — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-oath](https://github.com/blood-grimoire/blood-oath)
+- **Stance:** Jailed — **Capabilities:** `std.sys.Stdio` only, plus the command-line argument read. Enforced: the compiler's capability jail — no Fs, Env, or Net service is declared or provided. The digest comes from the shared blood-xrpl package's `tx_id`. No copy stands embedded.
+- **What it does:** binds an approval to exact bytes. `bind` prints the transaction digest and an oath: the SHA-512Half of the word OATH, the digest bytes, and the approver's name. `verify` re-derives the oath and answers bound or broken. The oath binds the bytes and does not authenticate the approver, and the chapter says so in the open: the oath proves which bytes were approved, never who approved them. Authentication belongs to the independent signing boundary. **The spell never signs. The spell never submits.**
+- **Receipts:** `blood check` ok, lint 0 findings, tests 6/6, binary 199,720 bytes. The headline proof: Level 1 agreement 16 of 16 over the corpus, and at Level 2 every one of 176 single-byte flips of a signed Payment blob broke the oath — 176 of 176 — beside the wrong-approver, changed-digit, truncation, and shape cases at 14 of 14. Chapter commit `e69fb79`.
 
-### Blood Seal
-- Repo: https://github.com/blood-grimoire/blood-seal
-- What it would do: Produce a structured verification receipt that a third party can check.
+### Blood Seal — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-seal](https://github.com/blood-grimoire/blood-seal)
+- **Stance:** Jailed — **Capabilities:** `std.sys.Stdio`, plus `std.sys.Env` for the argument read only; no environment variable is read. Enforced: the compiler's capability jail — no Fs or Net service is declared or provided. The spell carries no dependency at all, and its chapter prints that independence from the shared package as a deliberate fact: a hash chain needs no ledger code.
+- **What it does:** seals a list of labelled hashes into one chain value a third party can check. The chain starts at the SHA-512Half of the word SEAL. Each entry folds its label and hash bytes into the chain. `seal` prints the chain; `verify` re-derives it and answers intact or broken. Reorder, drop, duplicate, and single-digit change all break the chain. **The spell never signs. The spell never submits.**
+- **Receipts:** `blood check` ok, lint 0 findings, tests 7/7, binary 205,776 bytes. The headline proof: Level 1 agreement 5 of 5 corpora, from one entry to the 64-entry ceiling, byte for byte against a Python implementation written from the spec text alone; Level 2 stands 8 of 8, every tamper form broken and every limit refused. Chapter commit `b2e487d`.
 
-### Blood Ward
-- Repo: https://github.com/blood-grimoire/blood-ward
-- What it would do: Reject prohibited transaction fields before a transaction moves further.
+### Blood Ward — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-ward](https://github.com/blood-grimoire/blood-ward)
+- **Stance:** Jailed — **Capabilities:** `std.sys.Stdio` only. The shared blood-xrpl package dependency declares caps `[]`. Enforced: the compiler's capability jail — no Fs, Env, or Net service is declared or provided. The decoder comes from the shared package by path dependency. No copy stands embedded.
+- **What it does:** the field-policy gate in front of a transaction. The default ward always stands: a blob carrying a TxnSignature blocks as signed, an unknown field blocks by its type and code, and a blob with no TransactionType blocks outright. Caller rules add field denials by name and ceilings on fee and amount in drops. An IOU amount under a drops ceiling blocks as not native: the ward never passes what it cannot measure. The ward judges top-level fields only in 0.1.0, and its chapter states that limit in the open. **The spell never signs. The spell never submits.**
+- **Receipts:** `blood check` ok, lint 0 findings, tests 10/10, binary 187,432 bytes. The headline proof: Level 1 agreement 84 of 84 verdicts (seven oracle blobs against twelve rule sets) and Level 2 at 20 of 20 systematic adversarial cases — truncation, empty and non-hex input, a duplicate field, a hand-assembled unknown field, the ceiling edges, and the bad rule forms. Chapter commit `709a43d`.
 
 ### Blood Oracle — ✅ CAST 2026-12-25
 - **Repo:** [blood-grimoire/blood-oracle](https://github.com/blood-grimoire/blood-oracle)

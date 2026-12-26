@@ -35,7 +35,7 @@ The table below holds the first writing only. The fourteen founding spells stand
 | Hysteria | `blood-grimoire/hysteria` | ✅ Cast — budgeted overclock, verified |
 | Will of the Necropolis | `blood-grimoire/will-of-the-necropolis` | ✅ Cast — degraded-mode guard, verified |
 
-The full census stands in `GRIMOIRE.md` and `agents.json`. The census holds 65 spells. 37 spells stand cast across three writings. The count stands on 2026-12-25.
+The full census stands in `GRIMOIRE.md` and `agents.json`. The census holds 65 spells. 41 spells stand cast across three writings. The count stands on 2026-12-25.
 
 ## What's here
 

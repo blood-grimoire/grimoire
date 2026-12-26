@@ -41,8 +41,8 @@ finds spell clones at `~/workspace/grimoire-chapters/<slug>`, and
 
 The tool returns all 65 spells from `agents.json`. Each line carries the
 name, the status, a one-line summary, and the repo URL. The optional
-argument `status` filters the list. The filter `cast` returns the 37
-cast spells. The filter `proposed` returns the 28 proposed spells.
+argument `status` filters the list. The filter `cast` returns the 41
+cast spells. The filter `proposed` returns the 24 proposed spells.
 
 ### get_spell
 

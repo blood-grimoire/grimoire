@@ -59,7 +59,7 @@ WORD_NUMBERS = {
     "twenty": 20, "twenty-one": 21, "twenty-two": 22, "twenty-three": 23,
     "twenty-four": 24, "twenty-five": 25, "twenty-six": 26,
     "twenty-seven": 27, "twenty-eight": 28, "twenty-nine": 29,
-    "thirty": 30, "thirty-seven": 37,
+    "thirty": 30, "thirty-seven": 37, "zero": 0,
 }
 
 # Longest first: "## CAST" is a prefix of the Communion header, and the

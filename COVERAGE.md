@@ -11,10 +11,10 @@ No line in this matrix upgrades a claim past its receipt.
 ## The book in one count
 
 `agents.json` holds 65 spells.
-37 spells stand cast.
-28 spells stand proposed.
+41 spells stand cast.
+24 spells stand proposed.
 The Ledger writing holds 28 spells.
-16 Ledger spells stand cast, and 12 stand proposed.
+20 Ledger spells stand cast, and 8 stand proposed.
 The Communion writing holds 8 cast spells.
 The COM battery stands at 0 of 12 for every network spell and for the blood-xrpl package.
 Finished is not qualified.
@@ -24,13 +24,13 @@ Finished is not qualified.
 | Area | Status | Evidence class | The missing piece |
 | --- | --- | --- | --- |
 | RPC methods | Proven at read scope. Sixteen XRPL read methods stand proven live on testnet by cast spells. One admin method stands proven as a faithful refusal. One Xahau state read stands proven live. | Live read-backs against independent controls. Node answers recorded in chapter receipts. | The Xahau read methods stand proposed until Batch D, and the read frame's server_state stands on the allowlist unexercised by a dedicated cast. |
-| Transaction types | Partial. Payment stands built in full form. Two more types stand readable. SetHook stands exercised live by Hookcraft tooling. | Byte-parity cross-checks. Ledger transaction hashes. Live installs. | Builders for every other type stand absent, and multisign is not built. |
+| Transaction types | Proven at prepare scope. The shared package builds thirteen transaction cases byte for byte, the full Payment form among them, and multisign stands built and live-accepted on testnet. SetHook stands exercised live by Hookcraft tooling. | Byte-parity cross-checks against two oracles. A live two-signer payment at tesSUCCESS. A sampled generation sweep. | Submission machinery stands unbuilt by design in this batch, and the Xahau types stand with Batch D. |
 | Ledger objects | Proven at read scope. Field-level decode stands proven over the extended corpus. An object-level reader stands cast and walks a full account live. Hook state objects stand read back live. | Decode parity counts. A live 44-object walk against an independent walker. Ledger state read-backs. | Object-level writing stands outside the read family by law, and Xahau ledger objects stand proposed until Batch D. |
-| Binary codec | Proven at Payment scope, definitions-driven. The codec writes one type and reads the corpus types, dispatched on generated definition tables. A second oracle (the xrpl.js fixtures) agrees with the first on the shared corpus. | Byte-parity cross-check counts against two oracles. Byte-identical re-encodes. A definitions diff at zero. | Encode stands Payment-only, and the Number type and the MPT amount refuse in both directions. |
+| Binary codec | Proven, definitions-driven. The codec reads the corpus types and writes the whole prepare family, dispatched on generated definition tables. A second oracle (the xrpl.js fixtures) agrees with the first on the shared corpus. | Byte-parity cross-check counts against two oracles. Byte-identical re-encodes. A definitions diff at zero. | The Number type and the MPT amount refuse in both directions, and no Xahau definitions stand in the codec until Batch D. |
 | Address codec | Proven at package level. The standalone validator spell stands cast. | Round-trip and rejection counts against xrpl-py. A 266-line mutation corpus. | Census checks address shape only and never the checksum. Sigil carries the full check, and the two facts stand side by side. |
 | Amount arithmetic | Proven at stated scope. Native drops and the IOU form stand at parity. | Boundary and precision counts against the oracle. | The MPT amount form refuses, and PathSet carries the wire shape only with no path computation. |
 | Network extensions, Xahau | Proven at the Hook layer on testnet. The codec holds XRPL definitions only. | Hook validator passes. Live installs and live fires. | The Xahau definitions delta for the codec stands mapped and unbuilt, and the 8 Xahau Ledger spells stand proposed. |
-| Capability policies | Proven in pieces. One policy spell stands cast. Two policies stand enforced live on-chain. | Negative verdicts with named rules. Live rollback results. Stub checks. | Blood Covenant stands inscribed and unbuilt, and no negative-authority test suite stands run as a suite. |
+| Capability policies | Proven at spell scope. The policy family stands cast: Gate for destinations, Ward for fields, Covenant for whole-transaction policy, with Oath and Seal binding approvals and receipts to exact bytes. Two policies stand enforced live on-chain. | Negative verdicts with named rules. Level 2 adversarial batteries per spell. Live rollback results. Stub checks. | The Blood Covenant framework — the agent mandate system — stands inscribed and unbuilt by sequence, and the shared policy core stands as a research direction. |
 | Hook compatibility | Proven on the Xahau testnet. 12 modules pass validation. 7 modules stand live-fired. | Validator worst-case counts. Stub checks. Live transaction hashes and state read-backs. | 6 backlog Hooks stand unbuilt, and mainnet stands untouched by law. |
 
 ## Area notes
@@ -62,15 +62,21 @@ The fixture account's walk covered 44 objects at two page sizes, against an inde
 
 ### Transaction types
 
-The blood-xrpl codec builds a Payment in full form.
-The full form covers native amounts, IOU amounts, and memos.
-The codec signs a Payment with Ed25519 and with secp256k1.
+Batch C completed the prepare half of the pipeline in the shared package.
+The bag builds a Payment in full form: native and IOU amounts, SendMax, DeliverMin, paths in both wire shapes, and memos.
+One finding stands on the record in the package chapter.
+Neither pinned oracle carries a DeliverMax field.
+In both definition sets the deliver amount rides sfAmount, and the map's name diverges from the definitions.
+The same bag builds TrustSet with its Clawback form, AccountSet, SetRegularKey, SignerListSet, TicketCreate, DepositPreauth, AccountDelete, OfferCreate, and OfferCancel, each byte for byte against the oracle.
+Autofill fills Sequence, Fee, and LastLedgerSequence under the oracle's rules, with one court fee floor labelled as a court rule.
+Multisign stands built: per-signer payloads, signer accounting in account order, and order-free combination.
+A two-signer payment prepared and combined by Blood validated on testnet at tesSUCCESS.
+The codec signs a Payment with Ed25519 and with secp256k1, inside the package, under the lab ruling.
 Section notes on signing stand below.
-The decode corpus reads a TrustSet blob and an OfferCreate blob back into fields.
-Decode is not a builder.
 Hookcraft installs SetHook transactions live on the Xahau testnet.
 The pipeline tooling builds those transactions, and the blood-xrpl codec does not.
-No other transaction builder stands in the book.
+No submission machinery stands in the book.
+Prepare and reconcile stay distinct, and that discipline binds Batch F.
 
 ### Ledger objects
 
@@ -91,7 +97,7 @@ The Bloodbank read back per-sender counts of 3 and 1 and a total of 4.
 
 ### Binary codec
 
-Blood tests at the package root pass 45 of 45.
+Blood tests at the package root pass 57 of 57.
 Lint reports 0 findings.
 Decode agrees on 188 of 188 rendered lines across the 20 blobs.
 Every decoded blob in the corpus re-encodes byte-identical to its input.
@@ -146,8 +152,8 @@ Hookcraft stands on the Xahau testnet only.
 Every install, fire, and read-back in the cookbook ran on that testnet.
 The exsanguination map places the Xahau definitions delta in Batch D.
 The delta stands unbuilt.
-NetworkConfig stands filed as a design note for Batches B and C.
-The struct stands unbuilt.
+NetworkConfig stands built since Batch B and carries the read frame.
+Batch C's autofill consumes the same struct, with the Xahau network ID passed as an explicit caller argument.
 Blood Hookscan, Blood Imprint, Blood Memory, Blood Emission, Blood Reward, Blood Sentinel, Blood Forge, and Blood Lineage stand proposed.
 
 ### Capability policies
@@ -167,9 +173,15 @@ The live fire rolled back an over-max payment, an off-allowlist payment, and a p
 The Pulse enforces an intake policy live.
 The stub check passes 15 of 15, and a stranger update rolled back with the message "not the keeper".
 The Communion chapters record declared capability and enforced restriction as separate facts.
-Blood Covenant stands inscribed as the flagship in the adoption record.
-The Covenant build stands sequenced after Batch C and stands unbuilt.
-Blood Ward, Blood Oath, and Blood Seal stand proposed.
+Batch C cast the policy family on the shared package.
+Blood Ward gates fields before a transaction moves further.
+Blood Covenant the spell judges one unsigned transaction against one policy file.
+The spell is the bounded verification substrate.
+The Blood Covenant framework stands inscribed as the flagship in the adoption record.
+The framework build stands sequenced and unbuilt, and the spell does not pretend to be it.
+Blood Oath binds an approval to an exact transaction digest.
+Blood Seal seals a list of labelled hashes into one checkable chain.
+Each of the four stands at CAST with its own Level 1 agreement and Level 2 adversarial receipts in its chapter.
 
 ### Hook compatibility
 

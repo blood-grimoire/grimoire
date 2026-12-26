@@ -26,7 +26,7 @@
       "name": "blood-tap",
       "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-tap",
-      "summary": "Conversion tap: hex, base64, bases, byte sizes, durations \u2014 Stdio only.",
+      "summary": "Conversion tap: hex, base64, bases, byte sizes, durations — Stdio only.",
       "capabilities": [
         "std.sys.Stdio"
       ]
@@ -49,7 +49,7 @@
       "name": "blood-presence",
       "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-presence",
-      "summary": "The stance reader: renders any Blood program\u2019s presence card \u2014 services, class, law flags, stance digest.",
+      "summary": "The stance reader: renders any Blood program’s presence card — services, class, law flags, stance digest.",
       "capabilities": [
         "std.sys.Stdio"
       ]
@@ -103,7 +103,7 @@
       "name": "death-strike",
       "status": "cast",
       "repo": "https://github.com/blood-grimoire/death-strike",
-      "summary": "Heavy self-heal: damage-scaled triage \u2014 mend under threshold, quarantine and name above it.",
+      "summary": "Heavy self-heal: damage-scaled triage — mend under threshold, quarantine and name above it.",
       "capabilities": [
         "std.sys.Stdio"
       ]
@@ -131,7 +131,7 @@
       "repo": "https://github.com/blood-grimoire/blood-plague",
       "status": "proposed",
       "capabilities": [],
-      "summary": "Taint tracking: a flagged record marks its neighbors \u2014 one hop, two hops, decaying with distance."
+      "summary": "Taint tracking: a flagged record marks its neighbors — one hop, two hops, decaying with distance."
     },
     {
       "name": "pestilence",
@@ -298,30 +298,40 @@
     },
     {
       "name": "blood-covenant",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-covenant",
-      "capabilities": [],
+      "capabilities": [
+        "std.sys.Stdio",
+        "std.sys.Fs"
+      ],
       "summary": "Validate an unsigned transaction against a policy before anyone is asked to sign."
     },
     {
       "name": "blood-oath",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-oath",
-      "capabilities": [],
+      "capabilities": [
+        "std.sys.Stdio"
+      ],
       "summary": "Bind an approval to an exact transaction digest, so a yes names one transaction and no other."
     },
     {
       "name": "blood-seal",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-seal",
-      "capabilities": [],
+      "capabilities": [
+        "std.sys.Stdio",
+        "std.sys.Env"
+      ],
       "summary": "Produce a structured verification receipt that a third party can check."
     },
     {
       "name": "blood-ward",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-ward",
-      "capabilities": [],
+      "capabilities": [
+        "std.sys.Stdio"
+      ],
       "summary": "Reject prohibited transaction fields before a transaction moves further."
     },
     {
@@ -336,7 +346,7 @@
       "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-holdings",
       "capabilities": [],
-      "summary": "Read the objects an account owns on the ledger \u2014 offers, escrows, checks, and more \u2014 and return them in a normalized shape with provenance."
+      "summary": "Read the objects an account owns on the ledger — offers, escrows, checks, and more — and return them in a normalized shape with provenance."
     },
     {
       "name": "blood-chronicle",
@@ -357,14 +367,14 @@
       "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-flow",
       "capabilities": [],
-      "summary": "Read an automated market maker's state \u2014 its pools, liquidity, and trading fee \u2014 and return it in a normalized shape."
+      "summary": "Read an automated market maker's state — its pools, liquidity, and trading fee — and return it in a normalized shape."
     },
     {
       "name": "blood-height",
       "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-height",
       "capabilities": [],
-      "summary": "Read a ledger's header facts \u2014 index, hash, close time, and totals \u2014 and return them in a normalized shape."
+      "summary": "Read a ledger's header facts — index, hash, close time, and totals — and return them in a normalized shape."
     },
     {
       "name": "blood-toll",
@@ -378,7 +388,7 @@
       "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-beacon",
       "capabilities": [],
-      "summary": "Read a server's state \u2014 validated ledger, load factor, and network facts \u2014 and return it in a normalized shape."
+      "summary": "Read a server's state — validated ledger, load factor, and network facts — and return it in a normalized shape."
     },
     {
       "name": "blood-consensus",
