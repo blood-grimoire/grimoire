@@ -81,3 +81,31 @@ The ten framework-dependent cases stand recorded as future acceptance requiremen
 ## The registry verdict at close
 
 The registry checker exits 0 at this record. The census stands unchanged: 65 spells, 41 cast, 24 proposed. Batch C.1 cast nothing. The gate corrected the substrate. Batch D implementation waits on the one open item and on Mike's word under the staged green light.
+
+## Addendum, 2026-12-25 — BG-01-A closed. The gate stands at 10 of 10.
+
+Mike's release stands given in the lane chat, in plain words: go ahead — execute, build, test, and commit inside blood-petition for BG-01-A, despite the failed check. The work ran under that release. Chapter commit b0b6247.
+
+The scanner is gone. A restricted structural parser stands in Petition in its place. Blood's std.json is a typed derive codec. It decodes into named structs. It cannot return the key set, the duplicate keys, or a generic tree. It cannot judge this boundary. The court's parser is restricted to the params the registered shapes carry.
+
+The parser establishes four things. The filled params parse as exactly one JSON object. Content after the root object refuses. String escapes decode before a key is judged, in keys and in values. A duplicate key refuses at every depth. The schema check judges the parsed tree. The envelope is built from the tree as parsed data. The method member holds the registered spec's name. The params member holds the tree. The whole envelope serializes once. The OPERATOR_MAX ceiling from BG-05 stands as built.
+
+The closure battery ran in the chapter cross-check. Local synthetic requests only. Blood Mock stood behind the tallying proxy.
+
+| Case | Expected result | Result |
+|---|---|---|
+| Escaped spelling of a prohibited key | Refusal | PARAM_ERROR forbidden=secret, exit 2. The template spelled the key `se\u0063ret`. The parser decoded the escape before the judgement. |
+| Content after the root object | Refusal | PARAM_ERROR shape, exit 2. |
+| Duplicate keys at nested levels | Refusal | PARAM_ERROR duplicate=currency, exit 2. The repeat stood inside the taker_gets object. |
+| Invalid JSON literals or array structure | Refusal | PARAM_ERROR shape, exit 2, in both cases: a truncated literal, and an array with a trailing comma. |
+| Attempt to introduce an envelope-level member | Refusal | PARAM_ERROR forbidden=method, exit 2. A method member in the params is a forbidden key. The envelope's method comes from the spec alone. |
+| All twelve registered operations | Correct outbound method | 12 of 12. The proxy recorded each request body. Each body names its operation's own method. |
+| All prohibited cases | Zero requests at Mock | The proxy count did not move across the six structural cases. The count also stands unmoved across the eleven BG-01 cases before them. |
+
+Decisive numbers. Chapter tests stand at 17 of 17, up from 12 of 12. The cross-check stands at 40 of 40 AGREE, up from 20 of 20. The live testnet proof re-ran inside the cross-check. server_info and account_info agree with the curl control. The binary stands at 1,804,672 bytes.
+
+One failure stands on the record from the battery's first run. The nested-duplicate fixture reached the chapter through a tool that rewrote it as parsed JSON. The rewrite collapsed the duplicate key before the spell ever saw the file. The run posted the petition, and the count moved. The fixture was rewritten byte-exact, and the battery re-ran clean. The failure stood in the fixture's delivery, not in the parser. The unit tests held the same case in source throughout, and they passed throughout.
+
+Petition's classification stands restored in its chapter: an enforced read-only client. The enforcement stands named: the structural parse, the registered table, the schema check, and the Gate.
+
+The book carries an MIT LICENSE from this addendum's commit. The license sweep's deferred remainder is complete. Every repo in the org now carries the license.
