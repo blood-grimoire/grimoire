@@ -10,34 +10,41 @@
 ///   The Hook own emitted refund names the payer as
 ///   destination, so an emission accepts too.
 /// - A Payment from the gate account itself accepts.
-/// - A missing or short AMT parameter means no invoice
-///   stands. The gate then accepts every payment. The
-///   chapter states the choice in the open: an installer
-///   who sets no amount builds an open gate, not a sealed
-///   one. The gate has no money of its own at risk in an
-///   unmatched payment, because the refund path below
-///   returns money. The open default matches the tool: a
-///   gate with no invoice is a doorway, and the counting
-///   door is the install with an amount. A zero AMT stands
-///   as an invoice of zero drops. No payment can match it,
-///   so every payment refunds.
+/// - HC-06 (H1 hardening, SOL-directed): the AMT
+///   parameter states are distinct. AMT present, exactly
+///   8 bytes, value 0 is the DISABLE marker: the gate is
+///   explicitly disabled and accepts ordinary payments
+///   with no refund machinery. AMT present, exactly 8
+///   bytes, value greater than 0 is a valid invoice and
+///   the gate enforces it. AMT missing, the wrong
+///   length, or a read error rejects the payment with a
+///   rollback ("invalid AMT", code 8). The old open-gate
+///   behaviour for a missing or short AMT is retired.
 /// - AMT holds the invoice amount in drops, plain
 ///   big-endian. DTAG holds the invoice mark, a
-///   DestinationTag value, plain big-endian. A missing or
-///   short DTAG falls back to 4294967295, the largest tag
-///   value. No sane invoice carries that mark, so a gate
-///   with an amount and no mark refunds every real payment
-///   until the installer sets the mark. The chapter states
-///   the trap in the open.
-/// - An incoming Payment with a non-native amount rolls
-///   back with "not native XAH" and code 2. The refund
-///   template is a native payment. The Hook cannot refund
-///   an issued amount in kind, and the chapter does not
-///   pretend otherwise.
+///   DestinationTag value, plain big-endian, and must
+///   itself fit in an unsigned 32-bit tag. When a valid
+///   invoice stands, a missing, wrong-length, or
+///   out-of-range DTAG rejects the payment with
+///   "invalid DTAG" and code 9. No fallback mark is used.
+/// - HC-06: an incoming Payment with the partial-payment
+///   flag (tfPartialPayment, 0x00020000) rolls back with
+///   "partial payment" and code 7, and an incoming
+///   Payment with a non-native (issued-currency) amount
+///   rolls back with "not native XAH" and code 2. In
+///   both forms the delivered amount is not the amount
+///   the Hook can establish from sfAmount, so neither
+///   form reaches the paid path or the refund path.
 /// - A failed sender read rolls back with "account read
 ///   failed" and code 5. A refund needs a named payer.
-/// - The match test: the drops equal AMT and the
-///   DestinationTag equals DTAG. A match accepts with
+/// - The match test (HC-05): three separate conditions.
+///   The drops equal AMT, the DestinationTag field is
+///   present (its read returned exactly 4 bytes), and
+///   the tag value equals DTAG. Presence and value are
+///   kept separate; no valid tag value serves as a
+///   missing-field sentinel. Tag values 0 and
+///   4294967295 are ordinary marks and can match when
+///   present. A match accepts with
 ///   "paid" and increments the CNT state entry. The CNT
 ///   value is the count of paid invoices, 8 bytes, plain
 ///   big-endian. A failed state write rolls back with
@@ -82,10 +89,15 @@ priv const SF_AMOUNT: u32 = 393217
 priv const SF_DESTINATION: u32 = 524291
 /// sfDestinationTag: type code 2, field code 14, packed as (2 << 16) | 14.
 priv const SF_DEST_TAG: u32 = 131086
+/// sfFlags: type code 2, field code 2, packed as (2 << 16) | 2.
+priv const SF_FLAGS: u32 = 131074
 /// ttPAYMENT.
 priv const TT_PAYMENT: i64 = 0
-/// The DTAG fallback: 4294967295, the largest tag value.
-priv const DEFAULT_DTAG: u64 = 4294967295
+/// tfPartialPayment, the Payment flag that makes the
+/// delivered amount differ from the requested amount.
+priv const TF_PARTIAL_PAYMENT: u64 = 131072
+/// The largest valid DestinationTag value.
+priv const MAX_TAG: u64 = 4294967295
 
 /// The Hook entry point.
 @export("hook")
@@ -142,14 +154,16 @@ pub fn hook(reserved: u32) -> i64 needs { HookApi } {
         return 0
     }
 
-    // The invoice amount. AMT holds the amount in drops,
-    // plain big-endian. A missing or short AMT means no
-    // invoice stands, and the gate accepts the payment as
-    // ordinary money.
+    // The invoice amount (HC-06). AMT holds the amount in
+    // drops, plain big-endian, exactly 8 bytes. Three
+    // distinct states: value 0 is the DISABLE marker and
+    // accepts the payment as ordinary money; a value
+    // greater than 0 is a valid invoice; any other read
+    // (missing, wrong length, read error) rolls back.
     let abuf = [0u8; 8]
     let alen = HookApi.hook_param(mut abuf, [65u8, 77u8, 84u8])
     if alen != 8 {
-        HookApi.accept([111u8, 107u8], 0)
+        HookApi.rollback([105u8, 110u8, 118u8, 97u8, 108u8, 105u8, 100u8, 32u8, 65u8, 77u8, 84u8], 8)
         return 0
     }
     let invoice = (abuf[0].to_u64() << 56)
@@ -160,24 +174,51 @@ pub fn hook(reserved: u32) -> i64 needs { HookApi } {
         | (abuf[5].to_u64() << 16)
         | (abuf[6].to_u64() << 8)
         | abuf[7].to_u64()
-
-    // The invoice mark. DTAG holds the tag value, plain
-    // big-endian. A missing or short DTAG falls back to the
-    // largest tag value.
-    let tbuf = [0u8; 8]
-    let tlen = HookApi.hook_param(mut tbuf, [68u8, 84u8, 65u8, 71u8])
-    let mark: u64 = DEFAULT_DTAG
-    if tlen == 8 {
-        mark = (tbuf[0].to_u64() << 56)
-            | (tbuf[1].to_u64() << 48)
-            | (tbuf[2].to_u64() << 40)
-            | (tbuf[3].to_u64() << 32)
-            | (tbuf[4].to_u64() << 24)
-            | (tbuf[5].to_u64() << 16)
-            | (tbuf[6].to_u64() << 8)
-            | tbuf[7].to_u64()
+    if invoice == 0 {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
     }
 
+    // The invoice mark. DTAG holds the tag value, plain
+    // big-endian, exactly 8 bytes, and the value must fit
+    // in an unsigned 32-bit tag. Any other state rolls
+    // back. No fallback mark is used.
+    let tbuf = [0u8; 8]
+    let tlen = HookApi.hook_param(mut tbuf, [68u8, 84u8, 65u8, 71u8])
+    if tlen != 8 {
+        HookApi.rollback([105u8, 110u8, 118u8, 97u8, 108u8, 105u8, 100u8, 32u8, 68u8, 84u8, 65u8, 71u8], 9)
+        return 0
+    }
+    let mark = (tbuf[0].to_u64() << 56)
+        | (tbuf[1].to_u64() << 48)
+        | (tbuf[2].to_u64() << 40)
+        | (tbuf[3].to_u64() << 32)
+        | (tbuf[4].to_u64() << 24)
+        | (tbuf[5].to_u64() << 16)
+        | (tbuf[6].to_u64() << 8)
+        | tbuf[7].to_u64()
+    if mark > MAX_TAG {
+        HookApi.rollback([105u8, 110u8, 118u8, 97u8, 108u8, 105u8, 100u8, 32u8, 68u8, 84u8, 65u8, 71u8], 9)
+        return 0
+    }
+
+    // The flags (HC-06). A partial payment's delivered
+    // amount is not its requested amount, so the Hook
+    // cannot establish it. The form rolls back. An
+    // absent Flags field means no flags are set.
+    let fbuf = [0u8; 4]
+    let flen = HookApi.otxn_field(mut fbuf, SF_FLAGS)
+    let flags: u64 = 0
+    if flen == 4 {
+        flags = ((fbuf[0].to_u32() << 24)
+            | (fbuf[1].to_u32() << 16)
+            | (fbuf[2].to_u32() << 8)
+            | fbuf[3].to_u32()).to_u64()
+    }
+    if (flags & TF_PARTIAL_PAYMENT) != 0 {
+        HookApi.rollback([112u8, 97u8, 114u8, 116u8, 105u8, 97u8, 108u8, 32u8, 112u8, 97u8, 121u8, 109u8, 101u8, 110u8, 116u8], 7)
+        return 0
+    }
     // The amount. A native amount writes exactly 8 bytes.
     // Any other read means an issued amount. The refund
     // template cannot refund an issued amount in kind, so
@@ -197,22 +238,27 @@ pub fn hook(reserved: u32) -> i64 needs { HookApi } {
         | (amt[6].to_u64() << 8)
         | amt[7].to_u64()
 
-    // The payment mark. A payment with no DestinationTag
-    // field carries no mark and cannot match.
+    // The payment mark (HC-05). Presence and value are
+    // separate conditions. Presence is the read itself:
+    // exactly 4 bytes returned means the field exists.
+    // The value is read only when the field is present.
+    // No tag value stands in for a missing field.
     let tagbuf = [0u8; 4]
     let tag_len = HookApi.otxn_field(mut tagbuf, SF_DEST_TAG)
-    let tag: u64 = 4294967294
-    if tag_len == 4 {
+    let tag_present = tag_len == 4
+    let tag: u64 = 0
+    if tag_present {
         tag = ((tagbuf[0].to_u32() << 24)
             | (tagbuf[1].to_u32() << 16)
             | (tagbuf[2].to_u32() << 8)
             | tagbuf[3].to_u32()).to_u64()
     }
 
-    // The match test. The drops equal the invoice and the
-    // mark equals the invoice mark. A match counts and
-    // accepts as paid.
-    if drops == invoice && tag == mark {
+    // The match test. All three conditions must hold:
+    // the drops equal the invoice, the tag field is
+    // present, and the tag value equals the invoice
+    // mark. A match counts and accepts as paid.
+    if drops == invoice && tag_present && tag == mark {
         let ccur = [0u8; 8]
         let clen = HookApi.read_state(mut ccur, [67u8, 78u8, 84u8])
         let cnt: u64 = 0

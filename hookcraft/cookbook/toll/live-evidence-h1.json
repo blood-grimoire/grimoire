@@ -1,0 +1,356 @@
+{
+ "chapter": "toll-the-invoice-gate",
+ "pass": "H1-hardening-HC-05-HC-06",
+ "network": "xahau-testnet",
+ "wasmSha256": "56a6d799e476d5053050126293d621634ced94410ada613d30258fb47d82c23d",
+ "moduleSize": 4440,
+ "steps": [
+  {
+   "label": "a-exact-2000000-tag-4242",
+   "hash": "D3C94EBD6CB7D8E5740CE48827CE1B0E99082FC23EB06E1E11709F9C54CA6E1A",
+   "result": "tesSUCCESS",
+   "ledger": 15252821,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "paid",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ],
+   "accounts": {
+    "account": "r3bWZabC9swmQoT9HppMsebkYRQZxQD3bF",
+    "destination": "rndbsufUHGuqPp1dmw74sTsiSfkXpvgbvM"
+   },
+   "amount": "2000000"
+  },
+  {
+   "label": "b-absent-tag-2000000",
+   "hash": "836041DF14AC997CD84F5FBAE035C8C3FD7DFC8756124C296294D69DCC39FE45",
+   "result": "tesSUCCESS",
+   "ledger": 15252823,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "refunded",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 1
+    }
+   ],
+   "accounts": {
+    "account": "r3bWZabC9swmQoT9HppMsebkYRQZxQD3bF",
+    "destination": "rndbsufUHGuqPp1dmw74sTsiSfkXpvgbvM"
+   },
+   "amount": "2000000",
+   "refund": {
+    "label": "b-absent-tag-2000000",
+    "parentHash": "836041DF14AC997CD84F5FBAE035C8C3FD7DFC8756124C296294D69DCC39FE45",
+    "parentLedger": 15252823,
+    "emitted": {
+     "hash": "F4321AC8560B457E7AF08547B60E759F3E360F0EC41F4FCC02B1715259591724",
+     "amount": "2000000",
+     "ledger": 15252824,
+     "result": "tesSUCCESS",
+     "account": "rndbsufUHGuqPp1dmw74sTsiSfkXpvgbvM",
+     "destination": "r3bWZabC9swmQoT9HppMsebkYRQZxQD3bF"
+    },
+    "payerBalanceBefore": "993505802",
+    "payerBalanceAfter": "993450872",
+    "payerBalanceEffect": "-54930"
+   }
+  },
+  {
+   "label": "c-wrong-amount-1500000-tag-4242",
+   "hash": "1BC3E5F935499030C5866BE367AACC5FACC39A81A32B2167FF744B7FB16845AB",
+   "result": "tesSUCCESS",
+   "ledger": 15252826,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "refunded",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 1
+    }
+   ],
+   "accounts": {
+    "account": "r3bWZabC9swmQoT9HppMsebkYRQZxQD3bF",
+    "destination": "rndbsufUHGuqPp1dmw74sTsiSfkXpvgbvM"
+   },
+   "amount": "1500000",
+   "refund": {
+    "label": "c-wrong-amount-1500000-tag-4242",
+    "parentHash": "1BC3E5F935499030C5866BE367AACC5FACC39A81A32B2167FF744B7FB16845AB",
+    "parentLedger": 15252826,
+    "emitted": {
+     "hash": "0B6C3002B2F331280465C21D68B0FDCB2584FFC1B0627EB976156B66A5969D31",
+     "amount": "1500000",
+     "ledger": 15252827,
+     "result": "tesSUCCESS",
+     "account": "rndbsufUHGuqPp1dmw74sTsiSfkXpvgbvM",
+     "destination": "r3bWZabC9swmQoT9HppMsebkYRQZxQD3bF"
+    },
+    "payerBalanceBefore": "993450872",
+    "payerBalanceAfter": "993395942",
+    "payerBalanceEffect": "-54930"
+   }
+  },
+  {
+   "label": "d-wrong-tag-2000000-tag-999",
+   "hash": "CC36317E4FD0DCEBB5026270C0E745FCC6565A43800DFA8FD18B0E2E4F46F5BE",
+   "result": "tesSUCCESS",
+   "ledger": 15252829,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "refunded",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 1
+    }
+   ],
+   "accounts": {
+    "account": "r3bWZabC9swmQoT9HppMsebkYRQZxQD3bF",
+    "destination": "rndbsufUHGuqPp1dmw74sTsiSfkXpvgbvM"
+   },
+   "amount": "2000000",
+   "refund": {
+    "label": "d-wrong-tag-2000000-tag-999",
+    "parentHash": "CC36317E4FD0DCEBB5026270C0E745FCC6565A43800DFA8FD18B0E2E4F46F5BE",
+    "parentLedger": 15252829,
+    "emitted": {
+     "hash": "D0A8028704E04F71293E027579DAB694771CE11BDE898167F21D2F52E92ABBF2",
+     "amount": "2000000",
+     "ledger": 15252830,
+     "result": "tesSUCCESS",
+     "account": "rndbsufUHGuqPp1dmw74sTsiSfkXpvgbvM",
+     "destination": "r3bWZabC9swmQoT9HppMsebkYRQZxQD3bF"
+    },
+    "payerBalanceBefore": "993395942",
+    "payerBalanceAfter": "993341012",
+    "payerBalanceEffect": "-54930"
+   }
+  },
+  {
+   "label": "e-partial-payment-issued-USD-tag-4242",
+   "hash": "DA5B14424FD6D5EAB0E8D48EC4DBB5A8B4CF5D8C16673628E4CF60B2D3A46B61",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15252838,
+   "executions": [
+    {
+     "HookReturnCode": "7",
+     "HookReturnString": "partial payment",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ],
+   "accounts": {
+    "account": "r3bWZabC9swmQoT9HppMsebkYRQZxQD3bF",
+    "destination": "rndbsufUHGuqPp1dmw74sTsiSfkXpvgbvM"
+   },
+   "amount": {
+    "currency": "USD",
+    "issuer": "rhagKhmZiUyBbY998iib2JhKT7JXt4RF4V",
+    "value": "5"
+   }
+  },
+  {
+   "label": "f-no-AMT-variant-2000000-tag-4242",
+   "hash": "B5FAD261D4F20A4512D3C316131B56DE43298CC909EA22D8C5E786D47E55712E",
+   "result": "tesSUCCESS",
+   "ledger": 15252842,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "paid",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ],
+   "accounts": {
+    "account": "r3bWZabC9swmQoT9HppMsebkYRQZxQD3bF",
+    "destination": "rndbsufUHGuqPp1dmw74sTsiSfkXpvgbvM"
+   },
+   "amount": "2000000",
+   "superseded": "SetHook parameter update on the existing gate preserved the prior AMT value, so this payment paid. Superseded by the fresh-gate AMT-missing run below."
+  },
+  {
+   "label": "g-disabled-variant-2000000-tag-4242",
+   "hash": "1AE404C832A4DA1EE07EEBF7617801D7C2441F0858B04E52EBEB8DB2FB50F1BB",
+   "result": "tesSUCCESS",
+   "ledger": 15252846,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ],
+   "accounts": {
+    "account": "r3bWZabC9swmQoT9HppMsebkYRQZxQD3bF",
+    "destination": "rndbsufUHGuqPp1dmw74sTsiSfkXpvgbvM"
+   },
+   "amount": "2000000"
+  },
+  {
+   "label": "f2-fresh-gate-no-AMT-2000000-tag-4242",
+   "hash": "F46D82161EBB707CCAC4000E1DDED1E63462A0EFF939C57237442A1EF4CB4EF2",
+   "result": "tesSUCCESS",
+   "ledger": 15252861,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "paid",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ],
+   "accounts": {
+    "account": "r3bWZabC9swmQoT9HppMsebkYRQZxQD3bF",
+    "destination": "rpMeaWJE2B7KJohFpLhhNp5wdnvMYxT1Wf"
+   },
+   "amount": "2000000",
+   "superseded": "The main build HookDefinition already carried AMT from earlier installs (parameters are definition-scoped on this node), so the DTAG-only install inherited it and the payment paid. Superseded by the variant-build fresh-definition run f3."
+  },
+  {
+   "label": "f3-variant-fresh-definition-no-AMT-2000000-tag-4242",
+   "hash": "C64F8A9A707D070358BC2363EF245E95B8D45B8C424A74636A2A62E0223B0886",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15262986,
+   "executions": [
+    {
+     "HookReturnCode": "8",
+     "HookReturnString": "invalid AMT",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ],
+   "accounts": {
+    "account": "r3bWZabC9swmQoT9HppMsebkYRQZxQD3bF",
+    "destination": "rpMeaWJE2B7KJohFpLhhNp5wdnvMYxT1Wf"
+   },
+   "amount": "2000000"
+  }
+ ],
+ "refunds": [
+  {
+   "label": "b-absent-tag-2000000",
+   "parentHash": "836041DF14AC997CD84F5FBAE035C8C3FD7DFC8756124C296294D69DCC39FE45",
+   "parentLedger": 15252823,
+   "emitted": {
+    "hash": "F4321AC8560B457E7AF08547B60E759F3E360F0EC41F4FCC02B1715259591724",
+    "amount": "2000000",
+    "ledger": 15252824,
+    "result": "tesSUCCESS",
+    "account": "rndbsufUHGuqPp1dmw74sTsiSfkXpvgbvM",
+    "destination": "r3bWZabC9swmQoT9HppMsebkYRQZxQD3bF"
+   },
+   "payerBalanceBefore": "993505802",
+   "payerBalanceAfter": "993450872",
+   "payerBalanceEffect": "-54930"
+  },
+  {
+   "label": "c-wrong-amount-1500000-tag-4242",
+   "parentHash": "1BC3E5F935499030C5866BE367AACC5FACC39A81A32B2167FF744B7FB16845AB",
+   "parentLedger": 15252826,
+   "emitted": {
+    "hash": "0B6C3002B2F331280465C21D68B0FDCB2584FFC1B0627EB976156B66A5969D31",
+    "amount": "1500000",
+    "ledger": 15252827,
+    "result": "tesSUCCESS",
+    "account": "rndbsufUHGuqPp1dmw74sTsiSfkXpvgbvM",
+    "destination": "r3bWZabC9swmQoT9HppMsebkYRQZxQD3bF"
+   },
+   "payerBalanceBefore": "993450872",
+   "payerBalanceAfter": "993395942",
+   "payerBalanceEffect": "-54930"
+  },
+  {
+   "label": "d-wrong-tag-2000000-tag-999",
+   "parentHash": "CC36317E4FD0DCEBB5026270C0E745FCC6565A43800DFA8FD18B0E2E4F46F5BE",
+   "parentLedger": 15252829,
+   "emitted": {
+    "hash": "D0A8028704E04F71293E027579DAB694771CE11BDE898167F21D2F52E92ABBF2",
+    "amount": "2000000",
+    "ledger": 15252830,
+    "result": "tesSUCCESS",
+    "account": "rndbsufUHGuqPp1dmw74sTsiSfkXpvgbvM",
+    "destination": "r3bWZabC9swmQoT9HppMsebkYRQZxQD3bF"
+   },
+   "payerBalanceBefore": "993395942",
+   "payerBalanceAfter": "993341012",
+   "payerBalanceEffect": "-54930"
+  }
+ ],
+ "gate": "rndbsufUHGuqPp1dmw74sTsiSfkXpvgbvM",
+ "payer": "r3bWZabC9swmQoT9HppMsebkYRQZxQD3bF",
+ "cntBefore": 2,
+ "install": {
+  "label": "main-AMT-2000000-DTAG-4242",
+  "hash": "3CA6A512BE4A7F20C6D044994042190921173ED0C4BB5AAEC711F2DA35063978",
+  "result": "tesSUCCESS",
+  "ledger": 15252819,
+  "executions": [],
+  "hookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24"
+ },
+ "hookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24",
+ "cntAfterExact": 3,
+ "iouIssuer": "rhagKhmZiUyBbY998iib2JhKT7JXt4RF4V",
+ "iouSetup": [
+  {
+   "label": "trustset-payer-USD",
+   "hash": "8CBB392FAB5FEB28999CB0A424A81C329BE4E58398BA0A8179400023148FFBE5",
+   "result": "tesSUCCESS",
+   "ledger": 15252834
+  },
+  {
+   "label": "issue-100-USD-to-payer",
+   "hash": "4F456AD6EC816F8F65549D90BBA054FDEB6984A8292C177D199C88A7C5F9B6B8",
+   "result": "tesSUCCESS",
+   "ledger": 15252836
+  }
+ ],
+ "cntAtEndMain": 3,
+ "installNoAmt": {
+  "label": "variant-no-AMT-param",
+  "hash": "4D007B589C0A2212EE1E57926B59E16CAFA222813BFFA2373B0C32FA36032087",
+  "result": "tesSUCCESS",
+  "ledger": 15252840,
+  "executions": [],
+  "hookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24"
+ },
+ "installDisabled": {
+  "label": "variant-AMT-disabled-0",
+  "hash": "F1CB4B5072FF89CA982E328022413EDE67FA7433643F6A25B53B1E8AFA81B391",
+  "result": "tesSUCCESS",
+  "ledger": 15252844,
+  "executions": [],
+  "hookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24"
+ },
+ "installRestored": {
+  "label": "restore-main-AMT-2000000-DTAG-4242",
+  "hash": "2D4757C539D021EC8FAB12FA099E0AF0D07646627E47F4511D29A3CAB4620211",
+  "result": "tesSUCCESS",
+  "ledger": 15252848,
+  "executions": [],
+  "hookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24"
+ },
+ "cntFinal": 4,
+ "installNoAmtFreshGate": {
+  "gate": "rpMeaWJE2B7KJohFpLhhNp5wdnvMYxT1Wf",
+  "hash": "8D10334A6D37488915E90062D8515CD305A55D6A65D998CFA3BAF28FE3727634",
+  "result": "tesSUCCESS",
+  "ledger": 15252859,
+  "executions": []
+ },
+ "freshGateNoAmt": "rpMeaWJE2B7KJohFpLhhNp5wdnvMYxT1Wf",
+ "installNoAmtVariant": {
+  "gate": "rpMeaWJE2B7KJohFpLhhNp5wdnvMYxT1Wf",
+  "hash": "B96B102979DEEB8D07D2A4573ADD2D8D821B98215555C6E20E40A93A06C44F3E",
+  "result": "tesSUCCESS",
+  "ledger": 15262984,
+  "executions": [],
+  "hookHash": "7B7B77C3E6179DDE53C645DFB3517C041CCCCB7022E1741E8D9CA362DDD2D24B",
+  "variantWasmSha256": "be32ea61d450205654614ad245c29f713febddc951f9c8d4506a7c7cec015e15",
+  "variantNote": "Variant build differs from the main build only in the DTAG rollback code (10 vs 9). Used so its HookDefinition has never carried an AMT parameter; HookParameters are stored on the shared HookDefinition on this node."
+ }
+}

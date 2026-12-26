@@ -1,9 +1,9 @@
 {
   "result": {
     "instruction_count_cbak": "0",
-    "instruction_count_hook": "54877",
+    "instruction_count_hook": "54920",
     "log": [
-      "HookSet(50)[]: GuardCheck Total worse-case execution count: 54877"
+      "HookSet(50)[]: GuardCheck Total worse-case execution count: 54920"
     ],
     "status": "success",
     "valid": true
