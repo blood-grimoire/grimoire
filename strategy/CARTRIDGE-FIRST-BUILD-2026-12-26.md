@@ -238,3 +238,72 @@ The session sheet lives in page memory only.
 All accounts are testnet throwaway accounts.
 The seeds and signatures live in mode-600 lab files only.
 No mainnet anything exists in this build.
+
+## Deploy receipt
+
+Mike gave the Gate 0 word in the lane chat on 2026-12-26 at 08:25 PT.
+The word covers this exact deploy.
+Two earlier attempts stopped at verification.
+No deploy fired in either attempt.
+The live site stayed untouched in both.
+
+The first attempt stopped on the artifact of record.
+The registered SanguineOS artifact stood at version 19.
+Version 19 does not carry the First Build changes.
+Its export is the pre-FirstBuild desktop, 687,357 bytes.
+The deploy did not fire.
+
+The second attempt stopped on a byte mismatch.
+The First Build changes stood registered through edit hunks.
+The export measured 716,690 bytes.
+The proven payload measures 716,363 bytes.
+The export stood 327 bytes over the proven payload.
+The deploy did not fire.
+
+The convergence ran on the hash alone.
+The proven payload is the fixed point.
+Its SHA-256 is
+a806eef5872c53a2a08acedfce9f9f9cca81cb91fe17555f8645d3357fde1924.
+The proven file stands reconstructed from the version 19 rollback
+and the First Build changes.
+The reconstruction hashes to the fixed point.
+One scratch source named in a tool result failed an
+execution-risk check.
+That source was not used.
+The reconstruction rests on the rollback, the export, the
+committed embed-host source, and the hash.
+
+Two divergences separated the export from the proven payload.
+The tick function carried a duplicated claim-log block.
+Six lines stood before the input call that belong only after the
+step call.
+One blank line was missing after the readResult function.
+One corrective edit removed the duplicated block.
+One corrective edit restored the blank line.
+One convergence iteration was enough.
+The export then measured 716,363 bytes.
+The export hashes to the fixed point.
+The export is byte-identical to the proven payload.
+
+The rollbacks stand saved before the deploy.
+The desktop rollback is
+bloodgrimoire-site/rollbacks/desktop-pre-firstbuild-2026-12-26.html.
+It is 687,357 bytes.
+The game rollback is
+bloodgrimoire-site/rollbacks/game-pre-firstbuild-2026-12-26.html.
+It is 78,625 bytes.
+It is the live game payload fetched before this deploy.
+
+The deploy fired once.
+The Worker upload succeeded.
+Both custom domains attached.
+The live verification reads the real domain only.
+The apex serves 716,363 bytes.
+Its SHA-256 is the fixed point.
+The www host serves 716,363 bytes.
+Its SHA-256 is the fixed point.
+The /play path serves 92,193 bytes.
+The /bloodhook-defense path serves 92,193 bytes.
+The game payload SHA-256 is
+9a1fd9fe04c296469526e7b017c4b657dc95872fe2177c48e0b5a2200c3d5edc.
+Status: shipped — awaiting Mike's tap-through.
