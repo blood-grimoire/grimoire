@@ -2,6 +2,20 @@
 
 The court records public Blood work by other builders. Each entry states the claim and the scope of the claim. The court files sightings only. A sighting is not an endorsement and not a partnership.
 
+## 2026-12-25 — Autopsy: agent-native search in Blood
+
+- Source: a filing from Mike, 2026-12-25, evaluated in the main chat. Full notes sit in `research/autopsy-2026-12-25.md`. The lane verified the repo record through the GitHub API.
+- Repo: `MedoShinwa/Autopsy`. License: AGPL-3.0. Created 2026-12-25. Stars at filing time: 2. Release v1.0 stands published on creation day.
+- The work: a metasearch engine in Blood, an alternative to SearXNG. One small file, no container, no Python at runtime. The program serves a web UI, SearXNG-style JSON, and built-in MCP tools for AI programs. Search stands native to agents by design.
+- The receipts: 42 `.blood` files, a check workflow and a release workflow, a CHANGELOG, and real release binaries (`Autopsy.exe`, `autopsy-cli.exe`, a Linux AppImage, and a SHA256SUMS file). Even the launch film is a Blood program, in a `film/` sub-project.
+- The docs stand unusually honest: a comparison table that lists where SearXNG beats it on engine count and maturity, a full measurement methodology, and the project own caveat that searches will not feel five times faster because network wait dominates.
+- The speed claim stands as the author claim: 5 MB of memory against 95 MB, and 1.6 ms of processor time per search against 8.6 ms. The repo ships the ruler at `tools/compare/measure.py`, so any reader can re-run the measurement. The court files the numbers as claims with a rerunnable ruler, not as receipts.
+- The license draws the boundary: AGPL-3.0 permits filing, linking, and watching, and copying its code into the court MIT repos would carry copyleft. The court links. The court does not lift.
+- The repo carries no topics, so no `blood-lang` tag stands set. The awesome-blood discovery machinery will not see the repo until the author adds one. Bediz carries the same gap.
+- Agent-native search is the court thesis in someone else's hands: a shipped MCP-serving Blood application.
+- The court has not run the program. No trial and no adoption stands ordered. Either one needs the word from Mike.
+- Relation to the court: none. The court made no contact.
+
 ## 2026-12-25 — Blood Oath: an authentication library in Blood, and a name the court shares
 
 - Source: an X post by @baronunread, 2026-12-25. Full notes sit in `research/blood-oath-baronunread-2026-12-25.md`. The lane read the repo README, the proofs README, and the docs speed page firsthand.
