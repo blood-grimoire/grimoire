@@ -2,6 +2,20 @@
 
 The court records public Blood work by other builders. Each entry states the claim and the scope of the claim. The court files sightings only. A sighting is not an endorsement and not a partnership.
 
+## 2026-12-25 — BloodQL: a database GUI in Blood, with the court law inside
+
+- Source: a repo link from Mike in the Blood lane, 2026-12-25, in his words "this one looks promising". The lane verified the repo record through the GitHub API and read the repo tree and the README firsthand. Full notes sit in `research/bloodql-2026-12-25.md`.
+- Repo: `UrosNikolic/bloodql`. License: MIT. Created 2026-12-23. Stars: 134 at the lane read. No GitHub release stands published. Distribution runs through an install script at bloodql.com for Macs with Apple Silicon and Linux on x86-64. The mascot is Count Starcula, a small red star drop with fangs.
+- The work: a database GUI for PostgreSQL, MySQL, SQLite, and ClickHouse. The repo tree holds 1,427 files and 252 `.blood` files under app/, tests/, lab/, and tools/, with a workspace.blood file at the root. This count makes BloodQL the largest Blood application the court has yet found outside the Anomaly org own drops. GitHub's language meter reads the repo as Python on the tooling. The application tree is Blood.
+- The features, as the README states them: large schemas open fast, with 640 tables in one diagram and links lighting on dive-in, a million rows scroll in one pull, queries turn into dashboards from a few typed lines or from a connected agent, slow queries get a plain-words explanation, a suggested index on PostgreSQL gets a trial and an immediate undo with production off limits for trials, a schema comparison emits the matching SQL with a warning first if something would be lost, and 41 themes stand in the program.
+- The agent model is the substance. Claude Code, Codex, Cursor, and VS Code plug in over MCP, per docs/MCP.md. The agent reads the schema, writes the query, and builds the board. Before the agent changes a row, the agent asks: the app shows the SQL, states how many rows the change touches, and offers Deny and Allow once. A paranoid mode, per docs/PROTECTION.md, masks email addresses and phone numbers, requires the user to type the connection name before a row changes, and locks the app after five idle minutes.
+- A stranger shipped the court own law in a mainstream developer tool: capability with the owner in command, and approval before mutation. The gate is not a slogan. The app shows the SQL, counts the rows, and waits for a human word.
+- The claims stand as author claims with a published ruler: docs/SPEED.md carries the methodology under the line "How we measured, so you can check it yourself". The README claims an opening time of 73 ms at its slowest against 1,909 ms for Beekeeper Studio, 3,735 ms for DbGate, and 4,364 ms for DBeaver at their fastest, 0 dropped frames scrolling a million rows, 104 MB of memory where others take 615 MB and up, and a price of $0 for every feature. The court files the numbers as claims, in the Autopsy standard.
+- The honest limits stand in the notes. The README never states "written in Blood" in words, and the `.blood` tree is the evidence. The install path is a script piped from curl into a shell, a path court rules would never run unexamined, with the full source open beside it.
+- The repo carries no topics at all, not even `blood`. The awesome-blood discovery machinery will not see the repo until the author adds a tag. The gap stands wider here than in any earlier sighting.
+- The court has not run the program. No trial and no adoption stands ordered. Either one needs the word from Mike.
+- Relation to the court: none. The court made no contact.
+
 ## 2026-12-25 — blood-web3: a Solana accelerator with Blood inside
 
 - Source: a page link from Mike in the Blood lane, 2026-12-25. The lane read the project page firsthand and verified the repo record through the GitHub API. Full notes sit in `research/blood-web3-2026-12-25.md`.
