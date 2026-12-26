@@ -201,3 +201,90 @@ Status: shipped — awaiting Mike's tap-through.
   wakes the dormant relay branch); cap state remains
   in-memory per isolate; the house seed's custody
   remains a Worker secret — beta shape, as before.
+
+## Tap-through receipt — Terramike (2026-12-26)
+
+Status: TAP-THROUGH GREEN.
+Mike created the first front-door character himself,
+on the live site, through the door:
+claim, proof, match, create.
+
+Terramike, Mage, on
+rfYZ17wwhA4Be23fw8zthVmQQnrcdDRi52.
+Genesis transaction
+CE6CE75241996C898639C014C52DF680A33524F2D8C101AA95B95AA51E78F8EF,
+ledger 109258537, tesSUCCESS,
+validated 2026-12-26 12:50:11 PM PT.
+The roll: STR 7, DEX 9, VIT 7, INT 18, WIS 14, LUK 8 —
+STR, INT, and WIS each at the top of the Mage bands.
+Ability Ember.
+The enrollment memo reads back exactly as FORMAT C4
+shapes it: door signin-v1.3, signin_uuid
+9cf41fd5-4710-44ec-9938-69f90f769049, signin_txid
+322003AFEF0358272E176FFE8FB8822FDA3B8F3EF94428841D0B239E19CDF0AD,
+house, mainnet.
+House balance after: 1,999,808 drops — exactly one
+101-drop issuance since Primus. No double genesis;
+FORMAT C6 would refuse a second.
+
+The stumble, recorded plainly: at the create tap the
+loader showed "The house refused: submit failed:
+terQUEUED." The submission had not failed. The node
+had queued the genesis transaction (terQUEUED); the
+house treated a not-yet-final engine result as a
+refusal and reported it before finality; the
+transaction then validated on its own. The character
+was never in danger — the ledger held him the whole
+time — but the message was wrong, and a panicked
+retry is exactly what the format's one-genesis rule
+exists to refuse. The house's submit path is fixed
+under the court's Reliable Transaction Submission
+discipline; the fix and its receipts stand in the
+section that follows and in the repo's
+house-worker/TEST-RECEIPTS.md.
+
+## The terQUEUED fix — Reliable Transaction Submission (2026-12-26)
+
+The submit path now watches one submission to its fate.
+A shared helper (submitAndWait) serves both issuance
+paths in the house Worker. tes or ter at submit —
+terQUEUED the named case — means the transaction
+stands: the house polls it by hash until it validates
+(tesSUCCESS lands it; any other validated result is a
+final failure), until its LastLedgerSequence passes
+unvalidated (a final failure; nothing was written),
+or until the in-request watch ends inside its window —
+then the verdict is "pending", never a refusal, and
+the signed transaction is neither re-signed nor
+re-sent. Outright rejections (tel/tem/tef/tec at
+submit) still fail at once.
+A pending genesis counts against the creation caps
+when it is reported, so nothing can race it. A pending
+claim entry stops the claim's issuance loop, because
+later entries must not be submitted over the sequence
+the queued entry holds.
+The loader gained the matching voice: queued is not
+refused, do not submit again, and the sheet polls
+itself onto the screen when the record lands.
+
+Receipts: cartridge repo commit eea96f8 (the fix, the
+pre-fix rollback at house-worker/rollbacks/
+2026-12-26-pre-terqueued-fix/, and the full test
+record in house-worker/TEST-RECEIPTS.md — six stubbed
+scenarios for the new helper, all as designed).
+Live probes after the deploy, read-only: Terramike's
+sheet read back whole from the deployed endpoint,
+enrollment exact; a fresh SignIn payload started for
+the lab player (ce8bfe10-59fc-435d-abc9-020453432590)
+and left to expire unsigned; the service answers on
+mainnet. No character was created by this fix; no
+ledger submission ran in its verification; the float
+was not touched.
+Live desktop after the loader change: 764,940 bytes,
+SHA-256
+511a63462d0b66a6e17e54b6317d7d411a06a437aa9b40199ba93ed3d0bb9600,
+apex and www byte-identical to the export, read from
+a clean egress; /play unchanged (92,193 bytes,
+9a1fd9fe…5edc). Loader rollback:
+bloodgrimoire-site/rollbacks/desktop-pre-terqueued-fix-2026-12-26.html
+(762,057 bytes, SHA-256 3d48d2ed…f64a).
