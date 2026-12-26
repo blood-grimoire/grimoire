@@ -25,3 +25,9 @@ Count-bearing lines in the book (the census in the README, COVERAGE.md, GRIMOIRE
 ## The known losses
 
 The README's opening design uses raw HTML (centered emblem, divider, badge images). GitBook does not carry that markup the way GitHub does. The site will show the words plainly and lose some of the dress. The book accepts this. The README is not rewritten for GitBook.
+
+## Receipt — the Reading Room tap-through (2026-12-25)
+
+The Reading Room shipped to bloodgrimoire.com on 2026-12-25. The Reading Room is a SanguineOS window. The window holds the GitBook site in a frame. The first deploy attempt stopped on a Cloudflare 429. The deploy retry succeeded. The apex domain and www serve bytes identical to the export at 208,886 bytes. The /play route stands unchanged at 78,625 bytes.
+
+Mike's tap-through is GREEN. Mike confirmed it in the lane chat on 2026-12-25 at 21:10 PT. His words: "tap through green, loads beautifully". The GitBook renders inside the SanguineOS window on his machine. This tap-through is the live in-frame proof. The VM test browser could not supply it. The tunnel blocks the VM browser. The frame-ancestors evidence and the tap-through agree.
