@@ -179,3 +179,29 @@ The design has no branches.
 - The spike is testnet only.
   No mainnet cartridge exists.
   No mainnet cartridge is authorized.
+
+## Tap-through receipt — 2026-12-26
+
+The Cartridge Loader deployed to bloodgrimoire.com on 2026-12-26.
+The rollback was saved first.
+The apex serves 687,357 bytes.
+The www host serves 687,357 bytes.
+Both copies are byte-identical to the export.
+The /play route remains unchanged at 78,625 bytes.
+
+Mike ran the full unlock on his own machine at 01:25 PT.
+The loader found Aldric's six-entry trail over the live socket.
+A file carried the signature to his PC machine-to-machine.
+The capability never entered chat.
+Mike pasted the signature from that file.
+The character opened on the HUD.
+His verdict was: "Hahaha thats great holy cow".
+The full-unlock tap-through is GREEN.
+
+This receipt closes the spike's live-socket proof gap.
+The full chain now stands proven on the owner's real browser.
+The chain runs from the ledger to the loader.
+The chain then runs through the Blood core to the HUD.
+The proof no longer rests on replay alone.
+
+The signature file was removed from his PC Desktop after the unlock.
