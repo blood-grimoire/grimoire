@@ -156,3 +156,69 @@ No MCP authorization changed.
 The census moved only where the evidence stands.
 
 *Agents bound by Blood.*
+
+## Addendum, 2026-12-25 — the blood-ward finding is CLOSED
+
+The finding section above stands as written.
+This addendum closes it.
+Nothing in that section was rewritten.
+
+Mike's ruling stands given in the lane chat, in plain words: "Restore Ward's classification — give strict judges an inspection decode path."
+The ruling came at 22:46 PT on 2026-12-25.
+The work ran under that ruling.
+
+The mechanism stands as the finding recorded it.
+Batch D taught the gated profile decode to refuse unknown-type blobs whole, at the codec layer.
+Ward's strict layer never saw the fields.
+Its verdict degraded from blocked with `strict_unknown_type` at exit 1 to `WARD_ERROR bad_blob` at exit 2.
+The safety direction stayed fail-closed throughout.
+
+The fix stands in two commits.
+
+- blood-xrpl at `f13b4d2`. A new inspection decode stands beside the profile decode: `decode_blob_inspect_p`, with its un-profiled form `decode_blob_inspect`. The inspection path returns the decoded field list for a blob whose TransactionType or LedgerEntryType names a code the profile does not assign. Structural faults still refuse on the inspection path. The default decode path does not change. The package README names the surface judge-facing, and the rule stands stated there: inspection decode returns fields for classification; it never makes a blob valid, and no serialization or prepare path accepts its output as a validated bag.
+- blood-ward at `d05be2a`. The strict profile classifies through the inspection path. The gated decode still answers first. The inspection decode answers only when the gated decode refuses. The limited profile does not change.
+
+The package regression re-ran whole after the fix.
+Every line stands at or above both floors.
+
+| Suite | Frozen floor | Batch D floor | Ward-fix re-run |
+| --- | --- | --- | --- |
+| blood check | ok | ok | ok |
+| blood lint | 0 findings | 0 findings | 0 findings |
+| blood test | 75 of 75 | 83 of 83 | 84 of 84 |
+| RIPEMD-160 | 9 of 9 | 9 of 9 | 9 of 9 |
+| Keys | 30 of 30 | 30 of 30 | 30 of 30 |
+| Codec | 15 of 15 | 15 of 15 | 15 of 15 |
+| Sign | 18 of 18 | 18 of 18 | 18 of 18 |
+| secp256k1 | 40 of 40 | 40 of 40 | 40 of 40 |
+| Amounts | 293 of 293 | 293 of 293 | 293 of 293 |
+| Types | 81 of 81 | 81 of 81 | 81 of 81 |
+| Transaction ID | 4 of 4 | 4 of 4 | 4 of 4 |
+| X-address | 103 of 103 | 103 of 103 | 103 of 103 |
+| Decode | 188 of 188, adversarial 5 of 5 | same | 188 of 188, adversarial 5 of 5 |
+| xrpl.js fixtures | 18 of 18, 157 of 157, 18 of 18 | same | 18 of 18, 157 of 157, 18 of 18 |
+| Prepare cross-check | 70 of 70 | 70 of 70 | 70 of 70 |
+| Prepare sweep | 400 sampled, 0 failed | same | 400 sampled, 0 failed |
+| Xahau prepare | — | 127 of 127 AGREE | 127 of 127 AGREE |
+| Xahau decode | — | 42 of 42, refusals 7 of 7 | 42 of 42, refusals 7 of 7 |
+| SetHook package | — | 20 of 20 cases, 50 checks | 20 of 20 cases, 50 checks |
+| fields.blood identity | — | SHA-256 f69a825e…58ed05 | SHA-256 f69a825e…58ed05 |
+
+The blood test count rose by one.
+The new test is the inspection test.
+It proves the type-999 fields return under both profiles, the gate refuses the same blob under both profiles, and structural faults refuse on the inspection path too.
+The Xahau decode refusals exercise the default path.
+Those refusals still pass.
+
+The ward evidence stands against fresh source and a rebuilt binary.
+
+- `blood test` in blood-ward passes whole, with 0 failed. The suite stood at 121 passed and 1 failed at the finding. The failing test was this one.
+- The failing test returns to its C.1 verdict form. The type-999 blob earns blocked, `strict_unknown_type`, exit 1.
+- `ward.py check` against the rebuilt binary reports Level 1 agreement 216 of 216, Level 2 adversarial 20 of 20, and the strict corpus 27 of 27.
+- A direct probe of the rebuilt binary confirms the split. The strict profile returns the blocked verdict at exit 1 on the type-999 blob. The limited profile returns `WARD_ERROR bad_blob` at exit 2 on the same blob.
+- Source and binary agree again. Ward's chapter records the inspection decode and the agreement.
+
+The classification is restored.
+The gate keeps its refusal.
+A judge sees the fields and names the defect.
+The finding is closed.
