@@ -8,14 +8,18 @@ Implements the minimal honest subset an agent needs:
 Tools:
   list_spells  - every spell in agents.json, with status and summary.
   get_spell    - one spell's manifest detail, plus spell.yaml when present.
-  run_spell    - run a CAST spell's binary on text input, inside caps.
+  run_spell    - run an AUTHORIZED spell's binary on text input, in caps.
 
 Dependency-free: Python standard library only.
 
-The law: this server runs only cast spells, inside the caps below, on the
-operator's own machine. Spells hold no keys and sign nothing.
+The law: cast is not authorized. This server runs only the binaries the
+operator has authorized by name and by SHA-256 digest in authorized.json,
+inside the caps below, on the operator's own machine. The server never
+builds a spell. A missing binary is a refusal, not a build order. Spells
+hold no keys and sign nothing.
 """
 
+import hashlib
 import json
 import os
 import subprocess
@@ -28,17 +32,20 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REGISTRY_PATH = HERE.parent / "agents.json"
+AUTHORIZED_PATH = HERE / "authorized.json"
 HOME = Path.home()
 MARK_OF_BLOOD_DIR = HOME / "workspace" / "grimoire-public" / "mark-of-blood"
 CHAPTERS_DIR = HOME / "workspace" / "grimoire-chapters"
-BLOOD_BIN = HOME / ".blood" / "bin"
 
 MAX_INPUT_BYTES = 1_048_576   # 1 MiB, the same cap spell.yaml declares
 RUN_TIMEOUT_SECONDS = 5       # a run that exceeds the cap is killed
-BUILD_TIMEOUT_SECONDS = 120   # first build of a spell binary
+
+# The child process receives this environment and nothing else. The host
+# environment does not pass through: no tokens, no keys, no session state.
+CHILD_ENV = {"PATH": "/usr/local/bin:/usr/bin:/bin"}
 
 SERVER_NAME = "grimoire-mcp"
-SERVER_VERSION = "0.1.0"
+SERVER_VERSION = "0.2.0"
 DEFAULT_PROTOCOL_VERSION = "2024-11-05"
 
 
@@ -127,37 +134,32 @@ def tool_get_spell(arguments):
     return "\n\n".join(parts), False
 
 
-def ensure_binary(directory, name):
-    """Return (path, None) for a runnable binary, building once if missing."""
-    target = binary_path(directory, name)
-    if target.is_file() and os.access(target, os.X_OK):
-        return target, None
-    env = dict(os.environ)
-    env["PATH"] = str(BLOOD_BIN) + os.pathsep + env.get("PATH", "")
+def load_authorization():
+    """The operator's authorization list: spell name to pinned digest.
+
+    A missing or malformed list authorizes nothing. The server fails
+    closed: an unreadable list is an empty list, never an open gate.
+    """
     try:
-        proc = subprocess.run(
-            ["blood", "build"],
-            cwd=str(directory),
-            env=env,
-            capture_output=True,
-            text=True,
-            timeout=BUILD_TIMEOUT_SECONDS,
-        )
-    except FileNotFoundError:
-        return None, "The blood compiler is not on this machine (~/.blood/bin)."
-    except subprocess.TimeoutExpired:
-        return None, "Building {} exceeded {} seconds.".format(
-            name, BUILD_TIMEOUT_SECONDS
-        )
-    if proc.returncode != 0:
-        return None, "blood build failed for {}:\n{}".format(
-            name, (proc.stderr or proc.stdout or "").strip()
-        )
-    if target.is_file() and os.access(target, os.X_OK):
-        return target, None
-    return None, "blood build ran but no binary named {} appeared.".format(
-        target.name
-    )
+        with open(AUTHORIZED_PATH, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError) as exc:
+        log("authorization list unreadable ({}); nothing is authorized".format(exc))
+        return {}
+    entries = data.get("spells", {}) if isinstance(data, dict) else {}
+    pins = {}
+    for name, entry in entries.items():
+        if isinstance(entry, dict) and isinstance(entry.get("sha256"), str):
+            pins[name] = entry["sha256"].strip().lower()
+    return pins
+
+
+def binary_digest(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def tool_run_spell(arguments):
@@ -173,6 +175,14 @@ def tool_run_spell(arguments):
             "This server runs cast spells only. "
             "A proposed spell is a name and a design. It has no binary to run."
         ).format(name=name, status=status), True
+    pins = load_authorization()
+    if name not in pins:
+        return (
+            "Refused. The spell '{name}' is cast but not authorized. "
+            "Cast is not authorized. The operator's list in "
+            "mcp/authorized.json does not name this spell, so the book "
+            "does not run it."
+        ).format(name=name), True
     data = text.encode("utf-8")
     if len(data) > MAX_INPUT_BYTES:
         return (
@@ -181,18 +191,31 @@ def tool_run_spell(arguments):
     directory = spell_dir(name)
     if directory is None:
         return (
-            "The spell '{}' is cast, but no local clone stands on this machine, "
-            "so no binary can be built or run here.".format(name)
+            "The spell '{}' is authorized, but no local clone stands on "
+            "this machine, so no binary stands here to run.".format(name)
         ), True
-    binary, error = ensure_binary(directory, name)
-    if error is not None:
-        return error, True
+    binary = binary_path(directory, name)
+    if not (binary.is_file() and os.access(binary, os.X_OK)):
+        return (
+            "Refused. The spell '{name}' is authorized, but it is not "
+            "built on this machine. The book does not build. Build it in "
+            "the workshop, not through the book."
+        ).format(name=name), True
+    actual = binary_digest(binary)
+    if actual != pins[name]:
+        return (
+            "Refused. The binary for '{name}' does not match the digest "
+            "the operator pinned. A rebuilt or swapped binary is a new "
+            "artifact. The operator re-pins the digest by hand before "
+            "the book runs it."
+        ).format(name=name), True
     try:
         proc = subprocess.run(
             [str(binary)],
             input=data,
             capture_output=True,
             timeout=RUN_TIMEOUT_SECONDS,
+            env=CHILD_ENV,
         )
     except subprocess.TimeoutExpired:
         # subprocess.run kills the child before raising TimeoutExpired.
@@ -253,16 +276,20 @@ TOOLS = [
     {
         "name": "run_spell",
         "description": (
-            "Run a CAST spell's binary and return its stdout and exit code. "
-            "The 'input' text goes to the spell's stdin exactly, byte for "
-            "byte, in the protocol the spell's SPELL.md or README defines "
-            "(most spells read a command or header on the first line). "
-            "Spells whose protocol needs a host-side file step still run at "
-            "the binary level here: the caller shapes the stdin text, the "
-            "spell never touches files itself. Caps: input at most "
-            "1,048,576 bytes, run at most 5 seconds, then the run is killed. "
-            "Proposed spells are refused by name and status; this server "
-            "runs cast spells only."
+            "Run an AUTHORIZED spell's binary and return its stdout and "
+            "exit code. Cast is not authorized: the spell must also stand "
+            "on the operator's list in mcp/authorized.json, with a SHA-256 "
+            "digest that matches the binary on disk. The server never "
+            "builds; a missing binary is a refusal. The 'input' text goes "
+            "to the spell's stdin exactly, byte for byte, in the protocol "
+            "the spell's SPELL.md or README defines (most spells read a "
+            "command or header on the first line). Spells whose protocol "
+            "needs a host-side file step still run at the binary level "
+            "here: the caller shapes the stdin text, the spell never "
+            "touches files itself. The child process runs with a scrubbed "
+            "environment. Caps: input at most 1,048,576 bytes, run at "
+            "most 5 seconds, then the run is killed. Proposed spells and "
+            "unauthorized spells are refused by name."
         ),
         "inputSchema": {
             "type": "object",

@@ -100,3 +100,41 @@ An unknown spell:
 
 All checks passed. The server lists the book, details a spell, runs
 cast spells inside the caps, and refuses the rest in plain words.
+
+## Addendum, 2026-12-25 — execution authority (BG-03)
+
+The SOL audit found the gap in the record above: the server ran any
+cast spell, and the server built a missing binary on request. Cast is
+not authorized. The server now stands at version 0.2.0 with the
+authority gate in place. A small Python client drove the changed server
+over stdio. The four verdicts:
+
+1. **An authorized spell runs.** Mark of Blood stands on the
+   operator's list in `authorized.json`, pinned by digest. A stamp
+   request returned the mark with digest `10383194855416050835` — the
+   same digest the record above shows for the same body text. The
+   check on the stamped text returned `MARKED handler=bg03
+   digest_ok=true`. The round trip stands.
+2. **A cast spell without authorization refuses by name.** Blood Boil
+   stands cast, with a binary on disk, and holds no list entry. The
+   answer: "Refused. The spell 'blood-boil' is cast but not authorized.
+   Cast is not authorized. The operator's list in mcp/authorized.json
+   does not name this spell, so the book does not run it."
+3. **An authorized spell with no binary refuses by name.** A test list
+   pinned Blood Boil at its true digest, in a test home whose chapter
+   folder held no binary. The answer: "Refused. The spell 'blood-boil'
+   is authorized, but it is not built on this machine. The book does
+   not build. Build it in the workshop, not through the book." No build
+   ran. No binary appeared.
+4. **A tampered binary refuses on digest.** A copy of the Blood Tap
+   binary with one byte flipped stood in a test home, against the true
+   digest pinned in the test list. The answer: "Refused. The binary
+   for 'blood-tap' does not match the digest the operator pinned."
+   The original binary never moved and never changed. Its digest after
+   the test still reads `b471ec137751cd070a2ad8cb8a1d96706336270630af
+   b2fc21cc007bbf76df72`.
+
+The older refusals stand unchanged. A proposed spell refuses by name
+and status. An input of 1,048,577 bytes refuses at the cap. The child
+process now receives a scrubbed environment: a `PATH` and nothing
+else.
