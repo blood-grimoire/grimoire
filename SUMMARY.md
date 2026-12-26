@@ -71,6 +71,7 @@
 * [Gemini Review of SanguineOS](strategy/GEMINI-SOS-REVIEW-2026-12-25.md)
 * [The SanguineOS App Lineup](strategy/SOS-APP-LINEUP-2026-12-25.md)
 * [SanguineOS Wave 1 — the Hand Tools](strategy/SOS-WAVE-1-2026-12-25.md)
+* [Bloodhound — Search the Castle](strategy/SOS-BLOODHOUND-2026-12-25.md)
 * [Interview Rulings — Six Questions Closed](strategy/RULINGS-2026-12-25.md)
 
 ## Research
