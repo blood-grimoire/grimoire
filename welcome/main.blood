@@ -1,0 +1,70 @@
+namespace welcome
+
+// Welcome — the court's greeting, written in Blood, of the blood-grimoire
+// house. A Stdio-only program that prints the greeting and can do nothing
+// else: it declares no Fs, Env or Net service. The greeting on the book's
+// README and on the org's front door is this program's verbatim output.
+//
+// The census line in the greeting is a literal snapshot of agents.json.
+// tools/check_registry.py guards the numbers: when the census moves and
+// the greeting does not, the checker names the drift.
+
+pub fn greeting() -> str {
+    let out = ""
+    out.push("Blood Grimoire\n")
+    out.push("Agents bound by Blood.\n")
+    out.push("\n")
+    out.push("A book of capability-jailed tools, written in Blood, for agent work\n")
+    out.push("on XRPL and Xahau. Ledger capability without unrestricted authority.\n")
+    out.push("\n")
+    out.push("The book holds 65 spells: 41 cast, 24 proposed.\n")
+    out.push("Cast is not qualified. The receipts stand in COVERAGE.md.\n")
+    out.push("\n")
+    out.push("Start here:\n")
+    out.push("  The book    https://github.com/blood-grimoire/grimoire\n")
+    out.push("  Learn       LEARNING-HUB.md, in the book\n")
+    out.push("  Receipts    COVERAGE.md, in the book\n")
+    out.push("  The desktop https://bloodgrimoire.com\n")
+    out.push("  The tongue  https://github.com/anomalyco/blood\n")
+    out.push("\n")
+    out.push("This greeting is a Blood program. It declares Stdio and nothing else.\n")
+    out.push("It can greet you. It can do nothing else.")
+    out
+}
+
+pub fn main() -> u8 fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        std.sys.Stdio.write_out(greeting())?
+        std.sys.Stdio.write_out("\n")?
+        0
+    }
+}
+
+test "the greeting is the greeting" {
+    let expected = ""
+    expected.push("Blood Grimoire\n")
+    expected.push("Agents bound by Blood.\n")
+    expected.push("\n")
+    expected.push("A book of capability-jailed tools, written in Blood, for agent work\n")
+    expected.push("on XRPL and Xahau. Ledger capability without unrestricted authority.\n")
+    expected.push("\n")
+    expected.push("The book holds 65 spells: 41 cast, 24 proposed.\n")
+    expected.push("Cast is not qualified. The receipts stand in COVERAGE.md.\n")
+    expected.push("\n")
+    expected.push("Start here:\n")
+    expected.push("  The book    https://github.com/blood-grimoire/grimoire\n")
+    expected.push("  Learn       LEARNING-HUB.md, in the book\n")
+    expected.push("  Receipts    COVERAGE.md, in the book\n")
+    expected.push("  The desktop https://bloodgrimoire.com\n")
+    expected.push("  The tongue  https://github.com/anomalyco/blood\n")
+    expected.push("\n")
+    expected.push("This greeting is a Blood program. It declares Stdio and nothing else.\n")
+    expected.push("It can greet you. It can do nothing else.")
+    assert greeting() == expected
+}
+
+test "the greeting names the law" {
+    assert greeting().contains("Agents bound by Blood.")
+    assert greeting().contains("Cast is not qualified.")
+    assert greeting().contains("65 spells: 41 cast, 24 proposed.")
+}

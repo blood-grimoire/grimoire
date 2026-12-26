@@ -15,8 +15,17 @@ in the Ledger writing both, and the census counts the spell once.
 
 Documents checked:
 
-- `README.md` — the census line under the spell table, and the
-  founding-spells line above the table.
+- `README.md` — the census line under the spell table, the
+  founding-spells line above the table, the writings-at-a-glance
+  rows, and the cast badge in the header.
+- `welcome/main.blood` — the census line in the greeting. The
+  greeting is a literal snapshot of the registry: the program holds
+  no Fs, so the program cannot read the registry. The checker
+  guards the snapshot.
+- The org profile README (`blood-grimoire/.github`,
+  `profile/README.md`) carries the census line as a manual-sync
+  surface. The checker cannot read that repo. The checker prints
+  the reminder on every run.
 - `COVERAGE.md` — the count block under "The book in one count", and
   any line that calls a cast spell proposed.
 - `mcp/README.md` — the inventory numbers in the `list_spells` section.
@@ -49,6 +58,7 @@ README_PATH = ROOT / "README.md"
 COVERAGE_PATH = ROOT / "COVERAGE.md"
 MCP_README_PATH = ROOT / "mcp" / "README.md"
 STRATEGY_PATH = ROOT / "STRATEGY.md"
+WELCOME_PATH = ROOT / "welcome" / "main.blood"
 AUTHORIZED_PATH = ROOT / "mcp" / "authorized.json"
 
 WORD_NUMBERS = {
@@ -240,6 +250,40 @@ def main():
     else:
         check("README.md census total", int(match.group(1)), total)
         check("README.md census cast", int(match.group(2)), cast)
+    badge = re.search(r"spells-(\d+)%20of%20(\d+)%20cast", readme)
+    if badge is None:
+        check("README.md cast badge", None, cast)
+    else:
+        check("README.md cast badge cast", int(badge.group(1)), cast)
+        check("README.md cast badge total", int(badge.group(2)), total)
+    for key in ("first", "communion", "second", "ledger"):
+        label = WRITING_LABELS[key]
+        row = re.search(
+            r"\| {} \| (\d+) \| (\d+) \| (\d+) \|".format(
+                re.escape(label)), readme)
+        if row is None:
+            check("README.md {} row".format(label), None,
+                  writings[key]["total"])
+        else:
+            check("README.md {} total".format(label),
+                  int(row.group(1)), writings[key]["total"])
+            check("README.md {} cast".format(label),
+                  int(row.group(2)), writings[key]["cast"])
+            check("README.md {} proposed".format(label),
+                  int(row.group(3)), writings[key]["proposed"])
+    print()
+
+    # -- welcome/main.blood greeting census ------------------------------
+    welcome = WELCOME_PATH.read_text(encoding="utf-8")
+    greet = re.search(r"holds (\d+) spells: (\d+) cast, (\d+) proposed",
+                      welcome)
+    if greet is None:
+        check("welcome/main.blood census line", None, total)
+    else:
+        check("welcome/main.blood census total", int(greet.group(1)), total)
+        check("welcome/main.blood census cast", int(greet.group(2)), cast)
+        check("welcome/main.blood census proposed", int(greet.group(3)),
+              proposed)
 
     # -- COVERAGE.md count block ----------------------------------------
     coverage = COVERAGE_PATH.read_text(encoding="utf-8")
@@ -318,6 +362,11 @@ def main():
                       word_number),
           authorized_count)
 
+    print()
+    print("Note: the org profile README (blood-grimoire/.github, "
+          "profile/README.md) carries the census as a manual-sync "
+          "surface. The checker cannot read that repo. Sync its "
+          "census line and cast badge by hand when the census moves.")
     print()
     if drift:
         print("DRIFT FOUND: {} item(s).".format(len(drift)))
