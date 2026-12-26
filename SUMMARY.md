@@ -91,6 +91,7 @@
 * [Bloodlock v0 — Judge-Held Key Custody](strategy/BLOODLOCK-V0-2026-12-26.md)
 * [SOL — Hookcraft Closure Audit](strategy/SOL-HOOKCRAFT-REVIEW-2026-12-26.md)
 * [SOL Hookcraft Review — the Adoption Record](strategy/SOL-HOOKCRAFT-REVIEW-ADOPTED-2026-12-26.md)
+* [Hookcraft Hardening Pass H1 — the Record](strategy/HOOKCRAFT-HARDENING-H1-2026-12-26.md)
 
 ## Research
 
