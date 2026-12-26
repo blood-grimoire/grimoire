@@ -1,7 +1,7 @@
 # GRIMOIRE — the spell book of the Blood Grimoire
 
 Every spell the house has named, what it does in code, and its state.
-A spell is **CAST** when it is built and verified, **WRITTEN** when its design is settled but it is not built, and **PROPOSED** when it is named and mapped but not yet designed. Each cast spell gets its own repo under [blood-grimoire](https://github.com/blood-grimoire).
+A spell is **CAST** when it is built and its Level 1 and Level 2 checks pass, **WRITTEN** when its design is settled but it is not built, and **PROPOSED** when it is named and mapped but not yet designed. The word Verified names a lifecycle state of its own. No cast spell holds that state today. Each cast spell gets its own repo under [blood-grimoire](https://github.com/blood-grimoire).
 
 **The law, for every spell in this book:** Blood is early pre-alpha — no backward compatibility before 1.0, an ownership checker with known gaps, unaudited cryptography/TLS. Laboratory only: no keys, no payments, no production, no real secrets. Claims are only what the receipts show.
 
@@ -110,7 +110,7 @@ The current position stands plain. 41 spells stand at Cast. Qualification stands
 
 ## The book is complete
 
-All fourteen spells of the first writing are cast and verified. This line closes the first writing only. The chapters below this line are closed. The writings after the first stand open below, and the book as a whole stands open.
+All fourteen spells of the first writing stand cast, with Level 1 and Level 2 checks passed. This line closes the first writing only. The chapters below this line are closed. The writings after the first stand open below, and the book as a whole stands open.
 
 
 ---

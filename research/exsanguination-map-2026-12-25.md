@@ -201,7 +201,7 @@ The table groups the 78 types by family.
 
 | Family | Types | Verdict | Note |
 | --- | --- | --- | --- |
-| Payment, full form | 1 | PORTABLE NEXT | IOU amounts, SendMax, DeliverMax, paths, and partial flags complete the type v1 started. |
+| Payment, full form | 1 | PORTABLE NEXT | IOU amounts, SendMax, paths, and partial flags complete the type v1 started. |
 | Trust lines | TrustSet, Clawback | PORTABLE NEXT | TrustSet is a small field set. Clawback rides the IOU amount. |
 | Account control | AccountSet, AccountDelete, SetRegularKey, SignerListSet, TicketCreate, DepositPreauth, DelegateSet | PORTABLE NEXT | Each type is a small field set. AccountDelete carries a blocker check in autofill. |
 | DEX offers | OfferCreate, OfferCancel | PORTABLE NEXT | The amounts ride Batch A work. The book read stands in Map 1 reads. |
@@ -458,7 +458,7 @@ Signing stays inside blood-xrpl under its existing ruling.
 | --- | --- | --- |
 | Autofill with the fee cushion policy | Medium | xrpl-py `autofill` parity on fixed transactions. |
 | Multisign: signing payload, per-signer blobs, combine | Medium | xrpl-py multisign fixtures. Testnet acceptance of a two-signer payment. |
-| Payment full form: IOU amounts, SendMax, DeliverMax, paths, partial flags | Medium | xrpl-py byte parity. Rides Batch A. |
+| Payment full form: IOU amounts, SendMax, paths, partial flags | Medium | xrpl-py byte parity. Rides Batch A. |
 | TrustSet and Clawback serialization | Medium | xrpl-py byte parity. |
 | Account-control family: AccountSet, SetRegularKey, SignerListSet, TicketCreate, DepositPreauth | Medium | xrpl-py byte parity per type. AccountDelete follows with its blocker check. |
 | OfferCreate and OfferCancel serialization | Medium | xrpl-py byte parity. |
@@ -551,3 +551,7 @@ The 27 proposed spells distribute as 2 in Batch A, 13 in Batch B, 4 in Batch C, 
 No batch touches a mainnet key.
 No batch moves signing out of the blood-xrpl package.
 Every batch ends with agreement evidence or a ledger read-back.
+
+## Correction, appended 2026-12-25 — DeliverMax
+
+Two lines in this map named DeliverMax as a component of the full Payment form. The naming was wrong. DeliverMax is an XRPL JSON API name. API v2 uses the name DeliverMax in place of Amount. The serialized field is sfAmount in both API versions. No separate DeliverMax binary field exists. DeliverMin is a different field. DeliverMin carries partial-payment constraints. The SOL Batch C review ruled the correction (strategy/SOL-BATCHC-REVIEW-2026-12-25.md, section 3). The adoption record carries the ruling (strategy/SOL-BATCHC-REVIEW-ADOPTED-2026-12-25.md). The two map lines now read without the name. An API adapter that ever accepts DeliverMax normalizes the name to Amount. An adapter rejects input that carries both names. The court builds no adapter under this correction. The correction also carries a settlement rule. Amount does not necessarily describe what a partial payment delivers. A completed-payment check must read the validated delivered_amount metadata. The rule stands in the Covenant framework requirements record.
