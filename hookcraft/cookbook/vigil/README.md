@@ -87,3 +87,101 @@ The third run took fresh wallets and ran the full sequence in order. Every door 
 - The balance read sees native XAH only. Issued balances on the vault do not move under this rule. A claim on a vault that holds issued value leaves the issued value in place.
 - The heartbeat is a knock, not a proof of life. Whoever holds the owner seed can knock. Whoever holds the beneficiary seed can claim after the window. Key custody is a human problem above this layer.
 - The window runs on ledger time. Ledger close times trail real time by seconds. The live fire kept a margin of 9 seconds past the window on the claim side.
+
+## The claim lifecycle (H1 hardening, HC-08)
+
+This section defines the claim lifecycle before the code carries it. The review HC-08 named the gap: version 1 records the heartbeat time, but no consumed-claim state stands for that heartbeat. One successful post-expiry claim stands proven. Safe behavior under a second claim does not. This section is the model. The code below it follows the model. Where the model changes a version 1 reason, this section says so in the open.
+
+### The states
+
+The claim lifecycle holds six states.
+
+- Uninitialized. No HTIM entry stands. No heartbeat has landed. No claim can stand. A claim rolls back with "no heartbeat" and code 3.
+- Active. An HTIM entry stands and the heartbeat age stands at or below EXP. The owner stands proven alive inside the window. A claim rolls back with "heartbeat fresh" and code 1.
+- Eligible. The heartbeat age stands above EXP. The epoch stands open for exactly one claim. No CLAIM entry names this epoch.
+- ClaimPending. The Hook has accepted one claim for this epoch. The Hook has written the CLAIM entry for this epoch. The emission stands emitted. The emitted transaction has not yet settled in a validated ledger at the moment the Hook runs, and the Hook cannot see that settlement.
+- Settled. The emitted claim transaction stands validated in the ledger. The beneficiary balance carries the payout. Only an off-Hook receipt check proves this state. The Hook never observes it.
+- RecoveryRequired. The emission outcome stands failed or unknown. The epoch holds a consumed claim slot and no proven payout. The epoch stays in this state until a new heartbeat opens a new epoch.
+
+### The epoch
+
+Each heartbeat opens a recovery epoch. The HTIM value identifies the epoch. The HTIM value is the ledger time of the heartbeat knock, and no two heartbeats in different ledgers share one value in practice. A CLAIM entry holds one HTIM value. A CLAIM entry equal to the standing HTIM names a claim in the standing epoch. A CLAIM entry below the standing HTIM names a claim in an older epoch, and an older claim does not block a new epoch.
+
+### The transitions
+
+- A valid heartbeat moves any state to Active. The heartbeat writes HTIM. The write opens a new epoch and re-arms exactly one claim for that epoch.
+- Time moves Active to Eligible. The age is the ledger time minus HTIM. An age above EXP opens the claim slot.
+- An authorized claim moves Eligible to ClaimPending. The move happens at one moment: the Hook accepts the claim knock and writes the CLAIM entry with the standing HTIM value. The Hook then emits the payout of balance minus KEEP. The claim slot is consumed at acceptance, before the emission leaves.
+- A validated emission moves ClaimPending to Settled. The proof is off-Hook: the emitted transaction hash, its validated result, and the balance movement. The live evidence file carries that proof.
+- A failed or unknown emission outcome moves ClaimPending to RecoveryRequired. The claim slot stays consumed. No second claim stands in this epoch.
+- A new heartbeat is the authorized rearm. The heartbeat moves RecoveryRequired, Settled, or Eligible back to Active under a new epoch. The new epoch re-arms exactly one claim.
+- Recovery is the rearm plus the off-Hook receipt check. A person reads the emitted transaction receipt. If the payout never landed, the owner knocks a new heartbeat only after the beneficiary stands told, or the parties accept a fresh claim under the new epoch on the record. The Hook enforces the slot. The people enforce the story.
+
+### The one-claim rule
+
+At most one claim stands outstanding per epoch. A second claim in the same epoch rolls back, in both cases:
+
+- A claim arrives while a claim for this epoch stands outstanding. The second claim rolls back with "already claimed" and code 11.
+- A claim arrives after a claim for this epoch settled. The second claim rolls back with "already claimed" and code 11.
+
+The CLAIM test stands before the balance read. The reason is arithmetic, not style. After a settled claim the vault balance stands at KEEP plus the claim knock minus the emission fee. That balance can stand above KEEP. A balance test alone would then pay a residue to a second claim. The CLAIM entry is the guard. The balance test is not.
+
+A claim that fails before acceptance does not consume the slot. A claim with the balance at or below KEEP rolls back with "nothing to claim" and code 5, and no CLAIM entry is written. A claim that fails the balance read rolls back with "balance read failed" and code 10, and no CLAIM entry is written. The slot is consumed at acceptance only. A failed CLAIM write rolls the claim back with "state failed" and code 8, and no emission leaves.
+
+### The honest boundary
+
+The Hook cannot see the emitted transaction's later validation result. An `emit` return of 32 hands back a hash. The hash is not a settlement. The emitted transaction can still fail validation, for a reserve shortfall, a fee shortfall, or a ledger rule the Hook does not control. The Hook therefore enforces only what the Hook can observe:
+
+- The claim slot is consumed at acceptance, in the same transaction that emits.
+- Re-arm requires a new heartbeat. No claim path re-arms an epoch from inside the epoch.
+- A synchronous emission failure is visible to the Hook. An `emit` call that returns an error rolls the whole claim knock back with "claim failed" and code 6. A rollback discards the CLAIM write with the knock, so a synchronous failure leaves the slot unconsumed on the ledger. The beneficiary can knock again.
+- An asynchronous failure is invisible to the Hook. The `emit` call succeeded and the emitted transaction failed later. The CLAIM entry stands. The epoch stands in RecoveryRequired. Only the new heartbeat re-arms.
+
+Settlement evidence is off-Hook by construction. The receipt check reads the emitted transaction by hash, reads its validated result, and reads the balances before and after. The chapter evidence carries that check for every live claim.
+
+One more read boundary stands stated. The Hook reads the CLAIM entry with the `state` call. A missing entry and a failed read return the same negative shape. The Hook treats a non-8-byte CLAIM read as no claim standing. The Hook cannot tell a missing entry from a failed read. The CLAIM write is the enforced step: a failed write rolls the claim back. The read limit stands in the open.
+
+### The reserve and the fee
+
+The balance read returns the account balance through the slot API. The slot read returns the full serialized balance. The balance includes the drops the network reserve locks. The Hook does not subtract the reserve. KEEP is the only floor the Hook applies. The payout is the balance minus KEEP, exact. The emission fee is priced by `etxn_fee_base` and paid from the vault balance on top of the payout, so the fee comes out of the kept side. An installer must set KEEP at or above the account reserve plus the emission fee. A KEEP below that floor lets a claim emit a transaction the network then fails on reserve grounds, and the epoch lands in RecoveryRequired. The model names the duty. The parameter carries it.
+
+### What changes from version 1
+
+- New state entry: `CLAIM`, 5 bytes — the value is the HTIM value of the epoch that holds the consumed claim, 8 bytes, plain big-endian. A missing entry means no claim stands consumed in any epoch the Hook can name.
+- New rollback: "already claimed", code 11. A second claim in one epoch rolls back with this reason.
+- Rule 14 of the rule set above stands superseded. Version 1 stated that a second claim finds the kept reserve and rolls back with "nothing to claim". Under the lifecycle, a second claim in the same epoch rolls back with "already claimed". A claim in a later epoch with the balance at or below KEEP still rolls back with "nothing to claim". Every other version 1 door and reason stands unchanged.
+
+## H1 module facts
+
+- Size: 5,610 bytes. Version 1 stood at 5,423 bytes. The CLAIM read, the CLAIM write, and the epoch test add 187 bytes.
+- Static instructions: 2,115. The validator counts a worst case of 55,347. The cap is 65,535. The margin is 10,188.
+- Imports: 19, all from `env`. The set is unchanged. The lifecycle uses the state pair the Hook already imports.
+- Defined functions: 1. Loops: 1. The pipeline inserts 1 guard with a maximum of 4096.
+- The validator returns `valid: true`. The file `hook-validate.json` holds the H1 result.
+- The module sha256 is `5575fa6dadb93b956752dc4228c740937a687595a9be3231a22f77fe051b67fb`. The on-ledger Hook hash is `24F909DBC18D081E2D4976E4B8313DA8D1B92DF2D69EED216CB212B935A5C1B6`.
+- `blood check` passes. `blood lint` reports 0 findings.
+
+## H1 evidence
+
+A Node check with stub imports passes 28 cases of 28. The first 14 cases carry the version 1 doors. The H1 cases add the lifecycle: a repeated claim before settlement, a repeated claim after settlement with the balance standing above KEEP at the post-claim residue, a claim at the keep consuming no slot, a slot failure consuming no slot, a second claim in a second epoch, a heartbeat renewal during a pending claim re-arming exactly one claim, a failed emission with the slot staying consumed at model level, a CLAIM write failure rolling back with "state failed", a heartbeat write failure, and a balance at KEEP plus 10 drops paying exactly 10 with the fee priced apart from the payout. One stub limit stands stated in the stub source and in the model section above: the stub applies a state write at write time and does not model the ledger discarding writes on rollback, so the failed-emission cases show the model-level rule. The on-ledger shape stands in the model section.
+
+The chapter then fired live on the Xahau testnet, on a fresh throwaway vault. The file `live-evidence-h1.json` holds the full record.
+
+- Vault account: `rfe9XZgQ9Gxq8DreH2QhArCrgrVAcYipVJ`. Owner account: `r9ZgVW4A5oSDynV4YtxCPsf3RD3uHoCo4p`. Beneficiary account: `rPis43ooHKKXwBPXTsx9EzSz5ZDUQLFZXE`. The faucet funded all three accounts.
+- The H1 Vigil installed on the vault in transaction `F8457372819C10863894F973D0281B8A27B9BA41DECDBAEECF346098CDABBE42`. Parameters: EXP 120 seconds, KEEP 2000000 drops, OWNER the owner account ID, BENF the beneficiary account ID.
+- Heartbeat (a), a tag-11 payment from the owner: `17F7A84D98D7AB6000F825C03EAAAE42AE4BF0D043F3D59BECB90BE79E0B3B8C`, ledger 15252819. Result: tesSUCCESS. The Hook returned "heartbeat". A state read returned HTIM 851591910, epoch 1, and no CLAIM entry.
+- Claim (b), a tag-12 payment from the beneficiary inside the window: `602F9063927C1E89139533FF942E7901B93A4E9A8EDD2FC3522763F15767973D`, ledger 15252821. Result: tecHOOK_REJECTED. The Hook returned "heartbeat fresh" with code 1.
+- Claim 1 (c), a tag-12 payment from the beneficiary after the window, at ledger time 851592040, a heartbeat age of 130 seconds against a window of 120: `E20CCDA0E4ECCFA99A31A596975F02DA60DB6FC8FE1DDCD8E86D87C951C3CACC`, ledger 15252862. Result: tesSUCCESS. The Hook returned "claimed" with one emission and one state change. A state read after the claim returned CLAIM 851591910, the epoch 1 HTIM. The emitted claim is transaction `ADADCC7E1B29573F31EA41D23C32A76CC4B299D0D4AAFAB2878138B01DD08DE9`, ledger 15252863, result tesSUCCESS. The amount is 993001000 drops. The vault balance before the claim stood at 995001000 drops. The numbers reconcile: 995001000 minus the 2000000 keep is 993001000. The vault balance after the claim stood at 2000990 drops: the keep, plus the 1000-drop claim knock, minus the 10-drop emission fee.
+- Claim 2 (d), a second tag-12 payment from the beneficiary in epoch 1: `E63887B218A923EC03CAE2CBFC08FBC5D6E206F2D6ED7D88A8E219950C3ACE9C`, ledger 15252865. Result: tecHOOK_REJECTED. The Hook returned "already claimed" with code 11 and no emission. The vault balance at that moment stood at 2000990 drops, above the keep, so the CLAIM entry, not the balance test, refused the claim. A state read after the refusal returned CLAIM 851591910, unchanged.
+- Heartbeat (e), a tag-11 payment from the owner: `594376036D0CD8307F65C76DA1BE92D91D70B0EFF51DD65EDF459A8C79C2188B`, ledger 15252867. Result: tesSUCCESS. The Hook returned "heartbeat". A state read returned HTIM 851592052, epoch 2, and CLAIM still 851591910: the older epoch's claim does not block the new epoch.
+- Claim (f), a tag-12 payment from the beneficiary after the epoch 2 window, at ledger time 851592180, a heartbeat age of 128 seconds: `6B212C4CDB39ABD7B5F7C4456A6B5AF5EE5E7004B6D489818906CD57F955D866`, ledger 15252909. Result: tesSUCCESS. The Hook returned "claimed" with one emission. A state read after the claim returned CLAIM 851592052, the epoch 2 HTIM. The emitted claim is transaction `FF95C5D78D69FD77DFCE86DACAD31C49C9DBA43B01DD4715E6691B855EEF1E06`, ledger 15252910, result tesSUCCESS. The amount is 1990 drops. The vault balance before the claim stood at 2001990 drops: the epoch 1 residue plus the 1000-drop epoch 2 heartbeat knock. The numbers reconcile: 2001990 minus the 2000000 keep is 1990. The vault balance after the claim stood at 2000990 drops: the keep, plus the 1000-drop claim knock, minus the 10-drop emission fee.
+
+### The SOL test list, case by case
+
+- Repeated claims before settlement: stub-proven, and live-proven in the settled form at claim (d). The stub holds no settlement clock, so the before-settlement case runs against the consumed slot the moment after acceptance, which is the only Hook-side observable. The chapter states the shape in the open.
+- Repeated claims after settlement: live-proven at claim (d), same epoch, refused with "already claimed". A new heartbeat opened epoch 2 and claim (f) paid. Stub-proven in epochs 1, 2, and 3.
+- Failed emissions: stub-proven at model level. A synchronous `emit` failure rolls back with "claim failed" and the slot stays consumed in the stub model. Not run live: forcing an emission failure on the live node needs a vault state the fire sequence does not create, and the on-ledger synchronous shape, the rollback discarding the CLAIM write, stands reasoned in the model section, not fired. The asynchronous shape, emit accepted and the emitted transaction failing later, is not forcible from the Hook side at all. Both stand recorded, not dropped.
+- Heartbeat renewal during a pending claim: stub-proven. Epoch 3 opens while the epoch 2 claim stands outstanding, and exactly one new claim pays. The live fire proves the same re-arm across settled claims at steps (e) and (f). A live pending claim cannot be held open: the emission leaves in the same transaction that accepts the knock, so no live window stands between acceptance and emission. The stub carries the case.
+- Insufficient balance: stub-proven. A balance at KEEP rolls back with "nothing to claim" and consumes no slot. Not run live in H1: the live sequence keeps the vault above KEEP by design, and version 1 fired the same door live in its closing run.
+- Reserve changes and emission fees: stub-proven. The slot read returns the full balance, the payout is balance minus KEEP exact, and the template check verifies the fee field apart from the payout. The live claims reconcile to the drop, fee included. A live reserve change mid-sequence is a network event the fire cannot schedule; the model's installer duty, KEEP at or above reserve plus fee, stands stated in the model section.
+- State read and write failures: stub-proven. A CLAIM write failure rolls back with "state failed" and emits nothing. A heartbeat write failure rolls back with "state failed" and HTIM stands unchanged. A slot read failure rolls back with "balance read failed" and consumes no slot. Not run live: the testnet node offers no switch to fail a state write on demand. The CLAIM read limit, a missing entry and a failed read return the same shape, stands stated in the model section.

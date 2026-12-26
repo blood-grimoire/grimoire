@@ -71,11 +71,43 @@
 ///   failed" and code 6. The claim is the purpose of the
 ///   knock, and a partial performance is a broken promise.
 ///   A successful claim accepts with "claimed".
-/// - The claim does not clear HTIM. A second claim after
-///   a successful claim finds the kept reserve and rolls
-///   back with "nothing to claim", until new money arrives
-///   and the heartbeat stays stale. The chapter states
-///   the shape in the open.
+/// - The claim lifecycle (H1, HC-08). Each heartbeat
+///   opens a recovery epoch. The HTIM value identifies
+///   the epoch. At most one claim stands per epoch. A
+///   claim that passes the expiry test reads the CLAIM
+///   state entry. A CLAIM value equal to the standing
+///   HTIM names a claim already consumed in this epoch,
+///   and the claim rolls back with "already claimed" and
+///   code 11. The CLAIM test stands before the balance
+///   read: after a settled claim the balance stands at
+///   KEEP plus the knock minus the fee, which can stand
+///   above KEEP, and a balance test alone would pay a
+///   residue to a second claim. A CLAIM value below the
+///   standing HTIM names an older epoch and does not
+///   block. A missing or short CLAIM read stands as no
+///   claim consumed: the state call returns the same
+///   negative shape for a missing entry and a failed
+///   read, and the Hook cannot tell the two apart. The
+///   chapter states the read limit in the open.
+/// - A claim that passes the keep test consumes the
+///   slot at acceptance. The Hook writes the CLAIM entry
+///   with the standing HTIM value before the emission
+///   leaves. A failed CLAIM write rolls back with
+///   "state failed" and code 8. A claim that fails
+///   before acceptance, at the balance read or the keep
+///   test, writes no CLAIM entry and consumes no slot.
+/// - The claim does not clear HTIM. A new heartbeat
+///   writes a new HTIM, opens a new epoch, and re-arms
+///   exactly one claim. The Hook cannot see the emitted
+///   transaction's later validation result. An emit call
+///   that fails rolls the whole knock back, and the
+///   rollback discards the CLAIM write with it. An emit
+///   call that succeeds and a transaction that fails
+///   later leaves the CLAIM entry standing: the epoch
+///   stands in RecoveryRequired until a new heartbeat
+///   re-arms it. Settlement is proven off-Hook, by the
+///   emitted transaction receipt. The chapter states
+///   the boundary in the open.
 /// - An incoming Payment with no mark, or another tag,
 ///   accepts as ordinary money. The vault takes funding
 ///   from anyone.
@@ -315,6 +347,34 @@ pub fn hook(reserved: u32) -> i64 needs { HookApi } {
         return 0
     }
 
+    // The claim slot for this epoch. The CLAIM entry
+    // holds the HTIM value of the epoch that consumed a
+    // claim. A value equal to the standing HTIM means
+    // this epoch already holds its one claim, standing
+    // or settled, and a second claim rolls back. The
+    // test stands before the balance read on purpose:
+    // after a settled claim the balance can stand above
+    // KEEP by the knock minus the fee, and the balance
+    // test alone would pay that residue. A value below
+    // HTIM names an older epoch and does not block. A
+    // missing or short read stands as no claim consumed.
+    let cbuf = [0u8; 8]
+    let clen = HookApi.read_state(mut cbuf, [67u8, 76u8, 65u8, 73u8, 77u8])
+    if clen == 8 {
+        let cval = (cbuf[0].to_u64() << 56)
+            | (cbuf[1].to_u64() << 48)
+            | (cbuf[2].to_u64() << 40)
+            | (cbuf[3].to_u64() << 32)
+            | (cbuf[4].to_u64() << 24)
+            | (cbuf[5].to_u64() << 16)
+            | (cbuf[6].to_u64() << 8)
+            | cbuf[7].to_u64()
+        if cval == htim {
+            HookApi.rollback([97u8, 108u8, 114u8, 101u8, 97u8, 100u8, 121u8, 32u8, 99u8, 108u8, 97u8, 105u8, 109u8, 101u8, 100u8], 11)
+            return 0
+        }
+    }
+
     // The balance. The Hook builds the account keylet for
     // its own account, slots the account root, subfields
     // to the balance, and reads the serialized amount. Any
@@ -370,6 +430,19 @@ pub fn hook(reserved: u32) -> i64 needs { HookApi } {
         return 0
     }
     let payout = balance - keep
+
+    // Consume the claim slot for this epoch. The Hook
+    // writes the CLAIM entry with the standing HTIM
+    // value, the bytes already standing in hbuf. The
+    // write lands before the emission leaves: the slot
+    // is consumed at acceptance. A failed write rolls
+    // back with "state failed". No emission leaves on a
+    // claim whose slot write failed.
+    let cwlen = HookApi.state_set(hbuf, [67u8, 76u8, 65u8, 73u8, 77u8])
+    if cwlen != 8 {
+        HookApi.rollback([115u8, 116u8, 97u8, 116u8, 101u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 8)
+        return 0
+    }
 
     // The claim. The Hook reserves exactly one emission
     // and sends the payout to the beneficiary. A failed

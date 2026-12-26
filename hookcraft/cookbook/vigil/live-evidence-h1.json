@@ -1,0 +1,149 @@
+{
+ "chapter": "vigil-the-heartbeat-vault",
+ "pass": "H1-HC-08-claim-lifecycle",
+ "network": "xahau-testnet",
+ "hookWasmSha256": "5575fa6dadb93b956752dc4228c740937a687595a9be3231a22f77fe051b67fb",
+ "hookWasmBytes": 5610,
+ "vault": "rfe9XZgQ9Gxq8DreH2QhArCrgrVAcYipVJ",
+ "owner": "r9ZgVW4A5oSDynV4YtxCPsf3RD3uHoCo4p",
+ "benf": "rPis43ooHKKXwBPXTsx9EzSz5ZDUQLFZXE",
+ "install": {
+  "hash": "F8457372819C10863894F973D0281B8A27B9BA41DECDBAEECF346098CDABBE42",
+  "result": "tesSUCCESS",
+  "executions": []
+ },
+ "hookHash": "24F909DBC18D081E2D4976E4B8313DA8D1B92DF2D69EED216CB212B935A5C1B6",
+ "steps": [
+  {
+   "label": "a-owner-heartbeat-epoch1",
+   "hash": "17F7A84D98D7AB6000F825C03EAAAE42AE4BF0D043F3D59BECB90BE79E0B3B8C",
+   "result": "tesSUCCESS",
+   "ledger": 15252819,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "heartbeat",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "b-claim-fresh",
+   "hash": "602F9063927C1E89139533FF942E7901B93A4E9A8EDD2FC3522763F15767973D",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15252821,
+   "executions": [
+    {
+     "HookReturnCode": "1",
+     "HookReturnString": "heartbeat fresh",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "c-claim1-after-expiry",
+   "hash": "E20CCDA0E4ECCFA99A31A596975F02DA60DB6FC8FE1DDCD8E86D87C951C3CACC",
+   "result": "tesSUCCESS",
+   "ledger": 15252862,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "claimed",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 1
+    }
+   ]
+  },
+  {
+   "label": "d-claim2-same-epoch",
+   "hash": "E63887B218A923EC03CAE2CBFC08FBC5D6E206F2D6ED7D88A8E219950C3ACE9C",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15252865,
+   "executions": [
+    {
+     "HookReturnCode": "b",
+     "HookReturnString": "already claimed",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "e-owner-heartbeat-epoch2",
+   "hash": "594376036D0CD8307F65C76DA1BE92D91D70B0EFF51DD65EDF459A8C79C2188B",
+   "result": "tesSUCCESS",
+   "ledger": 15252867,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "heartbeat",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "f-claim-in-epoch2",
+   "hash": "6B212C4CDB39ABD7B5F7C4456A6B5AF5EE5E7004B6D489818906CD57F955D866",
+   "result": "tesSUCCESS",
+   "ledger": 15252909,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "claimed",
+     "HookStateChangeCount": 2,
+     "HookEmitCount": 1
+    }
+   ]
+  }
+ ],
+ "epoch1": 851591910,
+ "claimAfterHeartbeat1": null,
+ "claim1": {
+  "ledgerTime": 851592040,
+  "vaultBalanceBefore": "995001000",
+  "benfBalanceBefore": "999944643",
+  "vaultBalanceAfter": "2000990",
+  "benfBalanceAfter": "1992889286",
+  "emitted": {
+   "hash": "ADADCC7E1B29573F31EA41D23C32A76CC4B299D0D4AAFAB2878138B01DD08DE9",
+   "amount": "993001000",
+   "ledger": 15252863,
+   "result": "tesSUCCESS"
+  }
+ },
+ "claimAfterClaim1": 851591910,
+ "claimAfterClaim2": 851591910,
+ "epoch2": 851592052,
+ "claimAfterHeartbeat2": 851591910,
+ "claim2": {
+  "ledgerTime": 851592180,
+  "vaultBalanceBefore": "2001990",
+  "benfBalanceBefore": "1992833929",
+  "vaultBalanceAfter": "2000990",
+  "benfBalanceAfter": "1992779562",
+  "emitted": {
+   "hash": "FF95C5D78D69FD77DFCE86DACAD31C49C9DBA43B01DD4715E6691B855EEF1E06",
+   "amount": "1990",
+   "ledger": 15252910,
+   "result": "tesSUCCESS"
+  }
+ },
+ "claimAfterEpoch2Claim": 851592052,
+ "emittedClaims": [
+  {
+   "hash": "ADADCC7E1B29573F31EA41D23C32A76CC4B299D0D4AAFAB2878138B01DD08DE9",
+   "amount": "993001000",
+   "ledger": 15252863,
+   "result": "tesSUCCESS"
+  },
+  {
+   "hash": "FF95C5D78D69FD77DFCE86DACAD31C49C9DBA43B01DD4715E6691B855EEF1E06",
+   "amount": "1990",
+   "ledger": 15252910,
+   "result": "tesSUCCESS"
+  }
+ ]
+}
