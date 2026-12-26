@@ -16,7 +16,7 @@ No line in this matrix upgrades a claim past its receipt.
 The Ledger writing holds 28 spells.
 28 Ledger spells stand cast, and 0 stand proposed. The Ledger writing stands complete.
 The Communion writing holds 8 cast spells.
-The COM battery stands at 0 of 12 for every network spell and for the blood-xrpl package.
+The COM battery stands at 7 of 12 after its first run (strategy/COM-BATTERY-2026-12-25.md). Five gates fail and stand recorded: COM-01, COM-04, COM-06, COM-10, COM-12. The blood-xrpl package's own qualification stands unbegun.
 Finished is not qualified.
 
 ## The matrix

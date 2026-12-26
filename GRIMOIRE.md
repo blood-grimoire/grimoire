@@ -17,7 +17,7 @@ Three states govern execution. Each state names a different fact. No state impli
 
 The MCP spellbook server enforces the third state. The server runs only authorized binaries. The server checks the digest before every run. The server runs the child with a scrubbed environment. The server never builds a spell. The list stands in `mcp/authorized.json`. The re-pin steps stand in `mcp/README.md`.
 
-The current position stands plain. 49 spells stand at Cast. Qualification stands at 0 of 12 for the Communion writing. Qualification stands unbegun for every other writing. Two spells stand authorized: Mark of Blood and Blood Tap. Authorization lives in the MCP list and in the operator's hand, and nowhere else.
+The current position stands plain. 49 spells stand at Cast. Qualification stands at 7 of 12 for the Communion writing, with five gates failed and recorded. Qualification stands unbegun for every other writing. Two spells stand authorized: Mark of Blood and Blood Tap. Authorization lives in the MCP list and in the operator's hand, and nowhere else.
 
 ---
 
@@ -117,7 +117,7 @@ All fourteen spells of the first writing are cast, with Level 1 and Level 2 chec
 
 ## CAST — the Communion writing
 
-The communication writing, adopted 2026-12-25 (see `strategy/COMMUNION-ADOPTED-2026-12-25.md`). Two paths — Native (first-party `pkg/http`, laboratory and local only) and Bridged (an independent host adapter with established TLS). Native HTTPS stays prohibited until TLS qualification. Every network spell answers to the COM battery, COM-01…12. **The battery stands 0/12: no gate is marked passed by any chapter below.** The first batch needs no WAN: four foundation spells, cast 2026-12-25.
+The communication writing, adopted 2026-12-25 (see `strategy/COMMUNION-ADOPTED-2026-12-25.md`). Two paths — Native (first-party `pkg/http`, laboratory and local only) and Bridged (an independent host adapter with established TLS). Native HTTPS stays prohibited until TLS qualification. Every network spell answers to the COM battery, COM-01…12. **The battery stands at 7 of 12 after its first run (strategy/COM-BATTERY-2026-12-25.md): seven gates pass, five fail, and the failures stand recorded. The chapters below still carry their cast-day 0/12 lines; each updates at its spell's next touch.** The first batch needs no WAN: four foundation spells, cast 2026-12-25.
 
 ### Blood Vessel
 - **Repo:** [blood-grimoire/blood-vessel](https://github.com/blood-grimoire/blood-vessel)
@@ -191,7 +191,7 @@ Not a spell. A package, at `blood-grimoire/blood-xrpl`.
 - **Why it stands apart from the law above:** the court ruled this lane on its own terms on 2026-12-25. The package signs only on XRPL TESTNET, only with fresh throwaway keys, only in the lab. No spell in this book signs or submits. The package is not a spell, and it grants no spell a signer.
 - **Receipts:** 22 Blood tests pass, and lint reports 0 findings. Five independent Python cross-checks agree on 112 fields in total. Two capstone runs closed the pipeline end to end on testnet, with Blood at every byte step: the Ed25519 tx `EBEB9BD7…E7594763` in ledger 793004, and the secp256k1 tx `718C5F13…A1641D291` in ledger 793010. Both read tesSUCCESS, and both balances reconcile to the drop.
 - **Batch A (2026-12-25):** the codec completion core stands built. The codec reads blobs back into fields (161 of 161 rendered lines agree across 14 fixture blobs, re-encodes byte-identical). The IOU amount form writes and reads (293 of 293 fields agree). Memos write through the array and object machinery. The remaining core types stand at parity (81 of 81 fields agree), with PathSet scoped to the wire shape only. The transaction ID hash agrees 4 of 4, capstones against their ledger hashes included. The X-address codec agrees 103 of 103 fields. Blood tests stand at 37 of 37, lint at 0 findings. The lane boundary stands: no spell gains a signer from this batch.
-- **Standing:** lab-grade, unaudited, no constant-time claim. The COM battery stands at 0 of 12 for this package. Finished is not qualified.
+- **Standing:** lab-grade, unaudited, no constant-time claim. The COM battery stands at 7 of 12 for the Communion spells that ride this package (strategy/COM-BATTERY-2026-12-25.md). This package's own qualification stands unbegun. Finished is not qualified.
 
 ## PROPOSED — the second writing
 
