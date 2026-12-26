@@ -217,6 +217,13 @@ This phase does not touch `blood-ward`, by its own boundary.
 
 ## Commits
 
+Errata, appended after filing: the isolated research folder moved after this record first stood filed.
+The folder stood under `research/isolated/` in the tribunal tree.
+The Blood loader reads a package's own files, and the Java runtime's symbolic links broke `blood check` at the package root.
+The environment now stands at `~/workspace/blood-deep-dive/tribunal-experiment/`, outside the package tree, and the package checks clean again.
+A pointer stands in the tribunal repository at `research/README.md`.
+No version, result, or verdict in this record changes.
+
 The tribunal repository stands at head `07271b7` at the filing of this record.
 The book record stands in this file.
 The registry checker stands run after this filing.
