@@ -288,3 +288,38 @@ a clean egress; /play unchanged (92,193 bytes,
 9a1fd9fe…5edc). Loader rollback:
 bloodgrimoire-site/rollbacks/desktop-pre-terqueued-fix-2026-12-26.html
 (762,057 bytes, SHA-256 3d48d2ed…f64a).
+
+## First claim — Terramike's first run (2026-12-26, ~1:01–1:03 PM PT)
+
+Mike played Major Blood as Terramike — the game header
+showed the synced sheet (Terramike — Mage · Level 1 ·
+Ember) — and submitted the run's claim through the
+loader under his front-door session. The claim as
+stated: score 9341, waves_cleared 13, greens_docked
+85, reds_killed 165, whales_killed 25.
+
+The house's re-simulation agreed with the claim as
+stated and paid in full. Entry seq 1, xp_gain, tx
+3743A3E88C4F941D675C63429228834B3D1D46B6B833EBE20288CFE4889C86F1,
+ledger 109258686, xp 300 — exactly the published
+formula (10×13 waves + 2×85 docked). Entries seq
+2–26: twenty-five boss_kill entries, one per whale,
+xp 25 each, boss "The Whale", ledgers 109258688–
+109258733 (first tx
+ED93F1B6339E2F608076056F899E0B342522D08833B75D357599245DFE52C376,
+last tx
+4B572870411E2C9B58A60E4256846B493FD05FDD317945B5D0DD578ADD07A090);
+whale subtotal 625 XP.
+
+Resulting sheet, from the trail alone: 925 XP total,
+LEVEL 5 (formula: L5 at 700, L6 at 1000). Chain state
+VALID across all 27 entries — every prev is the
+SHA-256 of the previous record; genesis prev is 64
+zeros. Verified read-only from the mainnet house
+trail via s1.ripple.com.
+
+Two firsts. This is the first claim ever paid to a
+real-wallet front-door character. And it is
+boss_kill's first LIVE proof: in the First Build it
+stood as implemented and core-tested, not live-proven
+— it has now paid 25 times in one run.
