@@ -341,3 +341,85 @@ Sequence are never set on signing payloads — Xaman
 autofills both; expire is always set; submit:true for
 payments and submit:false only for SignIn; resolution
 is by REST polling, with the ledger as witness.
+
+## Addendum 2 — the console evidence: mechanism found, determinism proven (2026-12-26, later)
+
+Source: the Xaman Developer Console app logs for the
+app "xrpl.blood", read by Mike ~12:00 PM PT
+2026-12-26 and relayed through the main chat. This
+addendum supersedes conclusions where it says so;
+the body above stands as written (errata
+discipline).
+
+The console shows 62 log entries. 11 are errors,
+ALL identical in kind: level "User initiated
+(App)", method PATCH /v1/app/payload/<id>, HTTP
+response 409, internal error code 813. The error
+message (the console truncates the tail): "This
+signed transaction resolved another sign request
+before: one signed transaction resolves one si…" —
+i.e., one signed transaction resolves one sign
+request.
+
+The 11 errors span 10:50 AM–11:56 AM PT on
+2026-12-26, against five payloads: 2e43e0be…
+(4, round 2 twin), d8878ad5… (1, round 3),
+8ef6649f… (2, round 4), 4dd36f11… (2, round 5),
+b0fb8544… (2, return-URL experiment). Call refs:
+first 408f21ca… at 10:50:24 AM; latest 3aefdba6…
+at 11:56:08 AM. Everything else in the log is
+routine — payload-stored POSTs, the house's GET
+polls, two DELETEs; no warnings.
+
+THE READ — this record's new position: the backend
+was never slow, and no session "died before
+biometric." The app signed every time — the
+operator's reports were correct — and submitted
+the signed result by PATCH; Xaman refused each one
+with 409/813 because the signed transaction had
+already resolved payload 1. The API-side fields
+(origintype/signmethod null, resolutions unsigned
+or absent) are the shadows of that refusal, not of
+any failure to sign.
+
+CONSEQUENCE 1 — determinism: PROVEN. A PATCH is
+refused under this rule only when the presented
+signed transaction is the one that already resolved
+another request; the transaction ID is a hash of
+the signed bytes, signature included. Eleven
+refusals across five payloads therefore attest
+that the phone produced byte-identical signed
+transactions on every twin attempt. Xaman signs the
+pinned ceremony template deterministically (account
+rJz7ooSyXQKEiS5dSucEyjxz5t6Ewded6n, secp256k1).
+The earlier "determinism UNPROVEN" line in this
+record is superseded by this addendum.
+
+CONSEQUENCE 2 — the unlock leg as designed in
+v1.2 still does not work through Xaman: a
+re-ceremony cannot be FETCHED, because the second
+payload can never resolve. The mechanism is a
+platform rule, not a bug: one signed transaction
+resolves one sign request.
+
+CONSEQUENCE 3 — what does not change: Zora's
+BC-K2 (as built, B4/A5 give the house the derived
+key) stands untouched by this evidence; Mike's
+Route B ruling stands. The question this evidence
+opens — whether the ORIGINAL payload's stored
+result stays retrievable (retention), and whether
+an unlock built on re-fetching it can avoid handing
+the house the capability, given payload GETs
+require the app's server-side credentials — is
+carried to Zora as a design question, not answered
+here.
+
+Also on the record: Mike's 12-drop instinct pointed
+at this same mechanism from the other side — any
+template change changes the signed bytes and the
+hash, so no collision; at the cost of the
+twin-identity the ceremony exists to test. And the
+falsified intermediate theories (stored twin —
+killed by round 5; session death pre-biometric —
+killed by this evidence) remain in the body above
+as the honest trail.
