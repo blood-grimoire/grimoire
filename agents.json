@@ -26,7 +26,7 @@
       "name": "blood-tap",
       "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-tap",
-      "summary": "Conversion tap: hex, base64, bases, byte sizes, durations — Stdio only.",
+      "summary": "Conversion tap: hex, base64, bases, byte sizes, durations \u2014 Stdio only.",
       "capabilities": [
         "std.sys.Stdio"
       ]
@@ -49,7 +49,7 @@
       "name": "blood-presence",
       "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-presence",
-      "summary": "The stance reader: renders any Blood program’s presence card — services, class, law flags, stance digest.",
+      "summary": "The stance reader: renders any Blood program\u2019s presence card \u2014 services, class, law flags, stance digest.",
       "capabilities": [
         "std.sys.Stdio"
       ]
@@ -103,7 +103,7 @@
       "name": "death-strike",
       "status": "cast",
       "repo": "https://github.com/blood-grimoire/death-strike",
-      "summary": "Heavy self-heal: damage-scaled triage — mend under threshold, quarantine and name above it.",
+      "summary": "Heavy self-heal: damage-scaled triage \u2014 mend under threshold, quarantine and name above it.",
       "capabilities": [
         "std.sys.Stdio"
       ]
@@ -131,7 +131,7 @@
       "repo": "https://github.com/blood-grimoire/blood-plague",
       "status": "proposed",
       "capabilities": [],
-      "summary": "Taint tracking: a flagged record marks its neighbors — one hop, two hops, decaying with distance."
+      "summary": "Taint tracking: a flagged record marks its neighbors \u2014 one hop, two hops, decaying with distance."
     },
     {
       "name": "pestilence",
@@ -346,7 +346,7 @@
       "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-holdings",
       "capabilities": [],
-      "summary": "Read the objects an account owns on the ledger — offers, escrows, checks, and more — and return them in a normalized shape with provenance."
+      "summary": "Read the objects an account owns on the ledger \u2014 offers, escrows, checks, and more \u2014 and return them in a normalized shape with provenance."
     },
     {
       "name": "blood-chronicle",
@@ -367,14 +367,14 @@
       "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-flow",
       "capabilities": [],
-      "summary": "Read an automated market maker's state — its pools, liquidity, and trading fee — and return it in a normalized shape."
+      "summary": "Read an automated market maker's state \u2014 its pools, liquidity, and trading fee \u2014 and return it in a normalized shape."
     },
     {
       "name": "blood-height",
       "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-height",
       "capabilities": [],
-      "summary": "Read a ledger's header facts — index, hash, close time, and totals — and return them in a normalized shape."
+      "summary": "Read a ledger's header facts \u2014 index, hash, close time, and totals \u2014 and return them in a normalized shape."
     },
     {
       "name": "blood-toll",
@@ -388,7 +388,7 @@
       "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-beacon",
       "capabilities": [],
-      "summary": "Read a server's state — validated ledger, load factor, and network facts — and return it in a normalized shape."
+      "summary": "Read a server's state \u2014 validated ledger, load factor, and network facts \u2014 and return it in a normalized shape."
     },
     {
       "name": "blood-consensus",
@@ -399,59 +399,90 @@
     },
     {
       "name": "blood-hookscan",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-hookscan",
-      "capabilities": [],
-      "summary": "Inspect the Hooks installed on an account and return them in a normalized shape."
+      "capabilities": [
+        "std.sys.Fs",
+        "std.sys.Stdio"
+      ],
+      "summary": "Inspect the Hooks installed on an account and return them in a normalized shape; decode mode reads SetHook blobs under the Xahau profile of the shared blood-xrpl package, consumed as a path dependency. No embedded codec. Cross-check AGREE 23/23."
     },
     {
       "name": "blood-imprint",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-imprint",
-      "capabilities": [],
-      "summary": "Compare HookHash values against expected values and report where they match and where they differ."
+      "capabilities": [
+        "std.sys.Fs",
+        "std.sys.Stdio"
+      ],
+      "summary": "Compare HookHash values in Blood Hookscan output against expected values and report where they match and where they differ. Live proof over live Hookscan output: MATCH 6/6 against the logged expectations. Cross-check AGREE 7/7."
     },
     {
       "name": "blood-memory",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-memory",
-      "capabilities": [],
-      "summary": "Inspect Hook state entries and return their keys and values in a normalized shape."
+      "capabilities": [
+        "pkg/http",
+        "std.sys.Fs",
+        "std.sys.Clock",
+        "std.sys.Stdio"
+      ],
+      "summary": "Inspect one Hook state entry through the ledger_entry hook-state form proven in Hookcraft and return its key and value in a normalized shape. Cross-check AGREE 7/7, live read-backs of the Pulse entries key for key."
     },
     {
       "name": "blood-emission",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-emission",
-      "capabilities": [],
-      "summary": "Inspect the transactions a Hook emitted and return their facts in a stable shape."
+      "capabilities": [
+        "std.sys.Fs",
+        "std.sys.Stdio"
+      ],
+      "summary": "Inspect the transactions a Hook emitted and return their facts in a stable shape, decoded from transaction metadata under the Xahau profile. Real emitted transactions found in the ledger; no constructed fixtures. Cross-check AGREE 18/18."
     },
     {
       "name": "blood-reward",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-reward",
-      "capabilities": [],
-      "summary": "Evaluate Balance Reward eligibility from ledger facts. The spell reports; it never claims."
+      "capabilities": [
+        "pkg/http",
+        "std.sys.Fs",
+        "std.sys.Clock",
+        "std.sys.Stdio"
+      ],
+      "summary": "Evaluate Balance Reward eligibility from ledger facts: the AccountRoot reward fields reported as found, and the verdict the facts earn. All four court accounts read live: not_opted_in, as found. The spell reports; it never claims. Cross-check AGREE 8/8."
     },
     {
       "name": "blood-sentinel",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-sentinel",
-      "capabilities": [],
-      "summary": "Evaluate expected Hook observation windows: when a Hook should have fired, and whether the ledger shows that it did."
+      "capabilities": [
+        "std.sys.Fs",
+        "std.sys.Stdio"
+      ],
+      "summary": "Evaluate expected Hook observation windows: when a Hook should have fired, and whether the ledger shows that it did. Verdicts are mechanical: FIRED, SILENT, or UNPROVEN when the evidence is incomplete. Cross-check AGREE 6/6."
     },
     {
       "name": "blood-forge",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-forge",
-      "capabilities": [],
-      "summary": "Request Hook validation from an authorized node and report the verdict. The spell asks; it never installs."
+      "capabilities": [
+        "pkg/http",
+        "std.sys.Fs",
+        "std.sys.Stdio"
+      ],
+      "summary": "Request Hook validation from an authorized node and report the verdict, on the corrected Blood Petition chain: exactly one registered operation (hook_validate), the structural parser, and the local S2 pipeline checks. The spell asks; it never installs. Cross-check AGREE 23/23, the live node verdict reproduced field for field."
     },
     {
       "name": "blood-lineage",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-lineage",
-      "capabilities": [],
-      "summary": "Trace Hook installation and replacement history on an account from ledger records, in order."
+      "capabilities": [
+        "pkg/http",
+        "std.sys.Fs",
+        "std.sys.Clock",
+        "std.sys.Stdio"
+      ],
+      "summary": "Trace Hook installation and replacement history on an account from ledger records, in order, under a declared page cap of 10. The live walk surfaces both Ribcage installs in order. Cross-check AGREE 6/6."
     },
     {
       "name": "blood-vessel",

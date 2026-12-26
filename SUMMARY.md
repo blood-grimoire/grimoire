@@ -63,6 +63,7 @@
 * [SOL — Foundation Closure and Batch C Review](strategy/SOL-BATCHC-REVIEW-2026-12-25.md)
 * [SOL Batch C Review — the Adoption Record](strategy/SOL-BATCHC-REVIEW-ADOPTED-2026-12-25.md)
 * [SOL Addendum — sTLA+ and Formal Policy Verification](strategy/SOL-STLA-ADDENDUM-2026-12-25.md)
+* [Batch D — the Record](strategy/BATCH-D-RECORD-2026-12-25.md)
 * [Covenant Framework — Requirements Record](strategy/COVENANT-FRAMEWORK-REQUIREMENTS-2026-12-25.md)
 * [Gemini Review of xrpl.blood](strategy/GEMINI-REVIEW-2026-12-25.md)
 * [Gemini Review of SanguineOS](strategy/GEMINI-SOS-REVIEW-2026-12-25.md)

@@ -11,10 +11,10 @@ No line in this matrix upgrades a claim past its receipt.
 ## The book in one count
 
 `agents.json` holds 65 spells.
-41 spells stand cast.
-24 spells stand proposed.
+49 spells stand cast.
+16 spells stand proposed.
 The Ledger writing holds 28 spells.
-20 Ledger spells stand cast, and 8 stand proposed.
+28 Ledger spells stand cast, and 0 stand proposed. The Ledger writing stands complete.
 The Communion writing holds 8 cast spells.
 The COM battery stands at 0 of 12 for every network spell and for the blood-xrpl package.
 Finished is not qualified.
@@ -23,13 +23,13 @@ Finished is not qualified.
 
 | Area | Status | Evidence class | The missing piece |
 | --- | --- | --- | --- |
-| RPC methods | Proven at read scope. Sixteen XRPL read methods stand proven live on testnet by cast spells. One admin method stands proven as a faithful refusal. One Xahau state read stands proven live. | Live read-backs against independent controls. Node answers recorded in chapter receipts. | The Xahau read methods stand proposed until Batch D, and the read frame's server_state stands on the allowlist unexercised by a dedicated cast. |
-| Transaction types | Proven at prepare scope. The shared package builds thirteen transaction cases byte for byte, the full Payment form among them, and multisign stands built and live-accepted on testnet. SetHook stands exercised live by Hookcraft tooling. | Byte-parity cross-checks against two oracles. A live two-signer payment at tesSUCCESS. A sampled generation sweep. | Submission machinery stands unbuilt by design in this batch, and the Xahau types stand with Batch D. |
-| Ledger objects | Proven at read scope. Field-level decode stands proven over the extended corpus. An object-level reader stands cast and walks a full account live. Hook state objects stand read back live. | Decode parity counts. A live 44-object walk against an independent walker. Ledger state read-backs. | Object-level writing stands outside the read family by law, and Xahau ledger objects stand proposed until Batch D. |
-| Binary codec | Proven, definitions-driven. The codec reads the corpus types and writes the whole prepare family, dispatched on generated definition tables. A second oracle (the xrpl.js fixtures) agrees with the first on the shared corpus. | Byte-parity cross-check counts against two oracles. Byte-identical re-encodes. A definitions diff at zero. | The Number type and the MPT amount refuse in both directions, and no Xahau definitions stand in the codec until Batch D. |
+| RPC methods | Proven at read scope. Sixteen XRPL read methods stand proven live on testnet by cast spells. One admin method stands proven as a faithful refusal. One Xahau state read stands proven live. Batch D added the Xahau read family: Hook state reads, reward reads, and a Hook history walk, each proven live on the Xahau testnet. | Live read-backs against independent controls. Node answers recorded in chapter receipts. | The read frame's server_state stands on the allowlist unexercised by a dedicated cast. |
+| Transaction types | Proven at prepare scope. The shared package builds thirteen transaction cases byte for byte, the full Payment form among them, and multisign stands built and live-accepted on testnet. SetHook stands exercised live by Hookcraft tooling, and Batch D stands its evidence package at 20 of 20 cases. Batch D builds the Xahau transaction family at prepare scope under the Xahau profile. | Byte-parity cross-checks against two oracles. A live two-signer payment at tesSUCCESS. A sampled generation sweep. The SetHook evidence package. | Submission machinery stands unbuilt by design. Prepared does not stand for network-accepted: the node's own feature answer reports the Escrow, PayChan, NFToken, and MultiSign families NOT enabled on the Xahau testnet. |
+| Ledger objects | Proven at read scope. Field-level decode stands proven over the extended corpus. An object-level reader stands cast and walks a full account live. Hook state objects stand read back live. Batch D decodes Xahau ledger objects under the Xahau profile, EmittedTxn among them. | Decode parity counts. A live 44-object walk against an independent walker. Ledger state read-backs. | Object-level writing stands outside the read family by law. |
+| Binary codec | Proven, definitions-driven. The codec reads the corpus types and writes the whole prepare family, dispatched on generated definition tables. A second oracle (the xrpl.js fixtures) agrees with the first on the shared corpus. | Byte-parity cross-check counts against two oracles. Byte-identical re-encodes. A definitions diff at zero. | The Number type and the MPT amount refuse in both directions. The Xahau definitions stand generated beside the XRPL set since Batch D, under a digest-pinned manifest. Full pseudo-type decode stands open as question Q5. |
 | Address codec | Proven at package level. The standalone validator spell stands cast. | Round-trip and rejection counts against xrpl-py. A 266-line mutation corpus. | Census checks address shape only and never the checksum. Sigil carries the full check, and the two facts stand side by side. |
 | Amount arithmetic | Proven at stated scope. Native drops and the IOU form stand at parity. | Boundary and precision counts against the oracle. | The MPT amount form refuses, and PathSet carries the wire shape only with no path computation. |
-| Network extensions, Xahau | Proven at the Hook layer on testnet. The codec holds XRPL definitions only. | Hook validator passes. Live installs and live fires. | The Xahau definitions delta for the codec stands mapped and unbuilt, and the 8 Xahau Ledger spells stand proposed. |
+| Network extensions, Xahau | Proven at the Hook layer on testnet. The codec holds both protocol profiles since Batch D: XRPL and Xahau, one algorithm set, per-profile data. All 8 Xahau Ledger spells stand cast. | Hook validator passes. Live installs and live fires. Profile decode parity: 42 of 42 checks under Xahau, 7 of 7 refusals under XRPL. | The Xahau transaction formats source stands partial (question Q2), and the head-versus-release definitions pin stands open (question Q1). |
 | Capability policies | Proven at spell scope. The policy family stands cast: Gate for destinations, Ward for fields (the limited profile judges top-level fields only; a strict pre-signing profile stands as a Batch C.1 requirement), Covenant for whole-transaction policy, with Oath and Seal binding approvals and receipts to exact bytes. Two policies stand enforced live on-chain. | Negative verdicts with named rules. Level 2 adversarial batteries per spell. Live rollback results. Stub checks. | The Blood Covenant framework — the agent mandate system — stands inscribed and unbuilt by sequence, and the shared policy core stands as a research direction. |
 | Hook compatibility | Proven on the Xahau testnet. 12 modules pass validation. 7 modules stand live-fired. | Validator worst-case counts. Stub checks. Live transaction hashes and state read-backs. | 6 backlog Hooks stand unbuilt, and mainnet stands untouched by law. |
 
@@ -75,6 +75,12 @@ The codec signs a Payment with Ed25519 and with secp256k1, inside the package, u
 Section notes on signing stand below.
 Hookcraft installs SetHook transactions live on the Xahau testnet.
 The pipeline tooling builds those transactions, and the blood-xrpl codec does not.
+Batch D adds prepare under the Xahau profile in the codec itself.
+A probe over 100 real types opens 82 under XRPL and refuses the 18 Xahau-only, and opens 76 under Xahau and refuses the 24 XRPL-only.
+The SetHook evidence package stands at 20 of 20 cases and 50 checks.
+The court's own seven SetHook blobs stand captured in the repo as fixtures.
+Prepared does not stand for network-accepted.
+The node's feature answer names the enabled families and the families NOT enabled.
 No submission machinery stands in the book.
 Prepare and reconcile stay distinct, and that discipline binds Batch F.
 
@@ -115,6 +121,9 @@ Decode dispatches on the generated tables, and the hand-written per-type code is
 The xrpl.js fixture corpus stands vendored as a second oracle.
 The two oracles agree on the shared corpus: 18 of 18 encodes, 157 of 157 rendered lines, 18 of 18 re-encodes.
 A definitions diff tool compared the two oracles' definition sets and found 0 differences.
+Batch D raised the package test count to 83 of 83.
+The Xahau prepare cross-check agrees on 127 of 127.
+The Xahau decode cross-check agrees on 42 of 42 checks across the seven captured SetHook blobs, with 7 of 7 refusals under the XRPL profile.
 
 ### Address codec
 
@@ -151,10 +160,17 @@ No machinery enforces that requirement yet.
 Hookcraft stands on the Xahau testnet only.
 Every install, fire, and read-back in the cookbook ran on that testnet.
 The exsanguination map places the Xahau definitions delta in Batch D.
-The delta stands unbuilt.
+Batch D built the delta as a protocol profile, not a global swap.
+One generated module stands per profile behind a digest-pinned generator manifest.
+The manifest refuses on mismatch, proven with deliberate tampering in both directions.
+The regenerated XRPL fields module stands byte-identical to the frozen module.
+The profile travels as a value from preparation through evaluation.
+A profile and NetworkConfig disagreement refuses mechanically.
 NetworkConfig stands built since Batch B and carries the read frame.
-Batch C's autofill consumes the same struct, with the Xahau network ID passed as an explicit caller argument.
-Blood Hookscan, Blood Imprint, Blood Memory, Blood Emission, Blood Reward, Blood Sentinel, Blood Forge, and Blood Lineage stand proposed.
+The Xahau testnet configuration carries reserve_base_drops 1000000, reserve_increment_drops 200000, base_fee_drops 10, and network_id 21338.
+Blood Hookscan, Blood Imprint, Blood Memory, Blood Emission, Blood Reward, Blood Sentinel, Blood Forge, and Blood Lineage stand cast.
+Serialization evidence stands separate from Hook safety analysis.
+No line in this section claims a Hook is safe.
 
 ### Capability policies
 

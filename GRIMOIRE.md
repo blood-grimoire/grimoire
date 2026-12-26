@@ -17,7 +17,7 @@ Three states govern execution. Each state names a different fact. No state impli
 
 The MCP spellbook server enforces the third state. The server runs only authorized binaries. The server checks the digest before every run. The server runs the child with a scrubbed environment. The server never builds a spell. The list stands in `mcp/authorized.json`. The re-pin steps stand in `mcp/README.md`.
 
-The current position stands plain. 41 spells stand at Cast. Qualification stands at 0 of 12 for the Communion writing. Qualification stands unbegun for every other writing. Two spells stand authorized: Mark of Blood and Blood Tap. Authorization lives in the MCP list and in the operator's hand, and nowhere else.
+The current position stands plain. 49 spells stand at Cast. Qualification stands at 0 of 12 for the Communion writing. Qualification stands unbegun for every other writing. Two spells stand authorized: Mark of Blood and Blood Tap. Authorization lives in the MCP list and in the operator's hand, and nowhere else.
 
 ---
 
@@ -393,34 +393,52 @@ On 2026-12-25 the court adopted SOL's Communion proposal and inscribed sixteen m
 
 **Xahau — the Communion expansion**
 
-### Blood Hookscan
-- Repo: https://github.com/blood-grimoire/blood-hookscan
-- What it would do: Inspect the Hooks installed on an account and return them in a normalized shape.
+All eight Xahau spells of the Communion expansion cast in Batch D on 2026-12-25, on the Xahau protocol profile of the shared blood-xrpl package. The Batch D record stands at `strategy/BATCH-D-RECORD-2026-12-25.md`. The Ledger writing stands complete: 28 of 28 cast, zero proposed.
 
-### Blood Imprint
-- Repo: https://github.com/blood-grimoire/blood-imprint
-- What it would do: Compare HookHash values against expected values and report where they match and where they differ.
+### Blood Hookscan — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-hookscan](https://github.com/blood-grimoire/blood-hookscan)
+- **Stance:** Open — Local — **Capabilities:** `std.sys.Fs` (one named input file) and `std.sys.Stdio`. The shared blood-xrpl package is consumed as a path dependency and declares caps `[]`. No network capability is declared: the Blood side reads recorded responses, and the cross-check performs the live reads.
+- **What it does:** inspects the Hooks installed on a Xahau account and returns them in a normalized shape with provenance. Scan mode reads recorded account_objects responses. Decode mode reads SetHook blobs under the Xahau profile of the shared package — no embedded codec stands in the chapter. A blob the named profile refuses earns `refused`. **The spell never signs. The spell never submits.**
+- **Receipts:** `blood check` ok, lint 0 findings, tests 5/5. The headline proof: cross-check AGREE 23 of 23 across the fixture corpus, the xahau-py decode comparison, and live captures. Four refusal cases stand in the cross-check beside the XRPL-profile refusal unit test. Chapter commit `13a9dcc`.
 
-### Blood Memory
-- Repo: https://github.com/blood-grimoire/blood-memory
-- What it would do: Inspect Hook state entries and return their keys and values in a normalized shape.
+### Blood Imprint — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-imprint](https://github.com/blood-grimoire/blood-imprint)
+- **Stance:** Open — Local — **Capabilities:** `std.sys.Fs` (the two named input files) and `std.sys.Stdio`. The package carries no dependencies. Enforced: each input file is refused above 1,048,576 bytes, and the hash comparison is exact and case-sensitive.
+- **What it does:** compares HookHash values in Blood Hookscan's output against expected values and reports where they match and where they differ. A malformed expectation line names its line. A malformed scan line refuses the run. **The spell never signs. The spell never submits.**
+- **Receipts:** `blood check` ok, lint 0 findings, tests 6/6. The headline proof: the live proof over live Hookscan output — six court accounts read live, rendered by the cast Hookscan binary, judged MATCH 6 of 6 against the logged expectations. Cross-check AGREE 7 of 7, the differ path proven in all directions. Chapter commit `89cd63a`.
 
-### Blood Emission
-- Repo: https://github.com/blood-grimoire/blood-emission
-- What it would do: Inspect the transactions a Hook emitted and return their facts in a stable shape.
+### Blood Memory — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-memory](https://github.com/blood-grimoire/blood-memory)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; plus an Fs read of the policy file, the Clock, and Stdio. Enforced: the Gate judgement runs before the request is built, the parsed policy becomes the `ClientFetchConfig`, and the response limit binds at the wire.
+- **What it does:** inspects one Hook state entry through the ledger_entry hook-state form proven live in Hookcraft — the Pulse read-back of log 0008, generalized without new surface — and returns its key and value in a normalized shape with provenance. One entry per run. The account meets the Census shape check and the namespace and key each meet a 64-hex shape check before the wire. **The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 3/3. The headline proof: the cross-check's live read-backs of the Pulse entries PRICE, LTIME, and UPDN agree key for key with the recorded captures. Cross-check AGREE 7 of 7. Three shape refusals stand counted, zero reaching the server. Chapter commit `9db84be`.
 
-### Blood Reward
-- Repo: https://github.com/blood-grimoire/blood-reward
-- What it would do: Evaluate Balance Reward eligibility from ledger facts. The spell reports; it never claims.
+### Blood Emission — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-emission](https://github.com/blood-grimoire/blood-emission)
+- **Stance:** Open — Local — **Capabilities:** `std.sys.Fs` (the one named input file) and `std.sys.Stdio`. The package carries no dependencies. Enforced: the input file is refused above 1,048,576 bytes before decoding, and every emitted transaction passes the SH-16 shape judgement — EmitDetails present, TxnSignature absent — before it renders.
+- **What it does:** inspects the transactions a Hook emitted and returns their facts in a stable shape, decoded from transaction metadata — the EmittedTxn ledger entry type and the EmitDetails field family — under the Xahau profile's field shapes. The scope is the EmittedTxn and metadata path only; full pseudo-type decode stands open as question Q5 for SOL. **The spell never signs. The spell never submits.**
+- **Receipts:** `blood check` ok, lint 0 findings, tests 3/3. The headline proof: real emitted transactions found in the ledger, no constructed fixtures — Transfusion's split emitted two Payments, the cookbook tithe emitted one. Cross-check AGREE 18 of 18, live reads included. Chapter commit `f477139`.
 
-### Blood Sentinel
-- Repo: https://github.com/blood-grimoire/blood-sentinel
-- What it would do: Evaluate expected Hook observation windows: when a Hook should have fired, and whether the ledger shows that it did.
+### Blood Reward — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-reward](https://github.com/blood-grimoire/blood-reward)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; plus an Fs read of the policy file, the Clock, and Stdio. Enforced: the Gate judgement runs before the request is built, the parsed policy becomes the `ClientFetchConfig`, and the response limit binds at the wire.
+- **What it does:** evaluates Balance Reward eligibility from ledger facts: one account_info read, the AccountRoot reward fields — RewardAccumulator, RewardLgrFirst, RewardLgrLast, RewardTime — reported as found, and the verdict the facts earn. No ClaimReward construction path exists in the spell; the claim build waits for a separate signing ruling that does not exist. **The spell reports; it never claims. The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 3/3. The headline proof: the cross-check read the court's four accounts live — Pulse, Ribcage, Transfusion, Bloodbank — and all four verdicts stand **not_opted_in, as found**. None was manufactured. Cross-check AGREE 8 of 8. Chapter commit `f8d2e9a`.
 
-### Blood Forge
-- Repo: https://github.com/blood-grimoire/blood-forge
-- What it would do: Request Hook validation from an authorized node and report the verdict. The spell asks; it never installs.
+### Blood Sentinel — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-sentinel](https://github.com/blood-grimoire/blood-sentinel)
+- **Stance:** Open — Local — **Capabilities:** `std.sys.Fs` (the named input files, at most 16 evidence files per run) and `std.sys.Stdio`. The package carries no dependencies. Enforced: each input file is refused above 1,048,576 bytes, and the verdict rules are mechanical.
+- **What it does:** evaluates expected Hook observation windows — when a Hook should have fired, and whether the ledger shows that it did — by composing Blood Hookscan and Blood Emission outputs with HookExecution facts from transaction metadata. FIRED requires an in-window HookExecution fact. SILENT requires bracketing executions over a proven installation. Everything else renders **UNPROVEN**: a window whose evidence is incomplete never renders FIRED or SILENT. **The spell never signs. The spell never submits.**
+- **Receipts:** `blood check` ok, lint 0 findings, tests 6/6. The headline proof: the live evidence rebuilt through the cast Hookscan and Emission binaries — ribcage-killswitch FIRED, s4-quiet-ledger SILENT, pulse-unobserved UNPROVEN, transfusion-split FIRED with emissions=2. Cross-check AGREE 6 of 6. Chapter commit `10032c8`.
 
-### Blood Lineage
-- Repo: https://github.com/blood-grimoire/blood-lineage
-- What it would do: Trace Hook installation and replacement history on an account from ledger records, in order.
+### Blood Forge — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-forge](https://github.com/blood-grimoire/blood-forge)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; plus this spell's own Fs reads of the policy and template files, and Stdio. Enforced: the operation must stand in the registered table — exactly one operation, `hook_validate` — before any other step; the Gate judgement runs before the body is built, and a DENY ends the run with no wire contact.
+- **What it does:** requests Hook validation from an authorized node and reports the verdict, standing on the corrected Blood Petition chain — the structural parser of BG-01-A, the registered operation table, the envelope built from the parsed tree — with the code value also facing the local pipeline checks from Hookcraft S2: hex form, the 65,535-byte cap, the wasm magic. **The spell asks; it never installs. The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 18/18. The headline proof: the cross-check's live posts to the Xahau testnet node reproduce the recorded verdict field for field — valid=true, instruction_count_hook 54835 — and earn valid=false for a truncated module. Twelve refusals stand on Forge's own chain, zero reaching the server. Cross-check AGREE 23 of 23. Chapter commit `f66e5a6`.
+
+### Blood Lineage — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-lineage](https://github.com/blood-grimoire/blood-lineage)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; plus an Fs read of the policy file, the Clock, and Stdio. Enforced: the Gate judgement runs before the first request is built, the parsed policy becomes the `ClientFetchConfig`, the walk stops at the compiled-in page cap of 10, and the per-page response limit binds at the wire.
+- **What it does:** traces Hook installation and replacement history on an account from ledger records, in order: the Chronicle account_tx pattern extended to a full marker walk under the declared page cap, filtered to SetHook transactions, ordered ascending by ledger. The node's retention window — its complete_ledgers range — stands named in the chapter as a live constraint: history older than the floor is not there to read. **The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 3/3. The headline proof: the live walk of the Ribcage account surfaces both installs from Hookcraft log 0007 in order, at ledgers 15237857 and 15237869; against the Mock's ever-marked page the walk stops at exactly the declared cap of 10 pages and reports truncated=true. Cross-check AGREE 6 of 6. Chapter commit `d0efe93`.

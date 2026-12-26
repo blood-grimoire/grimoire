@@ -32,7 +32,7 @@ Each spell stays useful on its own. A developer needs no SanguineOS install and 
 - **Qualified** — approved for a specific environment and use case.
 - **Sealed** — execution prohibited pending correction or requalification.
 
-Current position, stated honestly: 41 spells stand at Cast. The court cross-checks each spell against an independent Python implementation. The same author wrote both sides. That evidence supports Cast. Verified requires a second pair of eyes — a reviewer who did not write the spell. No spell stands at Verified today. No spell stands at Qualified. Production use requires Qualified, and Qualified requires evidence the court does not yet hold.
+Current position, stated honestly: 49 spells stand at Cast. The court cross-checks each spell against an independent Python implementation. The same author wrote both sides. That evidence supports Cast. Verified requires a second pair of eyes — a reviewer who did not write the spell. No spell stands at Verified today. No spell stands at Qualified. Production use requires Qualified, and Qualified requires evidence the court does not yet hold.
 
 ## The law, amended
 

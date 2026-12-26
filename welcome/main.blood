@@ -17,7 +17,7 @@ pub fn greeting() -> str {
     out.push("A book of capability-jailed tools, written in Blood, for agent work\n")
     out.push("on XRPL and Xahau. Ledger capability without unrestricted authority.\n")
     out.push("\n")
-    out.push("The book holds 65 spells: 41 cast, 24 proposed.\n")
+    out.push("The book holds 65 spells: 49 cast, 16 proposed.\n")
     out.push("Cast is not qualified. The receipts stand in COVERAGE.md.\n")
     out.push("\n")
     out.push("Start here:\n")
@@ -48,7 +48,7 @@ test "the greeting is the greeting" {
     expected.push("A book of capability-jailed tools, written in Blood, for agent work\n")
     expected.push("on XRPL and Xahau. Ledger capability without unrestricted authority.\n")
     expected.push("\n")
-    expected.push("The book holds 65 spells: 41 cast, 24 proposed.\n")
+    expected.push("The book holds 65 spells: 49 cast, 16 proposed.\n")
     expected.push("Cast is not qualified. The receipts stand in COVERAGE.md.\n")
     expected.push("\n")
     expected.push("Start here:\n")
@@ -66,5 +66,5 @@ test "the greeting is the greeting" {
 test "the greeting names the law" {
     assert greeting().contains("Agents bound by Blood.")
     assert greeting().contains("Cast is not qualified.")
-    assert greeting().contains("65 spells: 41 cast, 24 proposed.")
+    assert greeting().contains("65 spells: 49 cast, 16 proposed.")
 }
