@@ -1,5 +1,10 @@
-structure:
-  readme:
-    file: README.md
-  summary:
-    file: SUMMARY.md
+site:
+  title: Blood Grimoire
+  structure:
+    - type: space
+      key: space-grimoire
+      title: Blood Grimoire
+      path: blood-grimoire
+      default: true
+      content:
+        directory: ./
