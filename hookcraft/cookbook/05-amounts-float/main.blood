@@ -11,7 +11,14 @@
 /// The hook reads the Amount field into a 48-byte buffer.
 /// A native amount returns 8. An issued amount returns 48.
 /// The float_sto_set function parses the serialized amount
-/// into an XFL value. The float_set function builds the limit
+/// into an XFL value. Corrected 2026-12-26 under HC-09:
+/// float_sto_set expects the serialized amount WITH its
+/// field header byte in front (proven live by the Bridle
+/// chapter and the float probe). The sfAmount header is
+/// 0x61 (type 6, code 1). The original chapter passed the
+/// raw otxn_field buffer; that form misparses one byte in
+/// on the live node. This chapter now builds the headed
+/// form, as Bridle does. The float_set function builds the limit
 /// as an XFL value. The float_compare function compares the
 /// two XFL values under a comparison mode.
 /// The mode values are bit flags: 1 equal, 2 less than,
@@ -68,8 +75,19 @@ pub fn hook(reserved: u32) -> i64 needs { HookApi } {
     }
 
     // Parse the serialized amount into an XFL value.
+    // Corrected 2026-12-26 under HC-09: float_sto_set
+    // expects the field header byte in front of the amount.
+    // The sfAmount header is 0x61 (type 6, code 1). Build
+    // the headed form: header, then the 48 amount bytes.
+    let amt49 = [0u8; 49]
+    amt49[0] = 97u8
+    let hi: u64 = 0
+    while hi < 48 {
+        amt49[1 + hi] = amt[hi]
+        hi = hi + 1
+    }
     // A negative return means the parse failed.
-    let value = HookApi.float_sto_set(amt)
+    let value = HookApi.float_sto_set(amt49)
     if value < 0 {
         // "bad amount", code 5.
         HookApi.rollback([98u8, 97u8, 100u8, 32u8, 97u8, 109u8, 111u8, 117u8, 110u8, 116u8], 5)

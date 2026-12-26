@@ -4,7 +4,7 @@ Family: `hook_account` and `util_keylet`. Proof level: validated and stub-checke
 
 ## What the family does
 
-The `hook_account` function writes the 20-byte account ID of the account that carries the Hook. A keylet is the ledger index of an object. A keylet is 34 bytes. The first 2 bytes hold the entry type. The last 32 bytes hold the index hash. The `util_keylet` function builds a keylet from a type code and the object fields. The type code for an account root is 97, hex 0x0061. The function returns 34 on success.
+The `hook_account` function writes the 20-byte account ID of the account that carries the Hook. A keylet is the ledger index of an object. A keylet is 34 bytes. The first 2 bytes hold the entry type. The last 32 bytes hold the index hash. The `util_keylet` function builds a keylet from a type code and the object fields. The type argument for an account root is 3. The function returns 34 on success. The serialized keylet opens with the entry-type bytes 0x00 and 0x61; that prefix stands as this chapter always stated it. Corrected 2026-12-26 under HC-09: the original text named 97 as the type code; 97 (0x61) is the second prefix byte, not the API enum.
 
 ## The pattern
 
@@ -26,3 +26,7 @@ A Node check with stub imports passes 4 cases of 4. The cases cover a correct ke
 ## Limits
 
 The chapter builds one keylet type only. Other types take other field sets. A payment keylet takes two account IDs. A Hook state keylet takes an account, a namespace, and a key. Chapter 4 reads state through the node API instead. The chapter checks 2 of the 34 keylet bytes. The check proves the type stamp, not the hash.
+
+## Correction — 2026-12-26 (HC-09)
+
+Corrected 2026-12-26 under HC-09: `main.blood` passed keylet type 97 to `util_keylet`. The account type argument is 3; the node answers a type-97 call with INVALID_ARGUMENT, error -7 (Vigil chapter, live). The constant `KEYLET_ACCOUNT` now holds 3. The prefix check in the example still tests the serialized bytes 0x00 and 0x61, which were and remain correct. The module was rebuilt through the pipeline: 1,550 bytes, validator `valid: true`. The stub check records `util_keylet(type=3)` and passes 4 cases of 4. The original module facts above describe the pre-correction build. A related field-id pairing is recorded here so this chapter cannot be misread: sfBalance is 393218, (6 << 16) | 2; the value 393219 is sfLimitAmount, (6 << 16) | 3 (Vigil chapter, blood-xrpl definitions table keys 1538/1539). A search on 2026-12-26 found no occurrence of 393219 in this chapter's examples; the wrong value lived in the first Vigil build, and the Vigil chapter already carries its correction.

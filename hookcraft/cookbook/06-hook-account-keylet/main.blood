@@ -9,8 +9,15 @@
 /// - A passed check accepts.
 /// A keylet is 34 bytes. The first two bytes hold the ledger
 /// entry type. The last 32 bytes hold the ledger index hash.
-/// The account keylet type value is 0x0061. The two bytes are
-/// therefore 0x00 and 0x61.
+/// The serialized account keylet opens with the entry-type
+/// bytes 0x00 and 0x61. Corrected 2026-12-26 under HC-09:
+/// the util_keylet TYPE ARGUMENT for an account root is 3,
+/// not 97. The number 97 (0x61) is the second byte of the
+/// serialized keylet prefix, not the API enum. The node
+/// answers a type-97 call with INVALID_ARGUMENT (-7),
+/// proven live by the Vigil chapter. The prefix check
+/// below still tests the serialized bytes 0x00 and 0x61,
+/// which stand correct.
 /// The util_keylet function takes three input buffers.
 /// The account keylet uses only the first buffer.
 /// The C API passes zero-length buffers for the other two.
@@ -33,8 +40,10 @@ extern service HookApi {
     fn util_keylet(mut out: [u8], keylet_type: u32, a: [u8], b: [u8], c: [u8]) -> i64 = "util_keylet"
 }
 
-/// The account keylet type: ltACCOUNT_ROOT, value 0x0061.
-priv const KEYLET_ACCOUNT: u32 = 97
+/// The util_keylet type argument for an account root: 3.
+/// Corrected 2026-12-26 under HC-09: this constant held
+/// 97, the serialized prefix byte, not the API enum.
+priv const KEYLET_ACCOUNT: u32 = 3
 
 /// The Hook entry point.
 @export("hook")

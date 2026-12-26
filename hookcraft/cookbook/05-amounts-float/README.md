@@ -8,7 +8,7 @@ An issued amount on this ledger is a 48-byte field. The first 8 bytes hold the v
 
 ## The pattern
 
-The Hook sorts payments by the amount length. A native amount is 8 bytes and accepts with the message "native ok". An issued amount is 48 bytes and faces the float rule. The Hook converts the amount with `float_sto_set`. A value under 1 unit rolls back with the message "under one unit" and code 6. A value above 500 units rolls back with the message "over the iou limit" and code 7. The limit comes from `float_set` with exponent 0 and mantissa 500. The function normalizes the pair to the value 500. Any other amount length rolls back with the message "bad amount" and code 5.
+The Hook sorts payments by the amount length. A native amount is 8 bytes and accepts with the message "native ok". An issued amount is 48 bytes and faces the float rule. The Hook converts the amount with `float_sto_set` on the headed form: the field header byte 0x61 (sfAmount, type 6, code 1) in front of the 48 amount bytes, 49 bytes in all. Corrected 2026-12-26 under HC-09: the original example passed the raw 48-byte buffer; the Bridle live probe proved that form misparses on the live node. A value under 1 unit rolls back with the message "under one unit" and code 6. A value above 500 units rolls back with the message "over the iou limit" and code 7. The limit comes from `float_set` with exponent 0 and mantissa 500. The function normalizes the pair to the value 500. Any other amount length rolls back with the message "bad amount" and code 5.
 
 ## Module facts
 
@@ -26,3 +26,7 @@ A Node check with stub imports passes 7 cases of 7. The stub implements the docu
 ## Limits
 
 The rule reads the value only. The rule ignores the currency code and the issuer. A real rule must check both fields before it trusts a value. The chapter skips that check to isolate the float family. The source does not say otherwise, so this page says it plainly. Negative amounts never occur in a payment amount field. The chapter does not handle a negative XFL value.
+
+## Correction — 2026-12-26 (HC-09)
+
+Corrected 2026-12-26 under HC-09: the `float_sto_set` example in `main.blood` passed the raw `otxn_field` buffer. `float_sto_set` expects the serialized amount with its field header byte in front (Bridle chapter, live probe: the same 26-unit amount converts to mantissa 1708165365864857 without the header and exactly 2600000000000000 with it). The example now builds the headed form — header byte 0x61 for sfAmount, then the 48 amount bytes — as Bridle does. The module was rebuilt through the pipeline: 1,785 bytes, validator `valid: true`. The stub check models the headed form and passes 7 cases of 7. The original module facts above describe the pre-correction build.
