@@ -2,6 +2,44 @@
 
 The court records public Blood work by other builders. Each entry states the claim and the scope of the claim. The court files sightings only. A sighting is not an endorsement and not a partnership.
 
+## 2026-12-25 — Blood Oath: an authentication library in Blood, and a name the court shares
+
+- Source: an X post by @baronunread, 2026-12-25. Full notes sit in `research/blood-oath-baronunread-2026-12-25.md`. The lane read the repo README, the proofs README, and the docs speed page firsthand.
+- Repo: `baronunread/blood-oath`. License: MIT. Created 2026-12-24. Stars at filing time: 21. Release 0.1.0. The install pin is Blood 0.0.23, the court pin exactly.
+- The work: accounts and sign-in for Blood apps, in the spirit of Better Auth. Email and password with confirmation, GitHub sign-in, sessions, two-factor, passkeys, organizations, API keys, device login, SQLite and PostgreSQL, and an Effect browser client. The repo record lists more as working than the launch post named.
+- The design speaks the court language without contact: a folder table prints the reach of each package, and the core rules package holds the clock and random numbers only.
+- The proof claim stands as the author claim: the sign-in rules stand as small models, and `pkg/verify` tries every order of steps for a breaking order. Each model carries a switch that removes its rule, and the tests require both answers, proved with the rule and broken without it. The project states the scope itself: models of the design, not the finished code, at two or three requests at a time. The demo site at blood-oath.dev runs the checker in the browser.
+- The speed claim stands as the author claim, with the method in the open: a session check at about 18 times Better Auth on SQLite and about 7 times on PostgreSQL, medians over twelve rented servers. The speed page narrows its own headline: a hand-written plain Node check reached about half the Blood Oath rate, and the rest of the gap is the work a bigger library does. The runs stand on Blood 0.0.22, one patch behind the install pin.
+- The warning stands in both sources: not for real users. Blood is pre-alpha, and its cryptography and TLS stand unaudited. The library stands unaudited too.
+- The docs stand at `oath.bloodpkgs.org`. The root domain is a community service that gives free subdomains to Blood projects by pull request. The ecosystem has a shared naming layer at day three.
+- The name collision stands on the record. The court holds a cast spell named Blood Oath: payload binding, Batch C, cast 2026-12-25. The library shares no author, code, or purpose with the spell. A third bearer exists: `komplexkonjugat/blood-oath`, a contract proof project that the library README itself points to. The note records the collision and proposes no action beyond the record.
+- The court has not run the library. No trial and no adoption stands ordered. Either one needs the word from Mike.
+- Relation to the court: none. The court made no contact.
+
+## 2026-12-25 — bloodyframes: videos from code
+
+- Source: an X post by @TunaCookie_, 2026-12-25. Full notes sit in `research/bloodyframes-2026-12-25.md`. The lane read the repo README firsthand.
+- Repo: `tuancookiez-hub/bloodyframes`. License: MIT. Created 2026-12-23. Stars at filing time: 27. Version 0.1.0. The install pin is Blood 0.0.23, the court pin exactly.
+- The work: a scene is a Blood file with two functions, one that states the size and length and one that returns the picture of a frame as SVG. The engine draws every frame, adds the sound, and FFmpeg encodes the film. Captions, footage, shaders, Lottie, and 3D stand in the feature list.
+- The frame rule is the design: a frame depends only on its frame number, so frames draw in parallel and out of order, and the same scene gives the same film on every run. A scene file is a receipt a reader can re-run.
+- The renderer is the project own, in Blood, at about three quarters of the code. C holds the graphics card calls and the FFmpeg start. On an NVIDIA card the frames stay on the card through the encode. Other cards draw through Vulkan, untested on AMD and Intel so far.
+- The speed claim stands as the author claim, with the method in the open: a 28-second film at 1080 by 1920 took 4.3 seconds of processor time with a card, against 7.4 for fframes and 143 for HyperFrames, medians on one PC with each program held to a quarter of the processor. The README narrows the claim itself: the comparison compares designs, not languages, and the card code is C.
+- The limits stand in the open: version 0.1.0 on a pre-alpha language, Windows first, Linux little tested, and a runaway scene bound at 10 seconds or 2 GB.
+- The court interest is campaign material. Spell spotlights and animated diagrams come out of ffmpeg and PIL by hand today. A scene in Blood is code: reviewable, diffable, and re-runnable. The friction stands named too: the project is Windows first with an NVIDIA-tested graphics path, and the court stack is a Linux VM with no graphics card.
+- The court has not run the program. No trial stands ordered. A trial needs the word from Mike.
+- Relation to the court: none. The court made no contact.
+
+## 2026-12-25 — XRPL canonical ordering and the launch snipers
+
+- Source: an X post by @NeilMoonstrong, 2026-12-23, with an explainer graphic. Full notes sit in `research/xrpl-ordering-launch-snipers-2026-12-25.md`. The lane read the graphic firsthand. The court has not opened the two cited GitHub discussions firsthand in this pass, and the note says so.
+- The protocol fact: the XRP Ledger orders transactions inside one ledger by a deterministic formula over the account ID. Arrival time and fee play no part. Accounts that share a long address prefix sort near each other in every ledger, by design.
+- The poster claims stand as his claims: sniper wallets sharing the first 10 to 11 characters with creator wallets, funded seconds before a launch and buying at the floor in the launch ledger. 73 of 100 launches hit. About 96,000 XRP extracted across 7 recurring funder wallets. The poster cites XRPLF/XRPL-Standards Discussions 670 and 679, under the Canonical Transaction Ordering amendment proposal, as the documentation.
+- The poster inference stands labeled as inference: the match depth of 53 to 62 bits passes the reach of grinding, at about 40 bits per trillion wallets, so the poster argues foreknowledge of the creator addresses.
+- The lane analysis stands in the notes as ours. The exploit is position, not latency, and Blood-class compute speed does not unlock it. Speed holds a real edge in the neighboring game, post-close arbitrage evaluation, bounded by propagation and node quality. The defensive shape fits the court registry work: the sniper pattern stands visible in public launch data, and a detector can flag the pattern in the open, in the TrustLink and Scam Hunter pattern.
+- The protocol response under discussion stands in the notes: the ReservedTxns proposal by David Schwartz, from June 2026 reporting, with reserved slots, a fee floor at twice the standard fee, and a late release that compresses the visibility window.
+- The court ran no bot, ground no address, and traded nothing for this record.
+- Relation to the court: none. The court made no contact.
+
 ## 2026-12-25 — sTLA+: the TLA+ tools, ported to Blood
 
 - Source: a link from Mike, 2026-12-25. Full notes sit in `research/stlaplus-2026-12-25.md`.
