@@ -2,6 +2,20 @@
 
 The court records public Blood work by other builders. Each entry states the claim and the scope of the claim. The court files sightings only. A sighting is not an endorsement and not a partnership.
 
+## 2026-12-25 — Bloodshot: the official film studio in Blood
+
+- Source: a filing from Mike, 2026-12-25, in his words "official drops! we need this". The main chat evaluated and verified the project. Full notes sit in `research/bloodshot-2026-12-25.md`. The lane verified the repo record through the GitHub API.
+- Repo: `anomalyco/bloodshot`. Anomaly is the org behind the Blood language itself, so the project is an official Anomaly project. A record correction stands here: an earlier BoB watch listed Bloodshot as an unverified sighting, and the record now stands verified.
+- License: MIT. Created 2026-12-25. Stars: 709 at the main chat evaluation time, and 711 at the lane read at 20:49 PT the same day. The project targets Blood 0.0.23, the court pin exactly.
+- The work: a code-first film studio in one Blood codebase. 3D modeling, path tracing, simulation, 2D motion graphics, compositing, editing, and sound mixing stand in the one codebase. A film compiles to a single native binary of about 5 MB. Every frame renders independently, and the output is deterministic.
+- The tooling stands built for agents: a `--pick` flag for pixel inspection, a catalog API search, measure and qa checks, and a `--set` flag that tweaks a parameter without a recompile. The repo ships its own agent skill and a first-film guide.
+- The receipts: release v0.1.1 stands published on creation day, with a Linux x64 build and a macOS arm64 build. Each build carries a checksum file and a signature file. The builds stand signed, with checksums.
+- The warning stands in the project docs in the open: the version line is 0.1.x, and no backward compatibility stands promised before 1.0. The ecosystem early-days warning comes from the language authors themselves this time.
+- The court interest is the campaign. The court films stand hand-built today, in the Kit 2 and Kit 3 runs, and the Autopsy launch film was hand-rolled Blood. Upstream just shipped the studio. Deterministic frames plus agent tooling is the court shape of tool.
+- The state on the court VM stands in the notes, on the main chat record: the release binary stands downloaded with its SHA-256 verified against the published checksum, and the standalone CLI does not run on this VM over FFmpeg sonames. The Santa Box is its natural home.
+- The court has not run the program. No trial and no adoption stands ordered. Either one needs the word from Mike.
+- Relation to the court: Anomaly authors the Blood language, and the court builds on the language. No partnership and no endorsement stand in either direction. The court made no contact.
+
 ## 2026-12-25 — Autopsy: agent-native search in Blood
 
 - Source: a filing from Mike, 2026-12-25, evaluated in the main chat. Full notes sit in `research/autopsy-2026-12-25.md`. The lane verified the repo record through the GitHub API.
