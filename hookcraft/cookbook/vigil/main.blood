@@ -1,0 +1,477 @@
+/// Backlog build 10: the Heartbeat Vault, working name
+/// the Vigil.
+///
+/// The rule set is a dead-man switch on one claim door.
+/// The owner proves life with a heartbeat knock. While the
+/// heartbeat stands fresh, the beneficiary cannot claim.
+/// When the heartbeat goes stale, the beneficiary claims
+/// the vault balance above a kept reserve.
+/// - A transaction that is not a Payment accepts at once.
+/// - A Payment that names another account as destination
+///   accepts. The Hook guards two incoming doors only. An
+///   outgoing payment accepts untouched. The owner spends
+///   freely at any time. The chapter states the shape in
+///   the open: the switch guards the claim door, not the
+///   owner. A vault that must also cage the owner composes
+///   this Hook with the Ribcage or the Dual on the same
+///   account.
+/// - A Payment from the vault account itself accepts.
+/// - The heartbeat door: an incoming Payment with
+///   DestinationTag 11 is a heartbeat knock. The sender
+///   must be the OWNER account. OWNER holds the owner
+///   account ID, 20 bytes. A missing or short OWNER means
+///   no heartbeat can ever land. A tag-11 payment from any
+///   other sender rolls back with "not the owner" and
+///   code 4. A heartbeat writes the HTIM state entry. The
+///   value is the ledger time of the knock, 8 bytes, plain
+///   big-endian. A failed state write rolls back with
+///   "state failed" and code 8. A failed clock read rolls
+///   back with "no ledger time" and code 9. The heartbeat
+///   accepts with "heartbeat". The knock amount and form
+///   are free. The heartbeat is the signed knock.
+/// - The claim door: an incoming Payment with
+///   DestinationTag 12 is a claim knock. The sender must
+///   be the BENF account. BENF holds the beneficiary
+///   account ID, 20 bytes. A missing or short BENF means
+///   no claim can ever stand. A tag-12 payment from any
+///   other sender rolls back with "not the beneficiary"
+///   and code 2.
+/// - A claim with no HTIM entry rolls back with "no
+///   heartbeat" and code 3. The switch starts unproven:
+///   until the owner knocks once, no claim stands. An
+///   installer who wants the claim live from the start
+///   knocks a heartbeat at setup. The chapter states the
+///   choice in the open.
+/// - A claim while the heartbeat stands fresh rolls back
+///   with "heartbeat fresh" and code 1. The age is the
+///   ledger time minus HTIM, by subtraction. EXP holds
+///   the expiry in seconds, plain big-endian. A missing
+///   or short EXP falls back to 86400, one day. An EXP of
+///   0 reads as the fallback. A heartbeat from a later
+///   ledger time than the claim reads as fresh.
+/// - A claim after expiry reads the vault balance through
+///   the slot API. The Hook builds the account keylet for
+///   its own account, slots the account root, subfields to
+///   sfBalance, and reads the serialized amount. Any
+///   failed step rolls back with "balance read failed"
+///   and code 10. The balance is the balance as it stands
+///   before the claim knock lands. The knock amount does
+///   not join the claim. The chapter states the shape in
+///   the open.
+/// - The claim pays the balance minus KEEP. KEEP holds
+///   the kept reserve in drops, plain big-endian. A
+///   missing or short KEEP falls back to 2000000 drops,
+///   2 XAH. A KEEP of 0 stands as set. The network reserve
+///   then guards the floor, and a claim that would break
+///   the reserve fails at emission. A balance at or below
+///   KEEP rolls back with "nothing to claim" and code 5.
+/// - The claim leaves by emission to the beneficiary. The
+///   emission fee comes out of the kept reserve. A failed
+///   emission step rolls the claim back with "claim
+///   failed" and code 6. The claim is the purpose of the
+///   knock, and a partial performance is a broken promise.
+///   A successful claim accepts with "claimed".
+/// - The claim does not clear HTIM. A second claim after
+///   a successful claim finds the kept reserve and rolls
+///   back with "nothing to claim", until new money arrives
+///   and the heartbeat stays stale. The chapter states
+///   the shape in the open.
+/// - An incoming Payment with no mark, or another tag,
+///   accepts as ordinary money. The vault takes funding
+///   from anyone.
+namespace vigil
+
+/// The Hook API functions this module needs, declared by exact C symbol.
+/// The `_g` return type is i32. Every other function returns i64.
+extern service HookApi {
+    fn g(id: u32, maxiter: u32) -> i32 = "_g"
+    fn accept(msg: [u8], error_code: i64) -> i64 = "accept"
+    fn rollback(msg: [u8], error_code: i64) -> i64 = "rollback"
+    fn otxn_type() -> i64 = "otxn_type"
+    fn otxn_field(mut buf: [u8], field_id: u32) -> i64 = "otxn_field"
+    fn hook_account(mut buf: [u8]) -> i64 = "hook_account"
+    fn hook_param(mut buf: [u8], name: [u8]) -> i64 = "hook_param"
+    fn read_state(mut buf: [u8], key: [u8]) -> i64 = "state"
+    fn state_set(data: [u8], key: [u8]) -> i64 = "state_set"
+    fn ledger_last_time() -> i64 = "ledger_last_time"
+    fn ledger_seq() -> i64 = "ledger_seq"
+    fn util_keylet(mut out: [u8], keylet_type: u32, a: [u8], b_ptr: u32, b_len: u32, c_ptr: u32, c_len: u32) -> i64 = "util_keylet"
+    fn slot_set(keylet: [u8], slot_no: u32) -> i64 = "slot_set"
+    fn slot_subfield(parent_slot: u32, field_id: u32, new_slot: u32) -> i64 = "slot_subfield"
+    fn slot_read(mut out: [u8], slot_no: u32) -> i64 = "slot"
+    fn etxn_reserve(count: u32) -> i64 = "etxn_reserve"
+    fn etxn_details(mut buf: [u8]) -> i64 = "etxn_details"
+    fn etxn_fee_base(buf: [u8]) -> i64 = "etxn_fee_base"
+    fn emit(mut hash_out: [u8], txn: [u8]) -> i64 = "emit"
+}
+
+/// sfAccount: type code 8, field code 1, packed as (8 << 16) | 1.
+priv const SF_ACCOUNT: u32 = 524289
+/// sfDestination: type code 8, field code 3, packed as (8 << 16) | 3.
+priv const SF_DESTINATION: u32 = 524291
+/// sfDestinationTag: type code 2, field code 14, packed as (2 << 16) | 14.
+priv const SF_DEST_TAG: u32 = 131086
+/// sfBalance: type code 6, field code 3, packed as (6 << 16) | 3.
+priv const SF_BALANCE: u32 = 393218
+/// ttPAYMENT.
+priv const TT_PAYMENT: i64 = 0
+/// The heartbeat mark: DestinationTag 11.
+priv const HEARTBEAT_TAG: u32 = 11
+/// The claim mark: DestinationTag 12.
+priv const CLAIM_TAG: u32 = 12
+/// The account keylet type: ltACCOUNT_ROOT, value 0x0061.
+priv const KEYLET_ACCOUNT: u32 = 3
+/// The EXP fallback: 86400 seconds, one day.
+priv const DEFAULT_EXP: u64 = 86400
+/// The KEEP fallback: 2000000 drops, 2 XAH.
+priv const DEFAULT_KEEP: u64 = 2000000
+
+/// The Hook entry point.
+@export("hook")
+pub fn hook(reserved: u32) -> i64 needs { HookApi } {
+    HookApi.g(1, 1)
+
+    // Scope. A transaction that is not a Payment accepts at once.
+    if HookApi.otxn_type() != TT_PAYMENT {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // Arrival. The Hook guards payments that name the hook
+    // account as destination. Any other payment accepts. The
+    // check proceeds only on a positive match.
+    let dest = [0u8; 20]
+    let mine = [0u8; 20]
+    let dest_len = HookApi.otxn_field(mut dest, SF_DESTINATION)
+    let mine_len = HookApi.hook_account(mut mine)
+    let arrived = false
+    if dest_len == 20 && mine_len == 20 {
+        arrived = true
+        let i: u64 = 0
+        while i < 20 {
+            if dest[i] != mine[i] { arrived = false }
+            i = i + 1
+        }
+    }
+    if !arrived {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // The sender. The Account field names the knocker. The
+    // read must return 20 bytes. A failed read rolls the
+    // payment back. Both doors rule on the sender, and a
+    // door that cannot name its knocker fails closed.
+    let sender = [0u8; 20]
+    let slen = HookApi.otxn_field(mut sender, SF_ACCOUNT)
+    if slen != 20 {
+        HookApi.rollback([97u8, 99u8, 99u8, 111u8, 117u8, 110u8, 116u8, 32u8, 114u8, 101u8, 97u8, 100u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 7)
+        return 0
+    }
+
+    // The vault does not knock on its own doors. A payment
+    // from the vault account to the vault account accepts.
+    let own = true
+    let q: u64 = 0
+    while q < 20 {
+        if sender[q] != mine[q] { own = false }
+        q = q + 1
+    }
+    if own {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // The mark. Tag 11 is the heartbeat door. Tag 12 is the
+    // claim door. Any other incoming Payment accepts as
+    // ordinary money.
+    let tagbuf = [0u8; 4]
+    let tag_len = HookApi.otxn_field(mut tagbuf, SF_DEST_TAG)
+    let tag: u32 = 0
+    if tag_len == 4 {
+        tag = (tagbuf[0].to_u32() << 24)
+            | (tagbuf[1].to_u32() << 16)
+            | (tagbuf[2].to_u32() << 8)
+            | tagbuf[3].to_u32()
+    }
+
+    if tag == HEARTBEAT_TAG {
+        // The heartbeat door. The sender must be the OWNER
+        // account. A missing or short OWNER means no
+        // heartbeat can ever land, and the knock rolls back.
+        let owner = [0u8; 20]
+        let olen = HookApi.hook_param(mut owner, [79u8, 87u8, 78u8, 69u8, 82u8])
+        let is_owner = false
+        if olen == 20 {
+            is_owner = true
+            let oi: u64 = 0
+            while oi < 20 {
+                if sender[oi] != owner[oi] { is_owner = false }
+                oi = oi + 1
+            }
+        }
+        if !is_owner {
+            HookApi.rollback([110u8, 111u8, 116u8, 32u8, 116u8, 104u8, 101u8, 32u8, 111u8, 119u8, 110u8, 101u8, 114u8], 4)
+            return 0
+        }
+        // Write the heartbeat time. The clock must answer.
+        let now_i = HookApi.ledger_last_time()
+        if now_i < 0 {
+            HookApi.rollback([110u8, 111u8, 32u8, 108u8, 101u8, 100u8, 103u8, 101u8, 114u8, 32u8, 116u8, 105u8, 109u8, 101u8], 9)
+            return 0
+        }
+        let now = now_i.to_u64()
+        let out = [0u8; 8]
+        out[0] = ((now >> 56) & 255u64).to_u8()
+        out[1] = ((now >> 48) & 255u64).to_u8()
+        out[2] = ((now >> 40) & 255u64).to_u8()
+        out[3] = ((now >> 32) & 255u64).to_u8()
+        out[4] = ((now >> 24) & 255u64).to_u8()
+        out[5] = ((now >> 16) & 255u64).to_u8()
+        out[6] = ((now >> 8) & 255u64).to_u8()
+        out[7] = (now & 255u64).to_u8()
+        let wlen = HookApi.state_set(out, [72u8, 84u8, 73u8, 77u8])
+        if wlen != 8 {
+            HookApi.rollback([115u8, 116u8, 97u8, 116u8, 101u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 8)
+            return 0
+        }
+        HookApi.accept([104u8, 101u8, 97u8, 114u8, 116u8, 98u8, 101u8, 97u8, 116u8], 0)
+        return 0
+    }
+
+    if tag != CLAIM_TAG {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // The claim door. The sender must be the BENF account.
+    // A missing or short BENF means no claim can ever
+    // stand, and the knock rolls back.
+    let benf = [0u8; 20]
+    let blen = HookApi.hook_param(mut benf, [66u8, 69u8, 78u8, 70u8])
+    let is_benf = false
+    if blen == 20 {
+        is_benf = true
+        let bi: u64 = 0
+        while bi < 20 {
+            if sender[bi] != benf[bi] { is_benf = false }
+            bi = bi + 1
+        }
+    }
+    if !is_benf {
+        HookApi.rollback([110u8, 111u8, 116u8, 32u8, 116u8, 104u8, 101u8, 32u8, 98u8, 101u8, 110u8, 101u8, 102u8, 105u8, 99u8, 105u8, 97u8, 114u8, 121u8], 2)
+        return 0
+    }
+
+    // The heartbeat must stand, and must stand stale. A
+    // missing HTIM entry means the owner never knocked.
+    let hbuf = [0u8; 8]
+    let hlen = HookApi.read_state(mut hbuf, [72u8, 84u8, 73u8, 77u8])
+    if hlen != 8 {
+        HookApi.rollback([110u8, 111u8, 32u8, 104u8, 101u8, 97u8, 114u8, 116u8, 98u8, 101u8, 97u8, 116u8], 3)
+        return 0
+    }
+    let htim = (hbuf[0].to_u64() << 56)
+        | (hbuf[1].to_u64() << 48)
+        | (hbuf[2].to_u64() << 40)
+        | (hbuf[3].to_u64() << 32)
+        | (hbuf[4].to_u64() << 24)
+        | (hbuf[5].to_u64() << 16)
+        | (hbuf[6].to_u64() << 8)
+        | hbuf[7].to_u64()
+
+    // The expiry. EXP holds the expiry in seconds, plain
+    // big-endian. A missing or short EXP falls back to the
+    // chapter default. An EXP of 0 reads as the fallback.
+    let ebuf = [0u8; 8]
+    let elen = HookApi.hook_param(mut ebuf, [69u8, 88u8, 80u8])
+    let exp: u64 = DEFAULT_EXP
+    if elen == 8 {
+        exp = (ebuf[0].to_u64() << 56)
+            | (ebuf[1].to_u64() << 48)
+            | (ebuf[2].to_u64() << 40)
+            | (ebuf[3].to_u64() << 32)
+            | (ebuf[4].to_u64() << 24)
+            | (ebuf[5].to_u64() << 16)
+            | (ebuf[6].to_u64() << 8)
+            | ebuf[7].to_u64()
+    }
+    if exp == 0 { exp = DEFAULT_EXP }
+
+    // The age test. The clock must answer. The age runs by
+    // subtraction. A heartbeat from a later ledger time
+    // than the claim reads as fresh. An age at or below
+    // EXP is fresh.
+    let now_i2 = HookApi.ledger_last_time()
+    if now_i2 < 0 {
+        HookApi.rollback([110u8, 111u8, 32u8, 108u8, 101u8, 100u8, 103u8, 101u8, 114u8, 32u8, 116u8, 105u8, 109u8, 101u8], 9)
+        return 0
+    }
+    let now2 = now_i2.to_u64()
+    let age: u64 = 0
+    if now2 > htim { age = now2 - htim }
+    if age <= exp {
+        HookApi.rollback([104u8, 101u8, 97u8, 114u8, 116u8, 98u8, 101u8, 97u8, 116u8, 32u8, 102u8, 114u8, 101u8, 115u8, 104u8], 1)
+        return 0
+    }
+
+    // The balance. The Hook builds the account keylet for
+    // its own account, slots the account root, subfields
+    // to the balance, and reads the serialized amount. Any
+    // failed step rolls the claim back. A switch that
+    // cannot read the balance fails closed.
+    let kbuf = [0u8; 34]
+    let klen = HookApi.util_keylet(mut kbuf, KEYLET_ACCOUNT, mine, 0u32, 0u32, 0u32, 0u32)
+    if klen != 34 {
+        HookApi.rollback([98u8, 97u8, 108u8, 97u8, 110u8, 99u8, 101u8, 32u8, 114u8, 101u8, 97u8, 100u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 10)
+        return 0
+    }
+    if HookApi.slot_set(kbuf, 1u32) < 0 {
+        HookApi.rollback([98u8, 97u8, 108u8, 97u8, 110u8, 99u8, 101u8, 32u8, 114u8, 101u8, 97u8, 100u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 10)
+        return 0
+    }
+    if HookApi.slot_subfield(1u32, SF_BALANCE, 2u32) < 0 {
+        HookApi.rollback([98u8, 97u8, 108u8, 97u8, 110u8, 99u8, 101u8, 32u8, 114u8, 101u8, 97u8, 100u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 10)
+        return 0
+    }
+    let bal = [0u8; 8]
+    let bal_len = HookApi.slot_read(mut bal, 2u32)
+    if bal_len != 8 {
+        HookApi.rollback([98u8, 97u8, 108u8, 97u8, 110u8, 99u8, 101u8, 32u8, 114u8, 101u8, 97u8, 100u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 10)
+        return 0
+    }
+    let balance = ((bal[0] & 63u8).to_u64() << 56)
+        | (bal[1].to_u64() << 48)
+        | (bal[2].to_u64() << 40)
+        | (bal[3].to_u64() << 32)
+        | (bal[4].to_u64() << 24)
+        | (bal[5].to_u64() << 16)
+        | (bal[6].to_u64() << 8)
+        | bal[7].to_u64()
+
+    // The kept reserve. KEEP holds the reserve in drops,
+    // plain big-endian. A missing or short KEEP falls back
+    // to the chapter default. A KEEP of 0 stands as set.
+    let kbuf2 = [0u8; 8]
+    let klen2 = HookApi.hook_param(mut kbuf2, [75u8, 69u8, 69u8, 80u8])
+    let keep: u64 = DEFAULT_KEEP
+    if klen2 == 8 {
+        keep = (kbuf2[0].to_u64() << 56)
+            | (kbuf2[1].to_u64() << 48)
+            | (kbuf2[2].to_u64() << 40)
+            | (kbuf2[3].to_u64() << 32)
+            | (kbuf2[4].to_u64() << 24)
+            | (kbuf2[5].to_u64() << 16)
+            | (kbuf2[6].to_u64() << 8)
+            | kbuf2[7].to_u64()
+    }
+    if balance <= keep {
+        HookApi.rollback([110u8, 111u8, 116u8, 104u8, 105u8, 110u8, 103u8, 32u8, 116u8, 111u8, 32u8, 99u8, 108u8, 97u8, 105u8, 109u8], 5)
+        return 0
+    }
+    let payout = balance - keep
+
+    // The claim. The Hook reserves exactly one emission
+    // and sends the payout to the beneficiary. A failed
+    // step rolls the claim back. The claim is the purpose
+    // of the knock.
+    if HookApi.etxn_reserve(1u32) < 0 {
+        HookApi.rollback([99u8, 108u8, 97u8, 105u8, 109u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 6)
+        return 0
+    }
+
+    // Build the Payment template once. The template is 238
+    // bytes, byte-identical in shape to the Chapter 7
+    // template. The field order follows the serialized
+    // order. Byte map: 0-2 TransactionType Payment; 3-7
+    // Flags 0; 8-12 Sequence 0; 13-18 FirstLedgerSequence
+    // (patched); 19-24 LastLedgerSequence (patched); 25-33
+    // Amount (patched to the payout); 34-42 Fee (patched
+    // per emission; the field starts as a serialized zero
+    // amount, 0x40 then seven zero bytes, because eight
+    // zero bytes are not a valid amount encoding and the
+    // fee pricing call rejects them); 43-77 SigningPubKey,
+    // 33 zero bytes; 78-99 Account (patched once); 100-121
+    // Destination (patched to the beneficiary); 122-237
+    // EmitDetails (written per emission, in place, through
+    // a slice view of the tail). The EmitDetails region
+    // carries a counting pattern, not zeros. A long zero
+    // run in the literal would lower to memory.fill. Hooks
+    // forbid bulk-memory instructions.
+    let txn = [18u8, 0u8, 0u8, 34u8, 0u8, 0u8, 0u8, 0u8, 36u8, 0u8, 0u8, 0u8, 0u8, 32u8, 26u8, 0u8, 0u8, 0u8, 0u8, 32u8, 27u8, 0u8, 0u8, 0u8, 0u8, 97u8, 64u8, 0u8, 0u8, 0u8, 0u8, 15u8, 66u8, 64u8, 104u8, 64u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 115u8, 33u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 129u8, 20u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 131u8, 20u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 9u8, 10u8, 11u8, 12u8, 13u8, 14u8, 15u8, 16u8, 17u8, 18u8, 19u8, 20u8, 21u8, 22u8, 23u8, 24u8, 25u8, 26u8, 27u8, 28u8, 29u8, 30u8, 31u8, 32u8, 33u8, 34u8, 35u8, 36u8, 37u8, 38u8, 39u8, 40u8, 41u8, 42u8, 43u8, 44u8, 45u8, 46u8, 47u8, 48u8, 49u8, 50u8, 51u8, 52u8, 53u8, 54u8, 55u8, 56u8, 57u8, 58u8, 59u8, 60u8, 61u8, 62u8, 63u8, 64u8, 65u8, 66u8, 67u8, 68u8, 69u8, 70u8, 71u8, 72u8, 73u8, 74u8, 75u8, 76u8, 77u8, 78u8, 79u8, 80u8, 81u8, 82u8, 83u8, 84u8, 85u8, 86u8, 87u8, 88u8, 89u8, 90u8, 91u8, 92u8, 93u8, 94u8, 95u8, 96u8, 97u8, 98u8, 99u8, 100u8, 101u8, 102u8, 103u8, 104u8, 105u8, 106u8, 107u8, 108u8, 109u8, 110u8, 111u8, 112u8, 113u8, 114u8, 115u8]
+
+    // The ledger window: first sequence is the current
+    // ledger plus one. Last sequence is four ledgers later.
+    let fls = (HookApi.ledger_seq() + 1).to_u64()
+    txn[15] = ((fls >> 24) & 255u64).to_u8()
+    txn[16] = ((fls >> 16) & 255u64).to_u8()
+    txn[17] = ((fls >> 8) & 255u64).to_u8()
+    txn[18] = (fls & 255u64).to_u8()
+    let lls = fls + 4u64
+    txn[21] = ((lls >> 24) & 255u64).to_u8()
+    txn[22] = ((lls >> 16) & 255u64).to_u8()
+    txn[23] = ((lls >> 8) & 255u64).to_u8()
+    txn[24] = (lls & 255u64).to_u8()
+
+    // The account field holds the hook account.
+    let a: u64 = 0
+    while a < 20 {
+        txn[80 + a] = mine[a]
+        a = a + 1
+    }
+
+    // The amount field: a serialized native amount, the
+    // payout in drops, at bytes 26 to 33.
+    let sv = 4611686018427387904u64 + payout
+    txn[26] = ((sv >> 56) & 255u64).to_u8()
+    txn[27] = ((sv >> 48) & 255u64).to_u8()
+    txn[28] = ((sv >> 40) & 255u64).to_u8()
+    txn[29] = ((sv >> 32) & 255u64).to_u8()
+    txn[30] = ((sv >> 24) & 255u64).to_u8()
+    txn[31] = ((sv >> 16) & 255u64).to_u8()
+    txn[32] = ((sv >> 8) & 255u64).to_u8()
+    txn[33] = (sv & 255u64).to_u8()
+    // The destination field at bytes 102 to 121 holds the
+    // beneficiary. The claim goes to the named beneficiary,
+    // never to the knocker as such. The knocker is the
+    // beneficiary by the door rule, and the destination
+    // comes from the parameter, not the transaction.
+    let d: u64 = 0
+    while d < 20 {
+        txn[102 + d] = benf[d]
+        d = d + 1
+    }
+    // Write the EmitDetails field directly into the
+    // template tail. A Blood slice is a view into the parent
+    // array. The call receives the tail address and the tail
+    // length, and the field lands in place.
+    if HookApi.etxn_details(mut txn[122..238]) < 0 {
+        HookApi.rollback([99u8, 108u8, 97u8, 105u8, 109u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 6)
+        return 0
+    }
+    // Price the template. Write the fee as a serialized
+    // native amount into the fee field at bytes 35 to 42.
+    let fee = HookApi.etxn_fee_base(txn)
+    if fee < 0 {
+        HookApi.rollback([99u8, 108u8, 97u8, 105u8, 109u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 6)
+        return 0
+    }
+    let fv = 4611686018427387904u64 + fee.to_u64()
+    txn[35] = ((fv >> 56) & 255u64).to_u8()
+    txn[36] = ((fv >> 48) & 255u64).to_u8()
+    txn[37] = ((fv >> 40) & 255u64).to_u8()
+    txn[38] = ((fv >> 32) & 255u64).to_u8()
+    txn[39] = ((fv >> 24) & 255u64).to_u8()
+    txn[40] = ((fv >> 16) & 255u64).to_u8()
+    txn[41] = ((fv >> 8) & 255u64).to_u8()
+    txn[42] = (fv & 255u64).to_u8()
+    // Emit. Success returns 32 and writes the hash.
+    let hash = [0u8; 32]
+    if HookApi.emit(mut hash, txn) != 32 {
+        HookApi.rollback([99u8, 108u8, 97u8, 105u8, 109u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 6)
+        return 0
+    }
+
+    HookApi.accept([99u8, 108u8, 97u8, 105u8, 109u8, 101u8, 100u8], 0)
+    0
+}

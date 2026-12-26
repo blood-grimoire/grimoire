@@ -1,0 +1,110 @@
+{
+ "chapter": "vigil-the-heartbeat-vault",
+ "network": "xahau-testnet",
+ "vault": "rDYApZiPHUwVATuocsDKcTzya8bowRBcz2",
+ "owner": "rJ5uBLbnikiE9hHMTsXF8kZ15C7HXxaWrz",
+ "benf": "rBLurunn8cGQC8GXYgBPrMEcSXD4UvBvAx",
+ "stranger": "rBJdLLwjrasM6CBPULQirTh5vXgp2KRYJs",
+ "install": {
+  "hash": "52F4C68AF0C3A76A75FB136884BFA409126679D719055EDF5F807FD5079E8D73",
+  "result": "tesSUCCESS",
+  "executions": []
+ },
+ "steps": [
+  {
+   "label": "a-claim-no-heartbeat",
+   "hash": "FABCDA5B5817D0BE411B982E36E0F36380A93F37C26A7EB4CA6EF2E1A6B7B66C",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15251001,
+   "executions": [
+    {
+     "HookReturnCode": "3",
+     "HookReturnString": "no heartbeat",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "b-owner-heartbeat",
+   "hash": "5A45B94975CCA4C3D9A3FE5625185088F4BF21CCC5C6A1018BE6AD6FCE1B06F5",
+   "result": "tesSUCCESS",
+   "ledger": 15251003,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "heartbeat",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "c-claim-fresh",
+   "hash": "2C6C013675FE709ACA6FA0ED226535F4D60DCDFD9A50A7CBE7B106ABA0F6B94E",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15251005,
+   "executions": [
+    {
+     "HookReturnCode": "1",
+     "HookReturnString": "heartbeat fresh",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "d-stranger-heartbeat",
+   "hash": "BF9483C8F85B33370678250103325A8F7B2A619399AF059D284D8A3AC9A67BC7",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15251007,
+   "executions": [
+    {
+     "HookReturnCode": "4",
+     "HookReturnString": "not the owner",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "e-stranger-claim",
+   "hash": "06CCB6FB72A43C8D5CDB04B79E61F207D27DB70511EA976972803F3002CECF2E",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15251009,
+   "executions": [
+    {
+     "HookReturnCode": "2",
+     "HookReturnString": "not the beneficiary",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "f-claim-after-expiry",
+   "hash": "B6C40B6BE4E850515AFA972A2791E93A4F9BAB81B5412CAB5E364C013BCE0CE4",
+   "result": "tesSUCCESS",
+   "ledger": 15251046,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "claimed",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 1
+    }
+   ]
+  }
+ ],
+ "htimAfterHeartbeat": 851586442,
+ "ledgerTimeAtClaim": 851586571,
+ "vaultBalanceBeforeClaim": "995001000",
+ "benfBalanceBeforeClaim": "999889456",
+ "emittedClaim": {
+  "hash": "82B15F01ADCC74ECD0694DECCCCD4CD52DD5B4B608DF6C171BE127BF97F35A5D",
+  "amount": "993001000",
+  "ledger": 15251047
+ },
+ "vaultBalanceAfterClaim": "2000990",
+ "benfBalanceAfterClaim": "1992834184"
+}

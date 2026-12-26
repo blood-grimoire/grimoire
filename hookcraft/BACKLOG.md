@@ -66,6 +66,7 @@ A Hook runs only when a transaction touches the account. A Hook has no timer. A 
 - Function: the owner sends a heartbeat transaction. The Hook writes the heartbeat ledger time to state. A claim transaction from the beneficiary rolls back while the heartbeat is fresh. After the expiry window, the claim emits the balance to the beneficiary.
 - Limit, stated plainly: the Hook cannot act alone. A person or agent must send the claim. The vault is reactive, never autonomous.
 - Proof: a claim inside the window rolls back. A heartbeat moves the window. A claim after expiry emits.
+- Status: BUILT 2026-12-25, working name the Vigil. Proof level: live-fired. The chapter stands at `hookcraft/cookbook/vigil/`. Log entry 0016 records the build and the live fire. A claim is an incoming Payment with DestinationTag 12 from the named beneficiary, and a heartbeat is a DestinationTag 11 payment from the named owner. The claim emits the balance minus a kept reserve. The chapter records two corrections to Chapter 6 in the open: the `util_keylet` account type is the enum 3, not the serialized prefix 97, and the `sfBalance` field code is 393218, not 393219. The chapter states the claim-door-only limit in the open.
 
 ### 10. The Tip Jar with Memory
 
@@ -80,4 +81,6 @@ A Hook runs only when a transaction touches the account. A Hook has no timer. A 
 3. The Splitter. The parts stand proven in the cookbook. The win is quick.
 4. The rest follow by appetite.
 
-The ruled order stands complete. Mike ruled a queue of four builds on 2026-12-25: the Cage, the Oracle Keeper, the Splitter, and the Tip Jar with Memory. All four stand built at proof level live-fired: the Cage as Ribcage (log 0007), the Oracle Keeper as the Pulse (log 0008), the Splitter as Transfusion (log 0009), and the Tip Jar with Memory as the Bloodbank (log 0010). Six entries remain unbuilt: the Offer Guard, the Time Vault, the Faucet Guard, the Invoice Gate, the Two-Key Rule, and the Heartbeat Vault.
+The ruled order stands complete. Mike ruled a queue of four builds on 2026-12-25: the Cage, the Oracle Keeper, the Splitter, and the Tip Jar with Memory. All four stand built at proof level live-fired: the Cage as Ribcage (log 0007), the Oracle Keeper as the Pulse (log 0008), the Splitter as Transfusion (log 0009), and the Tip Jar with Memory as the Bloodbank (log 0010).
+
+The second ruled queue stands complete. Mike ruled a queue of six builds on 2026-12-25, in the order typed: the Offer Guard, the Time Vault, the Faucet Guard, the Invoice Gate, the Two-Key Rule, and the Heartbeat Vault. All six stand built at proof level live-fired: the Offer Guard as the Bridle (log 0011), the Time Vault as the Hourglass (log 0012), the Faucet Guard as the Valve (log 0013), the Invoice Gate as the Toll (log 0014), the Two-Key Rule as the Dual (log 0015), and the Heartbeat Vault as the Vigil (log 0016). All ten entries in this backlog now stand built at proof level live-fired.

@@ -1,0 +1,9 @@
+Package {
+    name: "hooks-cookbook-vigil"
+    version: "0.0.1"
+    entry: "vigil.hook"
+    ffi: Ffi {
+        symbols: ["_g", "accept", "rollback", "otxn_type", "otxn_field", "hook_account", "hook_param", "state", "state_set", "ledger_last_time", "ledger_seq", "util_keylet", "slot_set", "slot_subfield", "slot", "etxn_reserve", "etxn_details", "etxn_fee_base", "emit", "hook"]
+        common: Link { ld_flags: ["--allow-undefined", "--export-memory"] }
+    }
+}

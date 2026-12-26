@@ -24,6 +24,7 @@ The cookbook holds one Blood spell per Hook API function family. Stage S4 proved
 - `valve/` — the Faucet Guard, backlog build 7. A claim is a DestinationTag 3 knock. Claims count per claimant in state inside a ledger-time period, and an allowed claim emits one drip. A claim at the cap rolls back. Proof level: live-fired. Log entry 0013 records the build.
 - `toll/` — the Invoice Gate, backlog build 8. One invoice stands by amount and mark. The exact payment counts in state. Every other payment to the gate refunds in full by emission. Proof level: live-fired. Log entry 0014 records the build.
 - `dual/` — the Two-Key Rule, backlog build 9. A spend above a threshold needs a fresh approval in state, written by a DestinationTag 9 knock from a named second account. The spend consumes the approval. Proof level: live-fired. Log entry 0015 records the build.
+- `vigil/` — the Heartbeat Vault, backlog build 10. A DestinationTag 11 heartbeat from the named owner writes the ledger time to state. A DestinationTag 12 claim from the named beneficiary rolls back while the heartbeat is fresh. After the window the claim reads the vault balance through the slot API and emits the balance minus a kept reserve. Proof level: live-fired. Log entry 0016 records the build.
 
 ## The shape of a chapter
 
