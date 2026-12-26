@@ -1,0 +1,169 @@
+{
+ "chapter": "valve-the-faucet-guard",
+ "pass": "H1/HC-04",
+ "network": "xahau-testnet",
+ "policy": "a failed emission rolls the claim back and does not consume the allowance (court decision, H1 brief)",
+ "faucet": "rn4aUFiHx3DyxpENEsoAm7foMSntWDEWuV",
+ "alice": "r4Qk7MdgcYqAkfgLx4FAULpyQimzg3R9hA",
+ "bob": "rp272EdRivsTApugZEvPgkG4sUn5CwfHAZ",
+ "carol": "rEwQKhRUknUvY18Z727ivPNFamqfBKS9Ea",
+ "installs": [
+  {
+   "label": "A-sane",
+   "hash": "0C845C7341AC09CE4DD1E36CC0EEB225D839C8D57540B556F316076CBE99600A",
+   "result": "tesSUCCESS",
+   "cap": 2,
+   "per": 600,
+   "drip": "1000000"
+  },
+  {
+   "label": "B-drip-above-balance",
+   "hash": "B64B05FF86F38A44294A558F8A6FBC0B8309CA4735DDEB4D40CFB1DB2E3DAB77",
+   "result": "tesSUCCESS",
+   "cap": 2,
+   "per": 600,
+   "drip": "1000983006930"
+  },
+  {
+   "label": "C-sane-again",
+   "hash": "B78CC1CBFDF9F4E005B96D62A13A32BB69E5A7461789EF5BE10E39A0F176DBDD",
+   "result": "tesSUCCESS",
+   "cap": 2,
+   "per": 600,
+   "drip": "1000000"
+  }
+ ],
+ "outcomes": [
+  {
+   "label": "a-alice-claim-1",
+   "claimHash": "1E4D30DFC0C0D4E64B209AA5B5A78FB3D8EF2FE99CDF92CD482C7EE4C38038F2",
+   "claimResult": "tesSUCCESS",
+   "ledger": 15252857,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "dripped",
+     "HookStateChangeCount": 2,
+     "HookEmitCount": 1
+    }
+   ],
+   "outcomeClass": 3,
+   "outcomeName": "emitted tx validated",
+   "emission": {
+    "hash": "D66AF95BA58FA666B82912A0A16D503918050C14D3F78D1EFF4DB52E624D9A33",
+    "result": "tesSUCCESS",
+    "ledger": 15252858
+   }
+  },
+  {
+   "label": "b-alice-claim-2",
+   "claimHash": "EAB7DBA65367FCE8957120D82EA492D2C4B48586860C94CA419DCDCCD1AC1F7C",
+   "claimResult": "tesSUCCESS",
+   "ledger": 15252860,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "dripped",
+     "HookStateChangeCount": 3,
+     "HookEmitCount": 1
+    }
+   ],
+   "outcomeClass": 3,
+   "outcomeName": "emitted tx validated",
+   "emission": {
+    "hash": "B16D6D6B63C3D156FE2F4CBBDDE749394298EA6415D0BF88E6780BACB60FD8E7",
+    "result": "tesSUCCESS",
+    "ledger": 15252861
+   },
+   "emissionNote": "the runner's emission search first matched claim 1's drip (same claimant and amount); corrected 2026-12-26 by reconciling the faucet account_tx history for ledgers 15252850-15252880, which shows this drip immediately after claim 2"
+  },
+  {
+   "label": "c-bob-claim-1",
+   "claimHash": "3FB4C391078871B1E23718C66CFD818EF9A6D0E11E7E571EB3D01ADA519C5A7A",
+   "claimResult": "tesSUCCESS",
+   "ledger": 15252862,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "dripped",
+     "HookStateChangeCount": 2,
+     "HookEmitCount": 1
+    }
+   ],
+   "outcomeClass": 3,
+   "outcomeName": "emitted tx validated",
+   "emission": {
+    "hash": "B3A18641D6736029BBC2F5EE234D5335A75E6E753F2EEF7D1A03FDDD2B98376C",
+    "result": "tesSUCCESS",
+    "ledger": 15252863
+   }
+  },
+  {
+   "label": "d-alice-claim-3-capped",
+   "claimHash": "815646445E128B29A3CE3367A7A1E19D2A1036835F1B8E43B3526E8917EBE729",
+   "claimResult": "tecHOOK_REJECTED",
+   "ledger": 15252865,
+   "executions": [
+    {
+     "HookReturnCode": "1",
+     "HookReturnString": "claim cap reached",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ],
+   "outcomeClass": 1,
+   "outcomeName": "claim rejected",
+   "emission": null
+  },
+  {
+   "label": "e-carol-claim-drip-above-balance",
+   "claimHash": "FB48075ADBD7F7F7E8FEBB6B289B1E7DBB44C7C8ED50D1997D45271CE6F22360",
+   "claimResult": "tesSUCCESS",
+   "ledger": 15252869,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "dripped",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 1
+    }
+   ],
+   "outcomeClass": 4,
+   "outcomeName": "emitted tx failed",
+   "emission": {
+    "hash": "8D173AA888A94A97C2564B51150CF0824E47E9FBD5187343BE1481311F2E5C49",
+    "result": "tecUNFUNDED_PAYMENT",
+    "ledger": 15252870
+   }
+  },
+  {
+   "label": "f-carol-claim-after-reinstall",
+   "claimHash": "ECC4B582EA260D1675494549A589FC45A75F80EC504667BECDFFA06D50AA3704",
+   "claimResult": "tesSUCCESS",
+   "ledger": 15252874,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "dripped",
+     "HookStateChangeCount": 3,
+     "HookEmitCount": 1
+    }
+   ],
+   "outcomeClass": 3,
+   "outcomeName": "emitted tx validated",
+   "emission": {
+    "hash": "6E4941EC2C5D9267EF5CB554FD9FCE99A94F93BC384A01FC942372AA46F4507F",
+    "result": "tesSUCCESS",
+    "ledger": 15252875
+   }
+  }
+ ],
+ "stateAfterPhaseA": {
+  "aliceCount": 2,
+  "bobCount": 1,
+  "alicePeriodStart": 851592022
+ },
+ "faucetBalanceBeforePhaseB": "983006930",
+ "carolCountAfterPhaseB": 1,
+ "carolCountAfterPhaseC": 2
+}

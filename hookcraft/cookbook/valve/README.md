@@ -67,3 +67,50 @@ The chapter then fired live on the Xahau testnet. The file `live-evidence.json` 
 - A capped claim still pays its network fee. The rollback rejects the transaction, and the fee is the network price of the knock. The Pulse chapter states the same cost for its refusals.
 - The drip draws on the faucet balance. The Hook does not read the balance. A drip against an empty faucet fails at emission, and the claim rolls back with "drip failed". The claimant loses the knock fee and gains nothing. A balance-aware guard is future work.
 - The live fire ran in two parts. The first runner proved claims (a) to (d) and crashed on its state read: a helper sent the account ID as comma decimals, and the node answered malformedRequest. A closing runner with the fixed helper read the state and fired claim (e). Both parts stand in the evidence file, and the log entry records the crash in the open.
+
+## Hardening — 2026-12-26 (HC-04, Pass H1)
+
+### The court's policy decision
+
+A failed emission rolls the claim back and does NOT consume the allowance. This is a policy decision of the court, recorded in the Pass H1 brief, not an implementation accident. It holds in two places, and the distinction between them is the substance of HC-04:
+
+- A Hook-time emission failure — `etxn_reserve`, `etxn_details`, `etxn_fee_base`, or `emit` returning an error — rolls the claim back with "drip failed" and code 3. The rollback discards the count write. The allowance stands unconsumed. This path stood in v1 (the Transfusion policy) and stands unchanged.
+- A ledger-level emission failure is different in kind: the claim validated, the emission was requested, and the emitted payment then failed on the ledger (for example `tecUNFUNDED_PAYMENT` when the drip exceeds the faucet balance). The Hook cannot see this outcome — it settles after the claim. Under v1 the count write has already committed, so the allowance IS consumed by a claim whose drip never landed. The H1 live fire proved this on the ledger (below). Recording it plainly: the no-consume policy is fully enforceable at Hook time, and only partially enforceable for ledger-level failures under the v1 state design. Closing that gap is v2 work (an outcome-reconciliation step), not a v1 claim.
+
+### The five outcomes, made executable
+
+1. Claim rejected (cap or any rollback).
+2. Claim accepted and emission requested.
+3. Emitted transaction validated successfully.
+4. Emitted transaction failed.
+5. Emission outcome unknown.
+
+Outcomes 1 and 2 are Hook observables. Outcomes 3–5 are off-Hook observables: they live in the runner and evidence layer. The H1 runner (`run-live-h1.mjs` in the spike folder) classifies every fired claim by querying the emitted transaction on the faucet's account history and writes an outcomes table into `live-evidence-h1.json`.
+
+### H1 evidence
+
+The Node stub check passes 16 cases of 16, including the fixed-window boundary and the multi-claimant cases below. The live fire (fresh installs on the existing throwaway faucet shape; `live-evidence-h1.json` holds the full outcomes table):
+
+- Install A (CAP 2, PER 600, DRIP 1000000): `0C845C7341AC09CE4DD1E36CC0EEB225D839C8D57540B556F316076CBE99600A`, tesSUCCESS.
+- Alice claim 1 `1E4D30DFC0C0D4E64B209AA5B5A78FB3D8EF2FE99CDF92CD482C7EE4C38038F2`: outcome 3 — emitted drip `D66AF95BA58FA666B82912A0A16D503918050C14D3F78D1EFF4DB52E624D9A33` validated tesSUCCESS.
+- Alice claim 2 `EAB7DBA65367FCE8957120D82EA492D2C4B48586860C94CA419DCDCCD1AC1F7C`: outcome 3 — emitted drip `B16D6D6B63C3D156FE2F4CBBDDE749394298EA6415D0BF88E6780BACB60FD8E7` validated tesSUCCESS. (The runner's emission search first matched claim 1's identical drip; the hash here is reconciled against the faucet's account history, and the evidence file records the correction.)
+- Bob claim 1 `3FB4C391078871B1E23718C66CFD818EF9A6D0E11E7E571EB3D01ADA519C5A7A`: outcome 3 — emitted drip `B3A18641D6736029BBC2F5EE234D5335A75E6E753F2EEF7D1A03FDDD2B98376C` validated tesSUCCESS. The ration is per claimant, live again.
+- Alice claim 3 `815646445E128B29A3CE3367A7A1E19D2A1036835F1B8E43B3526E8917EBE729`: outcome 1 — tecHOOK_REJECTED, "claim cap reached". State read-back after the phase: alice count 2, bob count 1, alice period start 851592022.
+- Install B (DRIP set far above the faucet balance): `B64B05FF86F38A44294A558F8A6FBC0B8309CA4735DDEB4D40CFB1DB2E3DAB77`, tesSUCCESS. Carol claim `FB48075ADBD7F7F7E8FEBB6B289B1E7DBB44C7C8ED50D1997D45271CE6F22360`: the claim validated and emission was requested (outcome 2 at claim level); the emitted payment `8D173AA888A94A97C2564B51150CF0824E47E9FBD5187343BE1481311F2E5C49` failed `tecUNFUNDED_PAYMENT` — outcome 4. Carol's count read back 1: the ledger-level failure consumed the allowance under v1, as the policy section above states plainly.
+- Install C (sane DRIP restored): `B78CC1CBFDF9F4E005B96D62A13A32BB69E5A7461789EF5BE10E39A0F176DBDD`, tesSUCCESS. Carol claims again `ECC4B582EA260D1675494549A589FC45A75F80EC504667BECDFFA06D50AA3704`: outcome 3 — emitted drip `6E4941EC2C5D9267EF5CB554FD9FCE99A94F93BC384A01FC942372AA46F4507F` validated. Her count read back 2.
+
+### The fixed-window boundary, and multiple claimants
+
+Stub-proven (the exact ledger second cannot be aimed live): a claim at exactly period start + PER opens a new period — the window end is exclusive on the inside, inclusive as a fresh start; a claim at start + PER − 1 stays inside the period and counts. Each claimant's window runs on its own start: bob's period expires on bob's clock while alice's stands, and a third claimant (carol) counts independently of both. Live, the original alice/bob fire already proved independent counts; the H1 live fire re-proved them on fresh installs (state read-backs above).
+
+## VALVE v2 — global controls (specification, not built)
+
+A per-account cap is not a global faucet cap. VALVE v2 should add optional global controls. This section is a specification only. Nothing of v2 is built.
+
+- Maximum total payout per window, across all claimants.
+- Minimum account reserve: the faucet never drips below a stated balance floor.
+- Maximum recipient-state growth: a bound on the number of claimant state entries the Hook will create.
+- Maximum emission fees: a bound on what the faucet will spend on emission fees per window.
+- Claimant eligibility, where a deployment needs it: an installer-held eligibility rule beyond holding an account.
+
+Each control fails closed, in the chapter's standing shape: a control that cannot be read or enforced rejects the claim.
