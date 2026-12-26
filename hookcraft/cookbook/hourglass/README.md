@@ -1,5 +1,7 @@
 # The Hourglass — the Time Vault (backlog build 6)
 
+Scope, stated precisely (HC-03, 2026-12-26): **a timed Payment restriction** — outgoing Payments only, until a ledger time. Not a general custody vault.
+
 Family: the clock read — `ledger_last_time`, `hook_param`, `otxn_type`, `otxn_field`, `hook_account`. Proof level: live-fired.
 
 ## What the Hook does
@@ -53,3 +55,31 @@ The chapter then fired live on the Xahau testnet. The file `live-evidence.json` 
 - Ledger time is the node's clock, not a wall clock. Ledger close times trail real time by seconds and move in ledger steps. A release planned to the second is a release planned on the wrong instrument. The live fire kept a 140-second margin on one side and a 12-second margin on the other, and both sides behaved.
 - A missing UNLOCK parameter locks the vault forever. The choice is deliberate and stated: a lock with no time is a lock that never opens. The installer holds the only key, and the key is a reinstall.
 - The vault holds no beneficiary rule. Anyone who holds the vault key can spend after the time. The Two-Key Rule and the Heartbeat Vault in this backlog pass guard the spend with people, not only with time.
+
+## Hardening — 2026-12-26 (HC-03, Pass H1)
+
+### Scope correction
+
+This Hook is a **timed Payment restriction**. The name Time Vault must not imply more than the Hook enforces: outgoing non-Payment transactions pass at any time, and assets can leave through any other enabled ledger mechanism the account's keys can sign. The chapter's claim line now carries the scoped subtitle above.
+
+### The boundary battery
+
+The boundary is defined by the code: the test is `ledger_last_time < UNLOCK -> rollback`. At ledger time exactly equal to UNLOCK the payment ACCEPTS. The edge is inclusive at the unlock second.
+
+| Condition | Required result | Proof |
+| --- | --- | --- |
+| Time = UNLOCK − 1 | Reject, "still locked" | stub |
+| Time = UNLOCK | Accept (boundary, as the code defines it) | stub |
+| Time = UNLOCK + 1 | Accept | stub |
+| Missing UNLOCK | Reject, "no unlock time" | stub (and v1 design) |
+| Malformed UNLOCK (4-byte parameter) | Reject, "no unlock time" | stub |
+| Clock API error (`ledger_last_time` returns −1) | Reject, "no ledger time" | stub (forced) |
+| Other transaction types | Accept, per documented scope | stub (TrustSet, type 20) and live (TrustSet below) |
+
+The Node stub check passes 13 cases of 13, including every row. Exact-second cases are stub-proven because a live submission cannot be aimed at one named ledger second; the chapter says so in the open.
+
+Live, on a fresh install (UNLOCK = install ledger time + 100; `live-evidence-h1.json` holds the record): install `594F4F227D965061112AE5943FA728FF7FD3A5DD8D7CC62AC015C6E8CD352B99`, tesSUCCESS, UNLOCK 851592110. Deposit `985B6659996D503240C3F258256047E811824A885B7526F0530605EB456D19E5` accepted. Early withdrawal `E6095758C30D07F0210B53869BC8AEC798825787B187C354BA7A33DD66313AC3` rolled back "still locked", tecHOOK_REJECTED. An outgoing TrustSet from the vault before the unlock time, `12696CFAE0AF94FB464127156A2AE4C5C227D553191E91DA87A2AE26FF39DB4D`, accepted tesSUCCESS — the documented scope, proven live: the restriction binds Payments, not the account. Late withdrawal `6108FD0404664D5B2DC399030338B44592592D36EBCFA1CC174570E8BA61D056`, ledger 15252892, at ledger time 851592130 (UNLOCK + 20), accepted tesSUCCESS.
+
+### Deployment rule (out-of-Hook scope)
+
+Removing this Hook, replacing it, or changing its UNLOCK parameter is a SetHook transaction signed by the account key. The Hook itself cannot govern its own removal. Any deployment of this pattern therefore needs its own governance rule — outside the Hook — for who may remove, replace, or re-parameterize the Hook, and under what approval. That rule is a deployment requirement, not a Hook feature, and this chapter records it as out-of-Hook scope.

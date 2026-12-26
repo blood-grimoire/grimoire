@@ -1,0 +1,78 @@
+{
+ "chapter": "hourglass-the-time-vault",
+ "pass": "H1/HC-03",
+ "network": "xahau-testnet",
+ "proofNote": "exact-second boundary cases proven at stub level (13/13); live fire covers before/after and the non-Payment scope case",
+ "vault": "rLNa64CKbTSZ3CXwKA6s9a5yafv8sPNr3F",
+ "funder": "rntiiBSembKZWTmu6xQFTQXeUYQmeMrZQx",
+ "dest": "rh17TLKnDqp8rUHNEHjYqP5xxcpiTBnnhB",
+ "unlockLedgerTime": 851592110,
+ "unlockISO": "2026-12-26T09:21:50.000Z",
+ "installLedgerTime": 851592010,
+ "install": {
+  "hash": "594F4F227D965061112AE5943FA728FF7FD3A5DD8D7CC62AC015C6E8CD352B99",
+  "result": "tesSUCCESS",
+  "executions": []
+ },
+ "steps": [
+  {
+   "label": "a-deposit-5000000",
+   "hash": "985B6659996D503240C3F258256047E811824A885B7526F0530605EB456D19E5",
+   "result": "tesSUCCESS",
+   "ledger": 15252854,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "b-early-withdrawal-1000000",
+   "hash": "E6095758C30D07F0210B53869BC8AEC798825787B187C354BA7A33DD66313AC3",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15252856,
+   "executions": [
+    {
+     "HookReturnCode": "1",
+     "HookReturnString": "still locked",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "c-outgoing-trustset-before-unlock",
+   "hash": "12696CFAE0AF94FB464127156A2AE4C5C227D553191E91DA87A2AE26FF39DB4D",
+   "result": "tesSUCCESS",
+   "ledger": 15252858,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "d-late-withdrawal-1000000",
+   "hash": "6108FD0404664D5B2DC399030338B44592592D36EBCFA1CC174570E8BA61D056",
+   "result": "tesSUCCESS",
+   "ledger": 15252892,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  }
+ ],
+ "ledgerTimeAtEarlyWithdrawal": 851592020,
+ "ledgerTimeAtTrustSet": 851592022,
+ "ledgerTimeAtLateWithdrawal": 851592130
+}
