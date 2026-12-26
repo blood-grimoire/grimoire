@@ -65,6 +65,7 @@
 * [SOL Addendum — sTLA+ and Formal Policy Verification](strategy/SOL-STLA-ADDENDUM-2026-12-25.md)
 * [Batch D — the Record](strategy/BATCH-D-RECORD-2026-12-25.md)
 * [Covenant Framework — Requirements Record](strategy/COVENANT-FRAMEWORK-REQUIREMENTS-2026-12-25.md)
+* [The Blood Tribunal — the Record](strategy/TRIBUNAL-RECORD-2026-12-25.md)
 * [Gemini Review of xrpl.blood](strategy/GEMINI-REVIEW-2026-12-25.md)
 * [Gemini Review of SanguineOS](strategy/GEMINI-SOS-REVIEW-2026-12-25.md)
 * [The SanguineOS App Lineup](strategy/SOS-APP-LINEUP-2026-12-25.md)
