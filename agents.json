@@ -270,28 +270,28 @@
     },
     {
       "name": "blood-ties",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-ties",
       "capabilities": [],
       "summary": "Inspect trust lines: who trusts whom, for what, and how much."
     },
     {
       "name": "blood-relic",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-relic",
       "capabilities": [],
       "summary": "Inspect NFT ownership on the ledger."
     },
     {
       "name": "blood-echo",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-echo",
       "capabilities": [],
       "summary": "Inspect a validated transaction and return its facts in a stable shape."
     },
     {
       "name": "blood-mirror",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-mirror",
       "capabilities": [],
       "summary": "Compare independent ledger responses and report where they disagree."
@@ -326,63 +326,63 @@
     },
     {
       "name": "blood-oracle",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-oracle",
       "capabilities": [],
       "summary": "Return normalized ledger observations with provenance attached."
     },
     {
       "name": "blood-holdings",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-holdings",
       "capabilities": [],
       "summary": "Read the objects an account owns on the ledger \u2014 offers, escrows, checks, and more \u2014 and return them in a normalized shape with provenance."
     },
     {
       "name": "blood-chronicle",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-chronicle",
       "capabilities": [],
       "summary": "Read an account's transaction history and return it in a stable, normalized shape with provenance."
     },
     {
       "name": "blood-market",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-market",
       "capabilities": [],
       "summary": "Read the offers standing on a ledger order book and return them in a normalized shape with provenance."
     },
     {
       "name": "blood-flow",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-flow",
       "capabilities": [],
       "summary": "Read an automated market maker's state \u2014 its pools, liquidity, and trading fee \u2014 and return it in a normalized shape."
     },
     {
       "name": "blood-height",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-height",
       "capabilities": [],
       "summary": "Read a ledger's header facts \u2014 index, hash, close time, and totals \u2014 and return them in a normalized shape."
     },
     {
       "name": "blood-toll",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-toll",
       "capabilities": [],
       "summary": "Read the network's current fee levels and return them in a normalized shape."
     },
     {
       "name": "blood-beacon",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-beacon",
       "capabilities": [],
       "summary": "Read a server's state \u2014 validated ledger, load factor, and network facts \u2014 and return it in a normalized shape."
     },
     {
       "name": "blood-consensus",
-      "status": "proposed",
+      "status": "cast",
       "repo": "https://github.com/blood-grimoire/blood-consensus",
       "capabilities": [],
       "summary": "Read the network's validator list, where the server supports it, and return it in a normalized shape."

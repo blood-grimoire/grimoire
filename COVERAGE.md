@@ -11,10 +11,10 @@ No line in this matrix upgrades a claim past its receipt.
 ## The book in one count
 
 `agents.json` holds 65 spells.
-22 spells stand cast.
-43 spells stand proposed.
+37 spells stand cast.
+28 spells stand proposed.
 The Ledger writing holds 28 spells.
-1 Ledger spell stands cast, and 27 stand proposed.
+16 Ledger spells stand cast, and 12 stand proposed.
 The Communion writing holds 8 cast spells.
 The COM battery stands at 0 of 12 for every network spell and for the blood-xrpl package.
 Finished is not qualified.
@@ -23,11 +23,11 @@ Finished is not qualified.
 
 | Area | Status | Evidence class | The missing piece |
 | --- | --- | --- | --- |
-| RPC methods | Partial. Three XRPL methods stand proven live on testnet. One Xahau state read stands proven live. | Live read-backs against independent controls. Node answers recorded in chapter receipts. | The other inscribed read methods stand proposed, and marker pagination is not built. |
+| RPC methods | Proven at read scope. Sixteen XRPL read methods stand proven live on testnet by cast spells. One admin method stands proven as a faithful refusal. One Xahau state read stands proven live. | Live read-backs against independent controls. Node answers recorded in chapter receipts. | The Xahau read methods stand proposed until Batch D, and the read frame's server_state stands on the allowlist unexercised by a dedicated cast. |
 | Transaction types | Partial. Payment stands built in full form. Two more types stand readable. SetHook stands exercised live by Hookcraft tooling. | Byte-parity cross-checks. Ledger transaction hashes. Live installs. | Builders for every other type stand absent, and multisign is not built. |
-| Ledger objects | Partial. Field-level decode stands proven over one corpus. Hook state objects stand read back live. | Decode parity counts. Ledger state read-backs. | No object-level reader stands cast beyond Census account facts and the Hook state read-backs. |
-| Binary codec | Proven at Payment scope. The codec writes one type and reads the corpus types. | Byte-parity cross-check counts. Byte-identical re-encodes. | Encode stands Payment-only, and the Number type and the MPT amount refuse in both directions. |
-| Address codec | Proven at package level. The standalone validator spell stands uncast. | Round-trip and rejection counts against xrpl-py. | Blood Sigil stands proposed, and Census checks address shape only and never the checksum. |
+| Ledger objects | Proven at read scope. Field-level decode stands proven over the extended corpus. An object-level reader stands cast and walks a full account live. Hook state objects stand read back live. | Decode parity counts. A live 44-object walk against an independent walker. Ledger state read-backs. | Object-level writing stands outside the read family by law, and Xahau ledger objects stand proposed until Batch D. |
+| Binary codec | Proven at Payment scope, definitions-driven. The codec writes one type and reads the corpus types, dispatched on generated definition tables. A second oracle (the xrpl.js fixtures) agrees with the first on the shared corpus. | Byte-parity cross-check counts against two oracles. Byte-identical re-encodes. A definitions diff at zero. | Encode stands Payment-only, and the Number type and the MPT amount refuse in both directions. |
+| Address codec | Proven at package level. The standalone validator spell stands cast. | Round-trip and rejection counts against xrpl-py. A 266-line mutation corpus. | Census checks address shape only and never the checksum. Sigil carries the full check, and the two facts stand side by side. |
 | Amount arithmetic | Proven at stated scope. Native drops and the IOU form stand at parity. | Boundary and precision counts against the oracle. | The MPT amount form refuses, and PathSet carries the wire shape only with no path computation. |
 | Network extensions, Xahau | Proven at the Hook layer on testnet. The codec holds XRPL definitions only. | Hook validator passes. Live installs and live fires. | The Xahau definitions delta for the codec stands mapped and unbuilt, and the 8 Xahau Ledger spells stand proposed. |
 | Capability policies | Proven in pieces. One policy spell stands cast. Two policies stand enforced live on-chain. | Negative verdicts with named rules. Live rollback results. Stub checks. | Blood Covenant stands inscribed and unbuilt, and no negative-authority test suite stands run as a suite. |
@@ -45,8 +45,17 @@ Petition also proves `account_info` live against a curl control.
 The submit path stands proven live in the crypto spike, in the sign proof, and in both package capstones.
 The Pulse reader proves a Hook state read on the Xahau testnet through the node API.
 The reader returned PRICE 2600000, UPDN 2, and the stored ledger time.
-Blood Beacon, Blood Toll, Blood Height, and the other inscribed read spells stand proposed.
-No spell paginates a marked result today.
+Batch B cast the thirteen inscribed XRPL read spells on 2026-12-25.
+Beacon proves `server_info` live, with the validated pair verified against a control ledger fetch.
+Toll proves `fee` live, and Height proves `ledger` live, pinned and validated.
+Ties proves `account_lines` live, Holdings proves `account_objects` live, and Chronicle proves `account_tx` live.
+Relic proves `account_nfts` live, Market proves `book_offers` live, and Flow proves `amm_info` live.
+Echo proves `tx` live in two forms, with the transaction ID recomputed from the blob.
+Mirror proves `account_info` live from two nodes at one pinned ledger.
+Oracle carries the read frame itself, with a sixteen-name read-only allowlist.
+Consensus proves the `validators` refusal live: the public nodes refuse the admin method, and the spell renders the refusal.
+Holdings paginates a marked result to the end of the set.
+The fixture account's walk covered 44 objects at two page sizes, against an independent walker.
 
 ### Transaction types
 
@@ -62,11 +71,15 @@ No other transaction builder stands in the book.
 
 ### Ledger objects
 
-Decode renders fields for every type in a corpus of 14 fixture blobs.
+Decode renders fields for every type in a corpus of 15 fixture blobs.
 The corpus covers native Payments, IOU forms, a TrustSet, an OfferCreate, three memo shapes, an InvoiceID Payment, a Paths Payment, and both capstone blobs.
-One divergence stands on the record in the package README.
-LedgerEntryType renders as a number in Blood and as a name in the oracle.
-Ledger entry blobs stand outside the corpus.
+One divergence stood on the record in the package README.
+LedgerEntryType rendered as a number in Blood and as a name in the oracle.
+Batch B closed the divergence.
+LedgerEntryType now renders by name, from the generated definition tables.
+An AccountRoot ledger-entry fixture joined the corpus as the witness.
+Holdings stands cast as the object-level reader.
+Its live walk covered the fixture account's 44 objects, page by page, against an independent walker.
 Hook state objects stand read back live in four chapters.
 Chapter 4 read back a count of 3 in HookStateData.
 The Pulse read back PRICE, LTIME, and UPDN.
@@ -75,15 +88,19 @@ The Bloodbank read back per-sender counts of 3 and 1 and a total of 4.
 
 ### Binary codec
 
-Blood tests at the package root pass 37 of 37.
+Blood tests at the package root pass 43 of 43.
 Lint reports 0 findings.
-Decode agrees on 161 of 161 rendered lines across the 14 blobs.
+Decode agrees on 171 of 171 rendered lines across the 15 blobs.
 Every decoded blob re-encodes byte-identical to its input.
 The transaction ID hash agrees 4 of 4 against the oracle.
 Two of the four are the capstone blobs against their ledger-recorded hashes.
 The remaining core types agree 81 of 81 fields, PathSet round trips included.
-The definitions-driven generalization stands adopted in the map addendum.
-The generalization stands unbuilt, and Batch B design inherits the ruling.
+The definitions-driven generalization stands built in Batch B.
+The generator emits 351 field names, 31 types, 82 transaction types, and 31 ledger entry types, with 0 collisions.
+Decode dispatches on the generated tables, and the hand-written per-type code is gone.
+The xrpl.js fixture corpus stands vendored as a second oracle.
+The two oracles agree on the shared corpus: 18 of 18 encodes, 157 of 157 rendered lines, 18 of 18 re-encodes.
+A definitions diff tool compared the two oracles' definition sets and found 0 differences.
 
 ### Address codec
 
@@ -94,8 +111,8 @@ The count covers 20 encode cases, 3 edge accepts, and 7 refusals.
 Tag 0 and no tag stay distinct in both implementations on both networks.
 Chapter 8 of the cookbook validates the Hook-side conversions `util_accid` and `util_raddr`.
 The chapter stands validated and stub-checked at 3 of 3, with one codec cross-check.
-Blood Sigil would close the validator gap as a cast spell.
-Blood Sigil stands proposed today.
+Blood Sigil stands cast since Batch A and closes the validator gap.
+Its cross-check refuses 196 of 196 generated single-character mutations.
 
 ### Amount arithmetic
 

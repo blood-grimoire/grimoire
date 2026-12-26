@@ -63,7 +63,7 @@ A spell is **CAST** when it is built and verified, **WRITTEN** when its design i
 ### Blood Presence
 - **Repo:** [blood-grimoire/blood-presence](https://github.com/blood-grimoire/blood-presence)
 - **Capabilities:** `std.sys.Stdio` only — it practices what it reads.
-- **What it does:** the stance, read aloud. Scans a Blood program's source and renders its presence card: the services it may touch, its class (pure/stdio/io/open), law flags for the exfiltration shapes (net_with_fs, net_with_env), and a digest fingerprint of the stance. Run over the whole court, all nine cast spells stand in one presence — Host,Stdio, one shared digest, all clean. The scan ran on 2026-12-25, while the first writing still stood at nine cast spells. The scan stands in this entry as a historical reading. The book holds 22 cast spells today, and no fresh court scan stands in this entry.
+- **What it does:** the stance, read aloud. Scans a Blood program's source and renders its presence card: the services it may touch, its class (pure/stdio/io/open), law flags for the exfiltration shapes (net_with_fs, net_with_env), and a digest fingerprint of the stance. Run over the whole court, all nine cast spells stand in one presence — Host,Stdio, one shared digest, all clean. The scan ran on 2026-12-25, while the first writing still stood at nine cast spells. The scan stands in this entry as a historical reading. The book holds 37 cast spells today, and no fresh court scan stands in this entry.
 - **Receipts:** check ok, lint 0 findings, tests 4/4, court scan 9/9 on the day the scan ran, with the cross-check in agreement on every card.
 
 ### Dancing Rune Weapon
@@ -268,21 +268,29 @@ Blood Census cast on 2026-12-25, the first of this writing, on the Communion cha
 - **What it does:** a read-only XRPL account observer — the first spell of this writing to cast, standing on the Communion chain. One method only, `account_info`, rendered in a normalized shape with provenance: integer drops arithmetic (no float ever touches the number), `lsf` flag names, and a witness line naming the node, the ledger index, and the retrieval time. The account meets a shape check before the wire — shape only; the spell does not verify the address checksum, and its chapter says so. **The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
 - **Receipts:** `blood check` ok, lint 0 findings, tests 6/6, binary 1,847,296 bytes. The headline proof is a **live read**: the live testnet census matched an independent curl control on account, balance, sequence, and flags, and a checksum-valid unknown account earned the node's own `actNotFound`. The recorded fixture (ledger 792431) stands in the chapter as the labeled lab case, not as the headline proof. Cross-check AGREEs on all five cases.
 
-### Blood Ties
-- Repo: https://github.com/blood-grimoire/blood-ties
-- What it would do: Inspect trust lines: who trusts whom, for what, and how much.
+### Blood Ties — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-ties](https://github.com/blood-grimoire/blood-ties)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; plus an Fs read of the policy file, the Clock, and Stdio. Enforced: the Gate judgement runs before the request is built, the parsed policy becomes the `ClientFetchConfig`, and the response limit binds at the wire.
+- **What it does:** The spell reads one account's trust lines (account_lines) from a public node and returns them in a normalized shape with provenance. A peer argument narrows the read to the one line between the account and that peer. The peer narrowing rides the node's `peer` parameter; the control proved this node build silently ignores `peer_account`, and the chapter carries the finding. **The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 3 of 3, binary 1,854,720 bytes. The headline proof: the spell read the fixture holder's lines from the live node and matched the control row for row; the peer-narrowed read returned the single FOO line; the witness ledger matched the control's ledger reference. Cross-check `ties.py` AGREEs on all 5 cases.
 
-### Blood Relic
-- Repo: https://github.com/blood-grimoire/blood-relic
-- What it would do: Inspect NFT ownership on the ledger.
+### Blood Relic — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-relic](https://github.com/blood-grimoire/blood-relic)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; plus an Fs read of the policy file, the Clock, and Stdio. Enforced: the Gate judgement runs before the request is built, the parsed policy becomes the `ClientFetchConfig`, and the response limit binds at the wire.
+- **What it does:** The spell reads the NFTs one account holds (account_nfts) from a public node and returns them in a normalized shape with provenance. The spell decodes NFT URIs itself: text when printable, hex when not, none when absent. This node build names the result set `account_nfts`, and the spell models the key the node sends. **The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 3 of 3, binary 1,851,584 bytes. The headline proof: the spell read the fixture holder's three NFTs from the live node and matched the control row for row; the witness ledger matched the control's ledger reference. Cross-check `relic.py` AGREEs on all 3 cases.
 
-### Blood Echo
-- Repo: https://github.com/blood-grimoire/blood-echo
-- What it would do: Inspect a validated transaction and return its facts in a stable shape.
+### Blood Echo — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-echo](https://github.com/blood-grimoire/blood-echo)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; plus an Fs read of the policy file, the Clock, and Stdio. Enforced: the Gate judgement runs before the request is built, the parsed policy becomes the `ClientFetchConfig`, and the response limit binds at the wire.
+- **What it does:** The spell reads one transaction (tx) from a public node twice — once in the node's JSON form, once in its binary form — renders both, and proves the two forms are the same transaction by recomputing the transaction ID from the binary blob with the blood-xrpl codec and matching it against the hash the node reports. The codec files stand in the repo as byte-for-byte copies of blood-xrpl's, and the cross-check proves the pinning with diffs on every run. A staged mismatched pair earns `txid_mismatch` and exit 1. **The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 6 of 6, binary 1,931,840 bytes. The headline proof: the spell read the faucet XRP payment and the fixture IOU payment from the live node in both forms; the recomputed IDs matched the node's hashes and the Python hashlib recomputation on both. Cross-check `echo.py` AGREEs on all 7 cases.
 
-### Blood Mirror
-- Repo: https://github.com/blood-grimoire/blood-mirror
-- What it would do: Compare independent ledger responses and report where they disagree.
+### Blood Mirror — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-mirror](https://github.com/blood-grimoire/blood-mirror)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; plus an Fs read of the policy file, the Clock, and Stdio. Enforced: the Gate judgement runs before the request is built, the parsed policy becomes the `ClientFetchConfig`, and the response limit binds at the wire.
+- **What it does:** The spell reads one account (account_info) from two independent public nodes, pinned to the same validated ledger, and reports whether the two nodes agree. Node B is the public testnet Clio server, a different software stack reading the same ledger. A disagreement is a successful observation: agree=false, the fields named, exit 0. **The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 3 of 3, binary 1,819,072 bytes. The headline proof: the spell read the quiet fixture account from the live rippled node and the live Clio server, pinned to ledger 794979, and all four fields agreed; the cross-check's pinned controls from both nodes matched the spell's field lines. Cross-check `mirror.py` AGREEs on all 4 cases.
 
 ### Blood Covenant
 - Repo: https://github.com/blood-grimoire/blood-covenant
@@ -300,45 +308,63 @@ Blood Census cast on 2026-12-25, the first of this writing, on the Communion cha
 - Repo: https://github.com/blood-grimoire/blood-ward
 - What it would do: Reject prohibited transaction fields before a transaction moves further.
 
-### Blood Oracle
-- Repo: https://github.com/blood-grimoire/blood-oracle
-- What it would do: Return normalized ledger observations with provenance attached.
+### Blood Oracle — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-oracle](https://github.com/blood-grimoire/blood-oracle)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; plus an Fs read of the policy file, the Clock, and Stdio. Enforced: the Gate judgement runs before the request is built, the parsed policy becomes the `ClientFetchConfig`, and the response limit binds at the wire.
+- **What it does:** The spell carries one read-only XRPL method call to a public node and returns the node's answer whole: an envelope line the spell renders, then the payload exactly as the node sent it. Every other spell in the family speaks one method; Oracle is the frame they share, standing on its own. The frame's method set is a sixteen-name read-only allowlist enforced before any wire contact; a submit call earned `method_not_allowed` while the cross-check stub's request count stayed at zero. **The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 4 of 4, binary 1,830,080 bytes. The headline proof: the spell carried ledger, tx, and account_info reads at pinned references to the live node; each payload parsed to the same JSON as the control's response; server_info matched on its stable fields, with its envelope honestly showing no ledger reference. Cross-check `oracle.py` AGREEs on all 7 cases.
 
 On 2026-12-25 the court adopted SOL's Communion proposal and inscribed sixteen more spells in this writing: eight for XRPL, eight for Xahau. Same law: read-only by design. The spell computes and validates. The spell never signs, never submits.
 
 **XRPL — the Communion expansion**
 
-### Blood Holdings
-- Repo: https://github.com/blood-grimoire/blood-holdings
-- What it would do: Read the objects an account owns on the ledger — offers, escrows, checks, and more — and return them in a normalized shape with provenance. The XRPL `account_objects` read.
+### Blood Holdings — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-holdings](https://github.com/blood-grimoire/blood-holdings)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; plus an Fs read of the policy file, the Clock, and Stdio. Enforced: the Gate judgement runs before the request is built, the parsed policy becomes the `ClientFetchConfig`, and the response limit binds at the wire.
+- **What it does:** The spell reads every ledger object one account owns (account_objects) from a public node, page by page, following the node's markers to the end of the set, and returns the set in a normalized shape with provenance. The walk follows the read frame's marker laws, embedded and pinned to blood-xrpl by identical test vectors. A stuck walk renders its error and no partial set. **The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 4 of 4, binary 1,839,872 bytes. The headline proof: the spell walked the fixture holder's 44 objects from the live node at page size 2 and at the default page size, matching the independent walker's ordered set, total, and page count exactly. Cross-check `holdings.py` AGREEs on all 5 cases.
 
-### Blood Chronicle
-- Repo: https://github.com/blood-grimoire/blood-chronicle
-- What it would do: Read an account's transaction history and return it in a stable, normalized shape with provenance. The XRPL `account_tx` read.
+### Blood Chronicle — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-chronicle](https://github.com/blood-grimoire/blood-chronicle)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; plus an Fs read of the policy file, the Clock, and Stdio. Enforced: the Gate judgement runs before the request is built, the parsed policy becomes the `ClientFetchConfig`, and the response limit binds at the wire.
+- **What it does:** The spell reads one page of an account's transaction history (account_tx) from a public node and returns it in a normalized shape with provenance. account_tx returns the transactions that affected an account, not only the ones it signed; the chapter names the semantics. This method's marker is an object, and the spell models it as one. **The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 3 of 3, binary 1,857,600 bytes. The headline proof: the spell read the fixture issuer's history from the live node and matched the control row for row at two page sizes; the node's page floor (a minimum of ten entries on this build) applied to spell and control alike. Cross-check `chronicle.py` AGREEs on all 4 cases.
 
-### Blood Market
-- Repo: https://github.com/blood-grimoire/blood-market
-- What it would do: Read the offers standing on a ledger order book and return them in a normalized shape with provenance. The XRPL `book_offers` read.
+### Blood Market — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-market](https://github.com/blood-grimoire/blood-market)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; plus an Fs read of the policy file, the Clock, and Stdio. Enforced: the Gate judgement runs before the request is built, the parsed policy becomes the `ClientFetchConfig`, and the response limit binds at the wire.
+- **What it does:** The spell reads one page of offers on one book (book_offers) — an issued currency against XRP — from a public node and returns them in a normalized shape with provenance. The book is the one where the taker gets the named issued currency and pays XRP; the scope stands stated in the chapter. **The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 3 of 3, binary 1,859,072 bytes. The headline proof: the spell read the fixture book from the live node and matched the control row for row, including the full 41-offer page; the witness ledger matched the control's ledger reference. Cross-check `market.py` AGREEs on all 4 cases.
 
-### Blood Flow
-- Repo: https://github.com/blood-grimoire/blood-flow
-- What it would do: Read an automated market maker's state — its pools, liquidity, and trading fee — and return it in a normalized shape. The XRPL `amm_info` read.
+### Blood Flow — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-flow](https://github.com/blood-grimoire/blood-flow)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; plus an Fs read of the policy file, the Clock, and Stdio. Enforced: the Gate judgement runs before the request is built, the parsed policy becomes the `ClientFetchConfig`, and the response limit binds at the wire.
+- **What it does:** The spell reads one automated market maker pool (amm_info) — XRP against one issued currency — from a public node and returns its state in a normalized shape with provenance. A pool that does not exist earns the node's own `ammNotFound`, rendered verbatim. **The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 3 of 3, binary 1,846,144 bytes. The headline proof: the spell read the fixture pool from the live node and matched the control exactly; a pool that does not exist earned the node's own ammNotFound, rendered verbatim. Cross-check `flow.py` AGREEs on all 4 cases.
 
-### Blood Height
-- Repo: https://github.com/blood-grimoire/blood-height
-- What it would do: Read a ledger's header facts — index, hash, close time, and totals — and return them in a normalized shape. The XRPL `ledger` read.
+### Blood Height — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-height](https://github.com/blood-grimoire/blood-height)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; plus an Fs read of the policy file, the Clock, and Stdio. Enforced: the Gate judgement runs before the request is built, the parsed policy becomes the `ClientFetchConfig`, and the response limit binds at the wire.
+- **What it does:** The spell reads one ledger (ledger) from a public node — the validated ledger by default, or one the caller names by index — and returns it in a normalized shape with provenance. A pinned ledger is immutable, so the live pinned case compares the whole rendered line exactly. **The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 3 of 3, binary 1,852,608 bytes. The headline proof: the spell read pinned ledger 794088 from the live node and matched the control on every rendered field; the validated case's hash verified against a control read at the reported sequence. Cross-check `height.py` AGREEs on all 5 cases.
 
-### Blood Toll
-- Repo: https://github.com/blood-grimoire/blood-toll
-- What it would do: Read the network's current fee levels and return them in a normalized shape. The XRPL `fee` read.
+### Blood Toll — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-toll](https://github.com/blood-grimoire/blood-toll)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; plus an Fs read of the policy file, the Clock, and Stdio. Enforced: the Gate judgement runs before the request is built, the parsed policy becomes the `ClientFetchConfig`, and the response limit binds at the wire.
+- **What it does:** The spell reads the network's current fee view (fee) from a public node and returns it in a normalized shape with provenance. The witness states validated=false, by the method's nature: a fee view describes the open ledger, and an open ledger is not a validated one. **The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 2 of 2, binary 1,835,712 bytes. The headline proof: the spell read the live testnet node; base fee and minimum fee matched the control exactly, and the ledger index landed inside the stated window. Cross-check `toll.py` AGREEs on all 3 cases.
 
-### Blood Beacon
-- Repo: https://github.com/blood-grimoire/blood-beacon
-- What it would do: Read a server's state — validated ledger, load factor, and network facts — and return it in a normalized shape. The XRPL `server_info` read.
+### Blood Beacon — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-beacon](https://github.com/blood-grimoire/blood-beacon)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; plus an Fs read of the policy file, the Clock, and Stdio. Enforced: the Gate judgement runs before the request is built, the parsed policy becomes the `ClientFetchConfig`, and the response limit binds at the wire.
+- **What it does:** The spell reads one public node's own account of itself (server_info) and returns it in a normalized shape with provenance. The node's float fields do not render; the spell renders integer and string fields only. The public node is a cluster, and the hostid names the member that answered. **The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 3 of 3, binary 1,863,872 bytes. The headline proof: the spell read the live testnet node and matched the control on build version, network id, server state, and load factor; the node's validated (sequence, hash) pair verified against a control ledger read at that sequence. Cross-check `beacon.py` AGREEs on all 3 cases.
 
-### Blood Consensus
-- Repo: https://github.com/blood-grimoire/blood-consensus
-- What it would do: Read the network's validator list, where the server supports it, and return it in a normalized shape. The XRPL `validators` read.
+### Blood Consensus — ✅ CAST 2026-12-25
+- **Repo:** [blood-grimoire/blood-consensus](https://github.com/blood-grimoire/blood-consensus)
+- **Stance:** Open — Local — **Capabilities:** `pkg/http`'s declared set (Clock, Fs, Net, Process, Random, Scheduler), reported as declared; plus an Fs read of the policy file, the Clock, and Stdio. Enforced: the Gate judgement runs before the request is built, the parsed policy becomes the `ClientFetchConfig`, and the response limit binds at the wire.
+- **What it does:** The spell asks a node for its validator view (validators) and returns it in a normalized shape with provenance, where the node supports the call. The public nodes do not, and this chapter carries that finding in the open. The map named this spell with its condition: where the node supports the call. The public nodes refuse the admin method, the spell renders the refusal as `node_refused`, and the success render stands proven against a hand-built documented-shape fixture, labeled as such in the chapter. **The spell never signs. The spell never submits.** It speaks to COM-03, COM-06, COM-07, and COM-11.
+- **Receipts:** `blood check` ok, lint 0 findings, tests 2 of 2, binary 1,806,624 bytes. The headline proof: the spell asked the live public node and rendered its refusal as node_refused; the cross-check's curl control received the same HTTP 403 Forbidden from the same node in the same run. Cross-check `consensus.py` AGREEs on all 4 cases plus 3 evidence probes.
 
 **Xahau — the Communion expansion**
 
