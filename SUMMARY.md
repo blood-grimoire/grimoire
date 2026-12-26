@@ -85,6 +85,7 @@
 * [SanguineOS Wave 1 — the Hand Tools](strategy/SOS-WAVE-1-2026-12-25.md)
 * [Bloodhound — Search the Castle](strategy/SOS-BLOODHOUND-2026-12-25.md)
 * [Interview Rulings — Six Questions Closed](strategy/RULINGS-2026-12-25.md)
+* [Bloodlock v0 — Judge-Held Key Custody](strategy/BLOODLOCK-V0-2026-12-26.md)
 
 ## Research
 
