@@ -101,3 +101,39 @@ still serves the Wave 1 desktop. The finish is one command on Mike's
 word for this exact deploy: run the deploy, then confirm apex and www
 serve 609,892 bytes identical to the export and `/play` remains
 78,625 bytes. Then Mike's tap-through closes the build.
+
+## Errata — the tag pill overlap (2026-12-25, after Mike's tap-through)
+
+Mike's tap-through found a rendering defect. The search was fast and
+correct. In the result rows the tag pill stood on top of the result
+title. The WINDOW rows showed the fault in full. The title began under
+the pill and only its tail showed.
+
+The cause was a class name collision. The app tag carried the classes
+`bh-tag win`. The bare class `win` is the desktop window class. The
+global window rule sets `position: absolute`. The pill left the flex
+row and rendered at the title's own origin. The SPELL and HELP tags
+carried no colliding class and stood correct.
+
+The fix is a rename and nothing else. The CSS selector `.bh-tag.win`
+is now `.bh-tag.is-win`. The render code now builds the class string
+`bh-tag is-win`. The declarations did not change. No index data
+changed. No search behavior changed. No other app changed.
+
+The proof ran in Playwright with system Chromium against the new
+export. The flow ran boot, logon, desktop, Bloodhound. The queries
+convert, sigil, and oracle ran under the Sanguine skin, then under
+the Mac skin after a flip through the Begin menu, then under Sanguine
+again. Each pass measured 11 result rows. No tag box intersected its
+title box in any pass. Every tag computed to `position: static`. One
+functional check passed beside the geometry: the first convert
+result's Open button opened the Blood Scale window. The run held 35
+checks with 0 failures and 0 page errors. Before the fix the same
+harness measured the WINDOW rows with the tag and title boxes at
+identical origins: 2 intersections on convert, 1 on sigil, 1 on
+oracle, in each skin. After the fix the convert title begins 9 pixels
+after the pill's right edge. The 9 pixels are the row's flex gap.
+
+The new export is 609,898 bytes. The rename accounts for the 6-byte
+growth over 609,892. The fix deploy is HELD at Gate 0. The live page
+still serves the pre-fix Bloodhound build at 609,892 bytes.
