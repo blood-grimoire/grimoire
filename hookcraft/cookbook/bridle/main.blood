@@ -30,6 +30,40 @@
 /// - An implied price below the band rolls back with "offer
 ///   below band". An implied price above the band rolls back
 ///   with "offer above band". An in-band price accepts.
+/// Hardening pass H1 (HC-01): the band test accepts only the
+/// documented float_compare results. Chapter 5 documents the
+/// function: mode 2 tests less-than, mode 4 tests
+/// greater-than, and the return is 1 when the tested relation
+/// holds and 0 when it fails. Any other return from either
+/// comparison, a negative error code or any unexpected value,
+/// rolls back with "compare error". The guard fails closed on
+/// a comparison it cannot interpret.
+/// Hardening pass H1 (HC-02): the oracle observation binds to
+/// the asset and the policy before the band runs.
+/// - The NSPC parameter holds the namespace ID, 32 bytes. The
+///   foreign reads name the parameter value, never a silent
+///   default. A missing or short NSPC rolls back.
+/// - The CURR parameter holds the expected TakerPays currency
+///   field, 20 bytes, and the ISSR parameter holds the
+///   expected TakerPays issuer account ID, 20 bytes. A pays
+///   side that differs in either field rolls back.
+/// - The Pulse also writes LTIME, the ledger last time of the
+///   price update, 8 bytes plain big-endian. The Bridle reads
+///   LTIME by the same foreign read. The MAXA parameter holds
+///   the maximum observation age in seconds, plain
+///   big-endian. An observation older than MAXA against
+///   ledger_last_time rolls back, as does a future one.
+/// - The UNIT parameter holds the price direction and units
+///   code, plain big-endian. Code 1 stands alone as valid:
+///   the price stands in micro-units of the TakerPays asset
+///   per one whole native unit of TakerGets, pays over gets.
+///   Any other code rolls back.
+/// - The PVER parameter holds the policy version, plain
+///   big-endian. This build carries policy version 2. Any
+///   other value rolls back.
+/// - A zero price rolls back. A missing PRICE entry and a
+///   malformed PRICE entry roll back under separate names,
+///   as do a missing and a malformed LTIME entry.
 /// The fallbacks are policy choices of this chapter. The
 /// chapter states them in the open.
 namespace bridle
@@ -49,6 +83,7 @@ extern service HookApi {
     fn float_set(exponent: i32, mantissa: i64) -> i64 = "float_set"
     fn float_compare(float1: i64, float2: i64, mode: u32) -> i64 = "float_compare"
     fn float_divide(float1: i64, float2: i64) -> i64 = "float_divide"
+    fn ledger_last_time() -> i64 = "ledger_last_time"
 }
 
 /// sfAccount: type code 8, field code 1, packed as (8 << 16) | 1.
@@ -67,11 +102,18 @@ priv const COMPARE_GREATER_THAN: u32 = 4
 priv const DEFAULT_BAND_BPS: u64 = 1000
 /// The band width cap: 10000 basis points, 100 percent.
 priv const MAX_BPS: u64 = 10000
+/// The policy version this build enforces. The PVER parameter
+/// must carry this value.
+priv const POLICY_VERSION: u64 = 2
+/// The only valid price direction and units code. The UNIT
+/// parameter must carry this value: micro-units of the
+/// TakerPays asset per one whole native TakerGets unit.
+priv const PRICE_UNIT_CODE: u64 = 1
 // The cookbook namespace ID. The Pulse writes its state under
 // this namespace. The foreign read names the namespace in the
 // call. Both Hooks install under the same namespace ID in the
-// SetHook transaction. The ID stands as a byte literal at the
-// foreign read call site.
+// SetHook transaction. Since H1 the ID reaches the Hook as the
+// NSPC parameter, so the binding stands in the install itself.
 
 /// The Hook entry point.
 @export("hook")
@@ -127,6 +169,46 @@ pub fn hook(reserved: u32) -> i64 needs { HookApi } {
         return 0
     }
 
+    // The asset identity (HC-02). The serialized issued amount
+    // holds its currency field in bytes 8 to 27 and its issuer
+    // account ID in bytes 28 to 47. The CURR parameter holds
+    // the expected currency field, 20 bytes. The ISSR
+    // parameter holds the expected issuer, 20 bytes. A missing
+    // or short parameter, or any byte that differs, rolls the
+    // offer back. A price for another asset prices nothing here.
+    let curr = [0u8; 20]
+    let curr_len = HookApi.hook_param(mut curr, [67u8, 85u8, 82u8, 82u8])
+    if curr_len != 20 {
+        HookApi.rollback([110u8, 111u8, 32u8, 99u8, 117u8, 114u8, 114u8, 101u8, 110u8, 99u8, 121u8, 32u8, 115u8, 101u8, 116u8], 19)
+        return 0
+    }
+    let curr_ok = true
+    let ci2: u64 = 0
+    while ci2 < 20 {
+        if pays[8 + ci2] != curr[ci2] { curr_ok = false }
+        ci2 = ci2 + 1
+    }
+    if !curr_ok {
+        HookApi.rollback([99u8, 117u8, 114u8, 114u8, 101u8, 110u8, 99u8, 121u8, 32u8, 109u8, 105u8, 115u8, 109u8, 97u8, 116u8, 99u8, 104u8], 14)
+        return 0
+    }
+    let issr = [0u8; 20]
+    let issr_len = HookApi.hook_param(mut issr, [73u8, 83u8, 83u8, 82u8])
+    if issr_len != 20 {
+        HookApi.rollback([110u8, 111u8, 32u8, 105u8, 115u8, 115u8, 117u8, 101u8, 114u8, 32u8, 115u8, 101u8, 116u8], 20)
+        return 0
+    }
+    let issr_ok = true
+    let ii: u64 = 0
+    while ii < 20 {
+        if pays[28 + ii] != issr[ii] { issr_ok = false }
+        ii = ii + 1
+    }
+    if !issr_ok {
+        HookApi.rollback([105u8, 115u8, 115u8, 117u8, 101u8, 114u8, 32u8, 109u8, 105u8, 115u8, 109u8, 97u8, 116u8, 99u8, 104u8], 15)
+        return 0
+    }
+
     // The gets value. The 8 bytes are big-endian. The top two
     // bits are flags. The low 62 bits hold the drops value.
     let drops = ((gets[0] & 63u8).to_u64() << 56)
@@ -148,17 +230,91 @@ pub fn hook(reserved: u32) -> i64 needs { HookApi } {
         return 0
     }
 
+    // The namespace (HC-02). The NSPC parameter holds the
+    // namespace ID, 32 bytes. The foreign reads below name
+    // this value. A missing or short NSPC rolls back. No
+    // silent default namespace stands in this build.
+    let nsid = [0u8; 32]
+    let nslen = HookApi.hook_param(mut nsid, [78u8, 83u8, 80u8, 67u8])
+    if nslen != 32 {
+        HookApi.rollback([110u8, 111u8, 32u8, 110u8, 97u8, 109u8, 101u8, 115u8, 112u8, 97u8, 99u8, 101u8, 32u8, 115u8, 101u8, 116u8], 17)
+        return 0
+    }
+
+    // The policy parameters (HC-02). PVER holds the policy
+    // version, UNIT holds the price direction and units code,
+    // and MAXA holds the maximum observation age in seconds.
+    // Each stands plain big-endian in 8 bytes. A missing or
+    // short parameter rolls back under its own name. A value
+    // that differs from this build rolls back as a mismatch.
+    let vbuf = [0u8; 8]
+    let vlen = HookApi.hook_param(mut vbuf, [80u8, 86u8, 69u8, 82u8])
+    if vlen != 8 {
+        HookApi.rollback([110u8, 111u8, 32u8, 118u8, 101u8, 114u8, 115u8, 105u8, 111u8, 110u8, 32u8, 115u8, 101u8, 116u8], 21)
+        return 0
+    }
+    let pver = (vbuf[0].to_u64() << 56)
+        | (vbuf[1].to_u64() << 48)
+        | (vbuf[2].to_u64() << 40)
+        | (vbuf[3].to_u64() << 32)
+        | (vbuf[4].to_u64() << 24)
+        | (vbuf[5].to_u64() << 16)
+        | (vbuf[6].to_u64() << 8)
+        | vbuf[7].to_u64()
+    if pver != POLICY_VERSION {
+        HookApi.rollback([112u8, 111u8, 108u8, 105u8, 99u8, 121u8, 32u8, 118u8, 101u8, 114u8, 115u8, 105u8, 111u8, 110u8, 32u8, 109u8, 105u8, 115u8, 109u8, 97u8, 116u8, 99u8, 104u8], 16)
+        return 0
+    }
+    let ubuf2 = [0u8; 8]
+    let ulen2 = HookApi.hook_param(mut ubuf2, [85u8, 78u8, 73u8, 84u8])
+    if ulen2 != 8 {
+        HookApi.rollback([110u8, 111u8, 32u8, 117u8, 110u8, 105u8, 116u8, 32u8, 115u8, 101u8, 116u8], 22)
+        return 0
+    }
+    let unit = (ubuf2[0].to_u64() << 56)
+        | (ubuf2[1].to_u64() << 48)
+        | (ubuf2[2].to_u64() << 40)
+        | (ubuf2[3].to_u64() << 32)
+        | (ubuf2[4].to_u64() << 24)
+        | (ubuf2[5].to_u64() << 16)
+        | (ubuf2[6].to_u64() << 8)
+        | ubuf2[7].to_u64()
+    if unit != PRICE_UNIT_CODE {
+        HookApi.rollback([112u8, 114u8, 105u8, 99u8, 101u8, 32u8, 117u8, 110u8, 105u8, 116u8, 32u8, 109u8, 105u8, 115u8, 109u8, 97u8, 116u8, 99u8, 104u8], 23)
+        return 0
+    }
+    let abuf = [0u8; 8]
+    let alen = HookApi.hook_param(mut abuf, [77u8, 65u8, 88u8, 65u8])
+    if alen != 8 {
+        HookApi.rollback([110u8, 111u8, 32u8, 109u8, 97u8, 120u8, 32u8, 97u8, 103u8, 101u8, 32u8, 115u8, 101u8, 116u8], 24)
+        return 0
+    }
+    let maxage = (abuf[0].to_u64() << 56)
+        | (abuf[1].to_u64() << 48)
+        | (abuf[2].to_u64() << 40)
+        | (abuf[3].to_u64() << 32)
+        | (abuf[4].to_u64() << 24)
+        | (abuf[5].to_u64() << 16)
+        | (abuf[6].to_u64() << 8)
+        | abuf[7].to_u64()
+
     // The oracle price. The PRICE entry on the oracle account
     // holds the price in micro-units, plain big-endian. The
-    // foreign read names the oracle account. The state stands
-    // under the namespace both Hooks install with. A read that
-    // returns other than 8 means no price stands. The offer
-    // rolls back. The guard fails closed.
+    // foreign read names the oracle account and the NSPC
+    // namespace. A negative return means no entry stands. The
+    // offer rolls back with "no oracle price". A return of
+    // any other length means the entry stands malformed. The
+    // offer rolls back with "bad oracle price". A price of
+    // zero prices nothing. The offer rolls back with
+    // "oracle price zero". The guard fails closed at each door.
     let pbuf = [0u8; 8]
-    let nsid = [221u8, 58u8, 83u8, 129u8, 121u8, 69u8, 236u8, 175u8, 215u8, 138u8, 43u8, 166u8, 235u8, 144u8, 212u8, 179u8, 167u8, 31u8, 87u8, 190u8, 171u8, 186u8, 9u8, 132u8, 194u8, 233u8, 42u8, 55u8, 92u8, 21u8, 68u8, 81u8]
     let plen = HookApi.state_foreign(mut pbuf, [80u8, 82u8, 73u8, 67u8, 69u8], nsid, orac)
-    if plen != 8 {
+    if plen < 0 {
         HookApi.rollback([110u8, 111u8, 32u8, 111u8, 114u8, 97u8, 99u8, 108u8, 101u8, 32u8, 112u8, 114u8, 105u8, 99u8, 101u8], 1)
+        return 0
+    }
+    if plen != 8 {
+        HookApi.rollback([98u8, 97u8, 100u8, 32u8, 111u8, 114u8, 97u8, 99u8, 108u8, 101u8, 32u8, 112u8, 114u8, 105u8, 99u8, 101u8], 13)
         return 0
     }
     let price = (pbuf[0].to_u64() << 56)
@@ -169,6 +325,51 @@ pub fn hook(reserved: u32) -> i64 needs { HookApi } {
         | (pbuf[5].to_u64() << 16)
         | (pbuf[6].to_u64() << 8)
         | pbuf[7].to_u64()
+    if price == 0 {
+        HookApi.rollback([111u8, 114u8, 97u8, 99u8, 108u8, 101u8, 32u8, 112u8, 114u8, 105u8, 99u8, 101u8, 32u8, 122u8, 101u8, 114u8, 111u8], 12)
+        return 0
+    }
+
+    // The observation time (HC-02). The Pulse writes LTIME,
+    // the ledger last time at the price update, under the
+    // same namespace on the same account. The Bridle reads
+    // the entry by the same foreign read. A negative return
+    // means no entry stands. Any other length stands
+    // malformed. The age stands against ledger_last_time.
+    // A future observation and an observation older than
+    // MAXA each roll back under their own names.
+    let tbuf = [0u8; 8]
+    let tlen = HookApi.state_foreign(mut tbuf, [76u8, 84u8, 73u8, 77u8, 69u8], nsid, orac)
+    if tlen < 0 {
+        HookApi.rollback([110u8, 111u8, 32u8, 111u8, 114u8, 97u8, 99u8, 108u8, 101u8, 32u8, 116u8, 105u8, 109u8, 101u8], 8)
+        return 0
+    }
+    if tlen != 8 {
+        HookApi.rollback([98u8, 97u8, 100u8, 32u8, 111u8, 114u8, 97u8, 99u8, 108u8, 101u8, 32u8, 116u8, 105u8, 109u8, 101u8], 9)
+        return 0
+    }
+    let otime = (tbuf[0].to_u64() << 56)
+        | (tbuf[1].to_u64() << 48)
+        | (tbuf[2].to_u64() << 40)
+        | (tbuf[3].to_u64() << 32)
+        | (tbuf[4].to_u64() << 24)
+        | (tbuf[5].to_u64() << 16)
+        | (tbuf[6].to_u64() << 8)
+        | tbuf[7].to_u64()
+    let now = HookApi.ledger_last_time()
+    if now < 0 {
+        HookApi.rollback([110u8, 111u8, 32u8, 108u8, 101u8, 100u8, 103u8, 101u8, 114u8, 32u8, 116u8, 105u8, 109u8, 101u8], 18)
+        return 0
+    }
+    let nowu = now.to_u64()
+    if otime > nowu {
+        HookApi.rollback([111u8, 114u8, 97u8, 99u8, 108u8, 101u8, 32u8, 116u8, 105u8, 109u8, 101u8, 32u8, 102u8, 117u8, 116u8, 117u8, 114u8, 101u8], 11)
+        return 0
+    }
+    if nowu - otime > maxage {
+        HookApi.rollback([111u8, 114u8, 97u8, 99u8, 108u8, 101u8, 32u8, 112u8, 114u8, 105u8, 99u8, 101u8, 32u8, 115u8, 116u8, 97u8, 108u8, 101u8], 10)
+        return 0
+    }
 
     // The band. The BAND parameter holds the width in basis
     // points of the price, plain big-endian. A missing or
@@ -234,11 +435,26 @@ pub fn hook(reserved: u32) -> i64 needs { HookApi } {
         HookApi.rollback([98u8, 97u8, 100u8, 32u8, 111u8, 102u8, 102u8, 101u8, 114u8, 32u8, 97u8, 109u8, 111u8, 117u8, 110u8, 116u8], 2)
         return 0
     }
-    if HookApi.float_compare(implied, low_xfl, COMPARE_LESS_THAN) == 1 {
+    // HC-01: only the documented results stand. Chapter 5
+    // documents a return of 1 when the tested relation holds
+    // and 0 when it fails. Any other return from either
+    // comparison, a negative error code or any unexpected
+    // value, rolls back with "compare error" and code 7.
+    let cmp_low = HookApi.float_compare(implied, low_xfl, COMPARE_LESS_THAN)
+    if cmp_low != 0 && cmp_low != 1 {
+        HookApi.rollback([99u8, 111u8, 109u8, 112u8, 97u8, 114u8, 101u8, 32u8, 101u8, 114u8, 114u8, 111u8, 114u8], 7)
+        return 0
+    }
+    if cmp_low == 1 {
         HookApi.rollback([111u8, 102u8, 102u8, 101u8, 114u8, 32u8, 98u8, 101u8, 108u8, 111u8, 119u8, 32u8, 98u8, 97u8, 110u8, 100u8], 3)
         return 0
     }
-    if HookApi.float_compare(implied, high_xfl, COMPARE_GREATER_THAN) == 1 {
+    let cmp_high = HookApi.float_compare(implied, high_xfl, COMPARE_GREATER_THAN)
+    if cmp_high != 0 && cmp_high != 1 {
+        HookApi.rollback([99u8, 111u8, 109u8, 112u8, 97u8, 114u8, 101u8, 32u8, 101u8, 114u8, 114u8, 111u8, 114u8], 7)
+        return 0
+    }
+    if cmp_high == 1 {
         HookApi.rollback([111u8, 102u8, 102u8, 101u8, 114u8, 32u8, 97u8, 98u8, 111u8, 118u8, 101u8, 32u8, 98u8, 97u8, 110u8, 100u8], 4)
         return 0
     }

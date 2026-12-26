@@ -1,0 +1,152 @@
+{
+ "chapter": "bridle-the-offer-guard",
+ "pass": "H1 (HC-01 + HC-02)",
+ "network": "xahau-testnet",
+ "wasmSha256": "7B4E3D8C2CAA74D5423C2806236605A27C154209A70C65583661DFC388AE7FE7",
+ "oracle": "r4guYJDvTY2dPid6g6qAjBzxChi1ug3a7S",
+ "updater": "rwToxfqrxLMeS7ei78DqVL4twTa9mUYjf9",
+ "trader": "rMFsc3MSs2nBD3GWTcapp8eT7qnrqBgkKS",
+ "issuer": "rBydXexc5xJpBYyfe5CQSd4npJ9VKJqEz",
+ "oracleInstall": {
+  "hash": "AF7E19447FD7502DA7B079E0FDF7C933E08AF0CA49C144E628BCF2CB662AABE5",
+  "result": "tesSUCCESS"
+ },
+ "pricePost": {
+  "hash": "21ADFD5A26943F7BCEC5F832989AFC0DF34134038EE4BA637E1B1BB9024FC5D0",
+  "result": "tesSUCCESS",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "ok",
+    "HookStateChangeCount": 4,
+    "HookEmitCount": 0
+   }
+  ]
+ },
+ "oracleReadBack": {
+  "account": "r4guYJDvTY2dPid6g6qAjBzxChi1ug3a7S",
+  "namespace": "DD3A53817945ECAFD78A2BA6EB90D4B3A71F57BEABBA0984C2E92A375C154451",
+  "PRICE": {
+   "index": "EE7E61A7EFD4E61DE1B496DC314308E2B206F79399AAFD913CD300AF00979652",
+   "HookStateData": "000000000027AC40",
+   "value": 2600000,
+   "PreviousTxnID": "8097F0982E18F946BB6FCBAB92F0DACB174E138F6C7C7F274B7EBB7EFDE8F054"
+  },
+  "LTIME": {
+   "index": "02DE6850BB51B1BB978139BF5F40F3A2A6A82A3129A92FBD73AA13B3BCA14655",
+   "HookStateData": "0000000032C24388",
+   "value": 851592072,
+   "PreviousTxnID": "21ADFD5A26943F7BCEC5F832989AFC0DF34134038EE4BA637E1B1BB9024FC5D0"
+  },
+  "UPDN": {
+   "index": "60160FDE99E5277D093650182C09D7A3978E1752DBE0CD4BB770F617C9093F67",
+   "HookStateData": "0000000000000002",
+   "value": 2,
+   "PreviousTxnID": "21ADFD5A26943F7BCEC5F832989AFC0DF34134038EE4BA637E1B1BB9024FC5D0"
+  },
+  "priceMicro": 2600000,
+  "priceUnits": "2.600000",
+  "ledgerTime": 851592072,
+  "ledgerTimeISO": "2026-12-26T09:21:12.000Z",
+  "updateCount": 2
+ },
+ "trustSet": {
+  "hash": "007B92717A6717FB388E98B188F0DD4A6D4F8A2BC990491C73E83B5706B61C6E",
+  "result": "tesSUCCESS"
+ },
+ "parameters": {
+  "ORAC": "EDE6B8C93C3CD95B45109C5A4EE8DB64A291276B",
+  "BAND": "1000 basis points (10 percent)",
+  "oraclePriceMicro": 2600000,
+  "NSPC": "DD3A53817945ECAFD78A2BA6EB90D4B3A71F57BEABBA0984C2E92A375C154451",
+  "CURR": "0000000000000000000000004252440000000000",
+  "ISSR": "02136E8A30DB940F7F1492439CFC1CE9903A7883",
+  "PVER": "2",
+  "UNIT": "1 (micro-units of TakerPays per whole native TakerGets)",
+  "MAXA": "300 seconds"
+ },
+ "install": {
+  "hash": "A018203AE3A06701A4AEEC82D1411F6D2C02D7AD7A7C80876CEE9A622F7C1F9C",
+  "result": "tesSUCCESS",
+  "executions": []
+ },
+ "hookObjects": [
+  {
+   "HookHash": "AFE69653647A29D7A3DC314AA456D0F43CCC7EEA768118A252A49BE9EBA0DF33"
+  }
+ ],
+ "offers": [
+  {
+   "label": "a-in-band-2.6",
+   "takerPaysValue": "26",
+   "hash": "045B7E35517BCE89014FCD7C4AB8D2256FFEEB61F47B3D8FBEE5AB70EC6E02D0",
+   "result": "tesSUCCESS",
+   "ledger": 15252877,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "b-above-band-4.0",
+   "takerPaysValue": "40",
+   "hash": "00B78C15B833278C49E3FA3FC73C10F2AECBC389EF6235C05DA5189841C44B08",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15252879,
+   "executions": [
+    {
+     "HookReturnCode": "4",
+     "HookReturnString": "offer above band",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "c-below-band-2.0",
+   "takerPaysValue": "20",
+   "hash": "53E0BD42B9C0198EE2CE5470F4EB4D05B9A19D72F4442E291A4172968A136D48",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15252880,
+   "executions": [
+    {
+     "HookReturnCode": "3",
+     "HookReturnString": "offer below band",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ]
+  }
+ ],
+ "offersStanding": [
+  {
+   "OfferSequence": 851591959,
+   "TakerGets": "10000000",
+   "TakerPays": {
+    "currency": "BRD",
+    "issuer": "rBydXexc5xJpBYyfe5CQSd4npJ9VKJqEz",
+    "value": "26"
+   }
+  }
+ ],
+ "paymentOut": {
+  "hash": "E6CFEEEA0EA665A1EE934411EB342928628C7D27B183FDCEF2C333A9B6ED65D7",
+  "result": "tesSUCCESS",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "ok",
+    "HookStateChangeCount": 0,
+    "HookEmitCount": 0
+   }
+  ]
+ },
+ "offerCancel": {
+  "hash": "E401571FBA7BB2F5EAC01F33D004999B83C3C859EB12DDD6261DA6033BA8485D",
+  "result": "tesSUCCESS"
+ }
+}
