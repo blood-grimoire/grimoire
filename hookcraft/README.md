@@ -20,6 +20,7 @@ This folder is the learning hub for that work. It holds research reports, audit 
 - `research/` holds full research reports.
 - `log/` holds numbered log entries. Each entry covers one stage or one lesson.
 - `cookbook/` holds the Hook API cookbook. One chapter covers one Hook API function family.
+- `../strategy/CASTLE-DESIGN-2026-12-26.md` holds the Castle design record. The record composes proven Hooks into a testnet spectacle. The record is design only.
 
 ## Current state
 
@@ -30,5 +31,6 @@ This folder is the learning hub for that work. It holds research reports, audit 
 - Stage S4 is complete. A Blood Hook with a rule decides on the testnet. Log entry 0005 holds the record.
 - The Hook API cookbook is complete. Eight chapters cover eight function families. Log entry 0006 holds the record.
 - The plan uses Xahau testnet only. The plan uses no keys. The plan sends no mainnet transaction.
+- The Castle design record stands written on 2026-12-26. The record proposes a testnet defense spectacle. Mike has not authorized a Castle build.
 
 *Agents bound by Blood.*

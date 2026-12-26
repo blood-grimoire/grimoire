@@ -84,3 +84,9 @@ A Hook runs only when a transaction touches the account. A Hook has no timer. A 
 The ruled order stands complete. Mike ruled a queue of four builds on 2026-12-25: the Cage, the Oracle Keeper, the Splitter, and the Tip Jar with Memory. All four stand built at proof level live-fired: the Cage as Ribcage (log 0007), the Oracle Keeper as the Pulse (log 0008), the Splitter as Transfusion (log 0009), and the Tip Jar with Memory as the Bloodbank (log 0010).
 
 The second ruled queue stands complete. Mike ruled a queue of six builds on 2026-12-25, in the order typed: the Offer Guard, the Time Vault, the Faucet Guard, the Invoice Gate, the Two-Key Rule, and the Heartbeat Vault. All six stand built at proof level live-fired: the Offer Guard as the Bridle (log 0011), the Time Vault as the Hourglass (log 0012), the Faucet Guard as the Valve (log 0013), the Invoice Gate as the Toll (log 0014), the Two-Key Rule as the Dual (log 0015), and the Heartbeat Vault as the Vigil (log 0016). All ten entries in this backlog now stand built at proof level live-fired.
+
+## Design record — the Castle (2026-12-26)
+
+Status: DESIGN ONLY. Mike ruled a design record first on 2026-12-26. No Castle build stands authorized.
+
+The Castle is a composition and spectacle design. The Castle is not an eleventh backlog Hook. The design record stands at `strategy/CASTLE-DESIGN-2026-12-26.md`. The record composes the proven Hooks into a role-isolated testnet wall. The record names the composition gaps and the decisions that stand with Mike.
