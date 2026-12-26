@@ -2,6 +2,20 @@
 
 The court records public Blood work by other builders. Each entry states the claim and the scope of the claim. The court files sightings only. A sighting is not an endorsement and not a partnership.
 
+## 2026-12-25 — blood-web3: a Solana accelerator with Blood inside
+
+- Source: a page link from Mike in the Blood lane, 2026-12-25. The lane read the project page firsthand and verified the repo record through the GitHub API. Full notes sit in `research/blood-web3-2026-12-25.md`.
+- Repo: `echohtp/blood-web3`. License: MIT. Created 2026-12-25. Stars: 0 at the lane read. Distribution is the npm package `blood-web3` at version 1.0, and no GitHub release stands published.
+- The work: one import at the top of an existing app monkey-patches the slow functions of Solana web3.js in place, and no call in the app changes. Reply parsing gets a small check per reply kind. Transaction building, writing, and reading run accelerated for legacy and v0 formats, with v1 read. Base58, program address, and token address work runs as WebAssembly written in Blood. Signing in Node, Bun, and Deno uses the runtime native ed25519, and the page states plainly that signing does not use Blood.
+- The verification shape is the design: the package checks itself before first use against the app own web3.js, and web3.js keeps any part that differs. A check mode runs every call twice and warns on any difference. Anything unusual falls back to the original function, and `unpatch()` restores everything.
+- The disclosures stand up front on the page: the monkey-patching warning in the author own framing, the web3.js 1.x limit with `@solana/kit` untouched, the browser signing limit, the key-held-in-memory behavior with a `forget()` call, and the warning that Blood itself is early pre-alpha.
+- The claims stand as author claims with the stated methodology, the median of nine rounds with every result compared and network wait excluded: 5,000 accounts load 38 times faster on Node 24 and 10 times faster in Chrome, version 1.0 passes the web3.js suite of 504 tests, and against the official Rust Solana crates the large loads finish sooner while single-transaction work stays much faster in Rust. The page prints the loss beside the wins. The court files the numbers as claims.
+- The repo carries no `blood-lang` topic. The awesome-blood discovery machinery will not see the repo until the author adds the tag. This repo is the fifth sighting in one day with the same gap: Autopsy, Bediz, Bloodshot, Bloodscreen, and this one.
+- GitHub's language meter reads the repo as JavaScript. The Blood source compiles to the WebAssembly the package ships.
+- The court scope stands plain: the tool serves Solana, not XRPL, and no court use stands proposed. The sighting is the second ledger-adjacent Blood project on record, after the court own work. Its self-checking, fall-back-on-doubt design is the closest match outside the court to the court own discipline in shipped form.
+- The court has not run the package. No trial and no adoption stands ordered. Either one needs the word from Mike.
+- Relation to the court: none. The court made no contact.
+
 ## 2026-12-25 — Bloodscreen: a screen recorder in Blood
 
 - Source: a filing from Mike, 2026-12-25, evaluated in the main chat. Full notes sit in `research/bloodscreen-2026-12-25.md`. The lane verified the repo record through the GitHub API.

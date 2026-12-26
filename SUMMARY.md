@@ -88,6 +88,7 @@
 * [Autopsy — Agent-Native Search in Blood](research/autopsy-2026-12-25.md)
 * [Bloodscreen — a Screen Recorder in Blood](research/bloodscreen-2026-12-25.md)
 * [Bloodshot — the Official Film Studio in Blood](research/bloodshot-2026-12-25.md)
+* [blood-web3 — a Solana Accelerator with Blood Inside](research/blood-web3-2026-12-25.md)
 * [Hemoglobin — a Web Browser Written in Blood](research/hemoglobin-notes.md)
 * [Clot — an Agent Camera Written in Blood](research/clot-notes.md)
 * [Oh-My-Blood — an Agent Harness in Blood](research/omb-notes.md)
