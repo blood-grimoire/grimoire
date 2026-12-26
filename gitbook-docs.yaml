@@ -1,0 +1,5 @@
+structure:
+  readme:
+    file: README.md
+  summary:
+    file: SUMMARY.md
