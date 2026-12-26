@@ -2,6 +2,18 @@
 
 The court records public Blood work by other builders. Each entry states the claim and the scope of the claim. The court files sightings only. A sighting is not an endorsement and not a partnership.
 
+## 2026-12-25 — sTLA+: the TLA+ tools, ported to Blood
+
+- Source: a link from Mike, 2026-12-25. Full notes sit in `research/stlaplus-2026-12-25.md`.
+- Repo: `vjeux/stlaplus`. Author: vjeux (Christopher Chedeau). License: MIT. Created 2026-12-23. Stars at filing time: 3.
+- The work: a line-by-line port of the TLA+ tools from Java to Blood. The parser, the TLC model checker, the PlusCal translator, the typesetter, the formatter, the XML exporter, and a REPL stand in one native program with no JVM. The tlapm proof manager and its provers (Zenon, Z3, LS4, and the Isabelle part) ride in the same port. A browser build runs the parser, the translator, and the model checker as WebAssembly.
+- The reference is tlaplus at commit `7c00e6c4f` (TLC 2026.12.16). The build pins Blood 0.0.22. The court pin is 0.0.23.
+- The verification record is the court porting contract at industrial scale. A differential harness runs the Java tools and the port on the same input and compares all output, exit codes, and files written. The README record of 2026-12-24: parser and three sibling tools at 1,162 of 1,162 each, PlusCal at 148 of 148, the model checker at 167 of 167 example models and 431 of 431 test models, random expressions past 200,000 with no disagreement, and tlapm at the same proof obligations as the original in 579 modules, 6,217 obligations. The exceptions stand named in the same record: one locale combination of 20,000 differs, and 1.5% of 120,000 random regular expressions differ.
+- The missing list stands in the open: no HTTPS, no stack traces, most of the Java library absent, long model checker runs at 1.2 to 1.7 times the Java time, and the provers absent from the browser build. The README calls the Isabelle part a translation compared with the original, not a verified program, and tells the reader to let Isabelle check a result that matters.
+- The court interest is twofold. A real state-space model checker in Blood bears on the shared policy core research direction: one policy, two compilations, and invariants checked over every action sequence. The repo `DESIGN.md` and the `tests/compare` harness stand as named study references.
+- The court has not run the program. No trial and no adoption stands ordered. Either one needs the word from Mike.
+- Relation to the court: none. The court made no contact.
+
 ## 2026-12-25 — microGPT in pure Blood
 
 - Source: an X post by @TheVixhal, 2026-12-24. The main chat mined the post and the repo on 2026-12-25.
