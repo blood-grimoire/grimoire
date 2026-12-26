@@ -1,0 +1,23 @@
+name: check-registry
+
+# Checker-only CI, by Mike's ruling of 2026-12-25. This workflow runs
+# the registry checker and nothing else: Python only, no Blood
+# toolchain, seconds per run. The Blood test suites stay local under
+# the court's local-battery-first rule.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Run the registry checker
+        run: python3 tools/check_registry.py
