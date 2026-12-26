@@ -2,6 +2,21 @@
 
 The court records public Blood work by other builders. Each entry states the claim and the scope of the claim. The court files sightings only. A sighting is not an endorsement and not a partnership.
 
+## 2026-12-25 — SGL for Blood: a game library shelf in Blood
+
+- Source: Mike spotted the repo himself, and the main chat reviewed it on 2026-12-25. Full notes sit in `research/sgl-blood-2026-12-25.md`. This entry files the review record as given.
+- Repo: `stevepryde/sgl-blood`. License files stand dual in the tree, MIT and Apache, and GitHub's license meter reads NOASSERTION. Created 2026-12-24. Stars: 0 at the review read. No GitHub release stands published.
+- The work: Steve's Game Library, ported from the author own Rust original to Blood. SGL is a modular collection of game-building libraries, and the author states in the open that SGL is not an engine. The user keeps their own window, main loop, and GPU submission, and imports only the packages the user needs.
+- The tree holds 579 `.blood` files. This count makes SGL one of the largest Blood codebases the court has yet found outside the Anomaly org, and larger than BloodQL at 252 files.
+- The shelf stands as author claims, and the court files the shelf as claims: a retained 3D PBR renderer with glTF scenes, animation, IK, spring bones, motion matching, shadows, global illumination, and water, a 2D canvas renderer with sprites, Aseprite sheets, 2D lights, and an immediate-mode UI, a stylized WGSL renderer with ocean and weather, post effects with SSR and TAA, AMD FidelityFX FSR 3.1.4 upscaling as a Blood package, a deterministic fixed-step core with BLAKE3 hashing, a seeded RNG, client prediction, and replay, deterministic physics in 2D and 3D, netcode over UDP and WebSocket, spatial audio with HRTF and room reverb, MP4 capture, and pure-Blood zero-FFI format libraries for glTF and GLB, KTX2, BC1 to BC7 textures, TrueType fonts, and MikkTSpace tangents. The author states his verification flow in the open: `blood check`, `blood lint`, and `blood test`.
+- Every major subsystem ships a behavioral spec. The specs cover ownership, determinism, wire formats, and lifetimes. The author writes contracts the way the court does.
+- The court interest stands threefold. The deterministic core with replay rhymes with the court own beliefs, in Bloodshot's deterministic frames and in the court divergence-suite discipline. The zero-FFI glTF parser touches the court GLB work directly. If Blood games grow here beyond Bloodhook Defense, this shelf is where they would be built from.
+- The repo ships an AGENTS.md. The author built the repo agent-legible, and that stands as a signal on its own.
+- The caveats stand on the record. The project pins Blood 0.0.22, one patch behind the court pin of 0.0.23, and the pin drift matches the other sightings of the day. Host support leans to macOS and to browser and headless wgpu, and the project lists no Windows native host.
+- The repo carries no topics at all, and no `blood-lang` topic. The awesome-blood discovery machinery will not see the repo until the author adds a tag. The gap stands again.
+- The court has not run the project. No trial and no adoption stands ordered. Either one needs the word from Mike.
+- Relation to the court: none. The court made no contact.
+
 ## 2026-12-25 — BloodQL: a database GUI in Blood, with the court law inside
 
 - Source: a repo link from Mike in the Blood lane, 2026-12-25, in his words "this one looks promising". The lane verified the repo record through the GitHub API and read the repo tree and the README firsthand. Full notes sit in `research/bloodql-2026-12-25.md`.
