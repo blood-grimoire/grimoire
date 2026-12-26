@@ -110,7 +110,7 @@ The current position stands plain. 41 spells stand at Cast. Qualification stands
 
 ## The book is complete
 
-All fourteen spells of the first writing stand cast, with Level 1 and Level 2 checks passed. This line closes the first writing only. The chapters below this line are closed. The writings after the first stand open below, and the book as a whole stands open.
+All fourteen spells of the first writing are cast, with Level 1 and Level 2 checks passed. This line closes the first writing only. The chapters below this line are closed. The writings after the first stand open below, and the book as a whole stands open.
 
 
 ---
