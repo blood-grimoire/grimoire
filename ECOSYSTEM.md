@@ -2,6 +2,18 @@
 
 The court records public Blood work by other builders. Each entry states the claim and the scope of the claim. The court files sightings only. A sighting is not an endorsement and not a partnership.
 
+## 2026-12-26 — buildwithblood.com: the community showcase
+
+- Source: a link from Mike in the Blood lane, 2026-12-26. The lane read the page firsthand at about 2:24 PM PT the same day.
+- The site: buildwithblood.com, titled "Built with Blood". A community showcase of Blood-language projects, headed "Community builds · Dec 2026". The page counts 69 projects and 66 builders.
+- The feed is the timeline. The site states its entries come straight from X posts, and the submission path stands in the open: comment under a linked X post with your build, in the site's own words, "we'll add the coolest ones here." No repo crawl and no registry stand behind the list. What was never posted in public does not appear.
+- Each build carries before-and-after benchmark bars drawn to the builder's stated factor. The bars are the builders' own numbers rendered as graphics. The court files them as author claims, not verified by the court, in the standing standard of this book.
+- Per-builder cards carry X view and like totals, and the page claims 780,724 combined views. The court files the total as the site's own claim.
+- Projects the court already tracks stand listed: BloodQL at #8, clot at #12, baronunread's Blood Oath at #16, and FullBleed and BloodDB beside them.
+- The court stands absent. Searches of the page for "Grimoire" and for "XRPL" return nothing: no Blood Grimoire, no blood-xrpl, and no XRPL work of any kind stands in the showcase. The absence is mechanical, and the ecosystem survey of 2026-12-25 named the same shape from the other side — the showcase feeds on public X posts, and the court's work is not on that timeline.
+- No submission stands made. A listing rides on Mike's public announcement of the court's work, and Mike holds that announcement for his own timing, ruled in the main chat on 2026-12-26. The court does not file itself into a timeline-fed showcase ahead of that word.
+- Relation to the court: none. The court made no contact.
+
 ## 2026-12-26 — Bloodwright: Playwright rebuilt in Blood
 
 - Source: an X post by @thimorrowr, 2026-12-26. Full notes sit in `research/bloodwright-2026-12-26.md`. The facts stand verified from the other side and confirmed against the GitHub API record the same day. The court ran nothing and installed nothing.
