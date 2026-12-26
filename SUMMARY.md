@@ -86,6 +86,7 @@
 * [Blood Oath — an Authentication Library in Blood](research/blood-oath-baronunread-2026-12-25.md)
 * [Bloodyframes — Videos from Code](research/bloodyframes-2026-12-25.md)
 * [Autopsy — Agent-Native Search in Blood](research/autopsy-2026-12-25.md)
+* [Bloodscreen — a Screen Recorder in Blood](research/bloodscreen-2026-12-25.md)
 * [Bloodshot — the Official Film Studio in Blood](research/bloodshot-2026-12-25.md)
 * [Hemoglobin — a Web Browser Written in Blood](research/hemoglobin-notes.md)
 * [Clot — an Agent Camera Written in Blood](research/clot-notes.md)

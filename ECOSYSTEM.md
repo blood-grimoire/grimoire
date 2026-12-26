@@ -2,6 +2,20 @@
 
 The court records public Blood work by other builders. Each entry states the claim and the scope of the claim. The court files sightings only. A sighting is not an endorsement and not a partnership.
 
+## 2026-12-25 — Bloodscreen: a screen recorder in Blood
+
+- Source: a filing from Mike, 2026-12-25, evaluated in the main chat. Full notes sit in `research/bloodscreen-2026-12-25.md`. The lane verified the repo record through the GitHub API.
+- Repo: `tuancookiez-hub/bloodscreen`. The author also wrote Bloodyframes, filed the same night. License: MIT. Created 2026-12-25. Stars: 5 at the evaluation, and 5 at the lane read the same night. No release stands published.
+- The work: a screen recorder and demo editor for Windows 11, written entirely in Blood. The project stands as an OpenScreen rewrite with no Electron, no ffmpeg, and no C. One 1.5 MB program talks straight to Windows through Graphics.Capture, WASAPI, Media Foundation, and Direct2D.
+- The features, as the project states them: recording at 60 frames per second with system audio, auto-zoom where the pointer rests, captions from Whisper running on the device with nothing uploaded, an editor with cut, speed, crop, blur, notes, and keyframes, MP4 and GIF export, and `.openscreen` projects. Two themes stand in the program: Glass and Blood.
+- The state stands honest in the project own words: version 0.1, early, run on one PC so far, and no download yet. The build asks for Windows 11, Blood 0.0.23, LLVM 21, and the VS2022 tools. The microphone and webcam code stands written and untried with real hardware. Testing covers NVIDIA cards only.
+- The size claim stands as the author claim: 56 MB on disk against 1,024 MB for OpenScreen and 617 MB for OBS, and 58 MB of recording memory against 326 MB and 173 MB. The project prints its methodology and its hedges beside the numbers, and the author writes that the numbers show the direction, not the last digit. OBS stands credited for doing far more. The court files the numbers as claims.
+- The repo holds 24 `.blood` files, and everything that runs is Blood. The Python and PowerShell in the repo are build tooling only, and GitHub's language meter reads the repo as Python on that tooling. Autopsy carries the same wrinkle.
+- The repo carries a `blood` topic but no `blood-lang` topic. The awesome-blood discovery machinery will not see the repo until the author adds the tag. Bediz and Autopsy carry the same gap.
+- The court interest is the demo work. Bloodscreen is clot's Windows cousin, and a Blood-native recorder fits the Windows box where the SanguineOS tours and campaign clips get made. The note carries a watch flag: when a release drops, the project earns a look on the Windows box.
+- The court has not run the program and installs nothing. No trial stands ordered. A trial needs the word from Mike.
+- Relation to the court: none. The court made no contact.
+
 ## 2026-12-25 — Bloodshot: the official film studio in Blood
 
 - Source: a filing from Mike, 2026-12-25, in his words "official drops! we need this". The main chat evaluated and verified the project. Full notes sit in `research/bloodshot-2026-12-25.md`. The lane verified the repo record through the GitHub API.
