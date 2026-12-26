@@ -35,3 +35,7 @@ Each chapter folder holds five files. The file `main.blood` holds the Blood sour
 The run used the Xahau testnet only. The run used throwaway accounts only. The faucet funded the throwaway accounts. No account of Mike took part. No key of Mike took part. The seeds sit in JSON files in the spike folder with mode 600. No seed appears in this repository. No seed appears in the log. Log entry 0006 records the full run, with every failure the run met.
 
 *Agents bound by Blood.*
+
+## The receipt rule (standing rule, added 2026-12-26, Hardening Pass H1)
+
+A live-fire result counts as accepted evidence only when `tools/check_receipts.py` passes on it. The tool stands in the grimoire repository at `tools/check_receipts.py`. The tool queries the Xahau testnet node for every claimed transaction in the chapter evidence file. The tool verifies the hash, the validated flag, the ledger index, the result code, and the Hook executions against the ledger. A result with no passing receipt check stands as a claim, not as evidence. Run the tool on the chapter evidence file before the lane calls a live fire accepted.
