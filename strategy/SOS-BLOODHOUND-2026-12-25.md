@@ -137,3 +137,15 @@ after the pill's right edge. The 9 pixels are the row's flex gap.
 The new export is 609,898 bytes. The rename accounts for the 6-byte
 growth over 609,892. The fix deploy is HELD at Gate 0. The live page
 still serves the pre-fix Bloodhound build at 609,892 bytes.
+
+## Tap-through receipt — 2026-12-25
+
+The overlap fix deployed to bloodgrimoire.com on 2026-12-25. The
+deploy saved the rollback artifact first. The apex and the www host
+serve 609,898 bytes each. Each copy is byte-identical to the fixed
+export. The /play route still serves 78,625 bytes, unchanged.
+
+Mike ran the tap-through after the fix deploy. His verdict at 23:18
+PT was one word: "perfect." The tap-through is GREEN. The Bloodhound
+build, the overlap fix, and both deploys now stand confirmed by the
+owner.
