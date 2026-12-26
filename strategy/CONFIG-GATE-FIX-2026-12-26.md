@@ -160,3 +160,45 @@ house now verifies its config against the 46-event prefix,
 replays the run under it, and pays. The expected verdict is
 `issued`, with the reward entries landing on Terramike's
 trail on top of the 47 events standing.
+
+## Tap-through — the button claim and the trail (2026-12-26, ~2:34 PM PT)
+
+Mike claimed a fresh Major Blood run from his iPhone
+through the in-game **Claim XP** button (the session
+hand-off flow): waves held 5, score 2463, greens docked
+27. The house paid it as ONE claim:
+
+- seq 47 — `xp_gain` 104 XP, tx
+  `1A5BB15A25A429A1CBAD1400A84999D3D7991BCA8F6383C43081F0C97EFFDAA3`,
+  ledger 109260135 (104 = 10×5 waves + 2×27 docked);
+- seq 48–53 — six `boss_kill` entries ×25 XP, ledgers
+  109260137–109260147.
+
+Total: +254 XP for the run.
+
+Terramike now stands at **54 events, 1,864 XP, LEVEL 8**,
+derived stats STR 107 / DEX 16 / VIT 64 / INT 32 /
+WIS 28 / LUK 8 (50 lifetime boss_kills), chain VALID
+end-to-end (verified read-only from the mainnet house
+trail via s1.ripple.com).
+
+**Display note, recorded honestly:** the game's
+confirmation line read "XP 1610 → 1839" because the page
+read the sheet mid-issuance — five of the six boss_kill
+entries had landed when it looked; the sixth validated
+moments later. The trail was never wrong; the
+confirmation display can still catch an issuance
+mid-flight, and the converged sheet reads 1,864. Named
+as a cosmetic residual, not yet fixed.
+
+**Status split:**
+
+- The session-claim build's tap-through is **GREEN** —
+  a button claim via the hand-off, on iOS, paid in full.
+- The config-gate fix's other tap-through — Mike's saved
+  claim from the refused run (xp_gain fingerprint
+  170 = 10×9 + 2×40, plus its boss_kill burst) — has
+  **NOT** been submitted as of this check: no such
+  entries exist on the trail. It remains payable via
+  the loader paste path (unique-prefix verification at
+  height 46).
