@@ -45,3 +45,11 @@ The run used the Xahau testnet only. The run used throwaway accounts only. The f
 Backlog build 9 stands complete at proof level live-fired. The cookbook now holds a two-key spend rule: an approval in state, a window on the clock, and a consume on the spend. The next build in the ruled order is the Heartbeat Vault.
 
 *Agents bound by Blood.*
+
+## Hardening addendum — 2026-12-26 (HC-07, Pass H1)
+
+The future-timestamp fail-open recorded in the design compromises above is closed. The original text stated it plainly: an approval from a later ledger time than the spend read as fresh. SOL's review (HC-07) ruled that condition must reject. The spend door now tests ATIM against the ledger time before the age test: an approval timestamp in the future rolls the spend back with "approval from future" and code 8, and the approval stands unconsumed.
+
+Evidence. The Node stub check passes 18 cases of 18: the original 15, plus a knock at T+500, a spend at T+450 rolling back "approval from future" with ATIM unchanged at T+500, and the same approval spending inside its window at T+510. The fixed module rebuilt through the pipeline at 3,684 bytes, validator `valid: true`, and live-fired fresh on the Xahau testnet. The file `hookcraft/cookbook/dual/live-evidence-h1.json` holds the record; the original `live-evidence.json` stands untouched. Install `B2B563D064F99EE807FBFA611F4940A8DFA3C9E5FA8B421ED8596CB893D24438`, tesSUCCESS. Knock `2A1E2659E9B7E1BE689ADD888106C83163ECBD520C03DF2F639A659422080105`, "approved", ATIM 851591831. Big spend `332B27E4EDA5A3D1919973CF041849EE36842C58E41E3C0E089B925C95FF1D58`, tesSUCCESS, ATIM read back 0. Big spend again `8990BFEE267C39FED7AC4F234860E14EE28916951610A404FF5BE82BD475D11E`, tecHOOK_REJECTED, "no approval".
+
+The future case is stub-proven only, stated in the open: a live knock writes ATIM from `ledger_last_time` itself, so no live knock can produce a future ATIM, and forging one would need a Hook-state write no transaction in this shape can make. The chapter also gains a specification-only section, DUAL v2 — transaction-bound approval, which binds approval to a canonical transaction representation through the existing Blood Oath / Blood Tribunal construction. Nothing of v2 is built.

@@ -43,9 +43,13 @@
 ///   2. WIN holds the window in seconds, plain big-endian.
 ///   A missing or short WIN falls back to 3600, one hour.
 ///   A WIN of 0 reads as the fallback. An approval from a
-///   later ledger time than the spend reads as fresh. The
-///   clock skew case fails open by one window at most, and
-///   the chapter states the shape in the open.
+///   later ledger time than the spend (ATIM greater than
+///   the ledger time at the spend) rolls back with
+///   "approval from future" and code 8. HC-07 correction,
+///   2026-12-26: the earlier shape read a future approval
+///   as fresh and failed open. A future timestamp is not
+///   evidence of a past approval, so the spend fails
+///   closed and the approval stands unconsumed.
 /// - A failed ledger time read on the spend door rolls
 ///   back with "no ledger time" and code 6.
 /// - A fresh approval is consumed. The Hook writes eight
@@ -283,14 +287,18 @@ pub fn hook(reserved: u32) -> i64 needs { HookApi } {
     if win == 0 { win = DEFAULT_WIN }
 
     // The age test. The clock must answer. The age runs by
-    // subtraction. An approval from a later ledger time
-    // than the spend reads as fresh.
+    // subtraction. An approval timestamp in the future
+    // (ATIM greater than now) rejects the spend: HC-07.
     let now_i2 = HookApi.ledger_last_time()
     if now_i2 < 0 {
         HookApi.rollback([110u8, 111u8, 32u8, 108u8, 101u8, 100u8, 103u8, 101u8, 114u8, 32u8, 116u8, 105u8, 109u8, 101u8], 6)
         return 0
     }
     let now2 = now_i2.to_u64()
+    if atim > now2 {
+        HookApi.rollback([97u8, 112u8, 112u8, 114u8, 111u8, 118u8, 97u8, 108u8, 32u8, 102u8, 114u8, 111u8, 109u8, 32u8, 102u8, 117u8, 116u8, 117u8, 114u8, 101u8], 8)
+        return 0
+    }
     let age: u64 = 0
     if now2 > atim { age = now2 - atim }
     if age > win {

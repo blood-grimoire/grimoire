@@ -1,0 +1,60 @@
+{
+ "chapter": "dual-the-two-key-rule",
+ "pass": "H1/HC-07",
+ "network": "xahau-testnet",
+ "proofNote": "future-ATIM case proven at stub level (18/18); live fire covers knock/spend/consume/reject",
+ "vault": "rwhqs3ueLtXMSTqWvN9FhYuG8i3aspmHhG",
+ "second": "rHVoRRHkoshzSkrHGUCV6SYzoF7zGrr6Fr",
+ "dest": "rEgcwnvkW7XXxzWDgQrZVBkhUA3S8Uwsnf",
+ "install": {
+  "hash": "B2B563D064F99EE807FBFA611F4940A8DFA3C9E5FA8B421ED8596CB893D24438",
+  "result": "tesSUCCESS",
+  "executions": []
+ },
+ "steps": [
+  {
+   "label": "a-second-knock",
+   "hash": "2A1E2659E9B7E1BE689ADD888106C83163ECBD520C03DF2F639A659422080105",
+   "result": "tesSUCCESS",
+   "ledger": 15252793,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "approved",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "b-big-spend-approved",
+   "hash": "332B27E4EDA5A3D1919973CF041849EE36842C58E41E3C0E089B925C95FF1D58",
+   "result": "tesSUCCESS",
+   "ledger": 15252795,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "label": "c-big-spend-no-approval-again",
+   "hash": "8990BFEE267C39FED7AC4F234860E14EE28916951610A404FF5BE82BD475D11E",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15252797,
+   "executions": [
+    {
+     "HookReturnCode": "1",
+     "HookReturnString": "no approval",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  }
+ ],
+ "atimAfterKnock": 851591831,
+ "atimAfterConsume": 0
+}

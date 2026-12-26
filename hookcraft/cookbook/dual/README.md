@@ -16,7 +16,7 @@ The Two-Key Rule puts a second key on large spends. The backlog names the shape:
 6. The spend form. An outgoing Payment with a non-native amount rolls back with "not native XAH" and code 3. The cage reads native amounts only. The Ribcage set the precedent.
 7. The threshold. A spend at or below THRESH accepts. THRESH holds the threshold in drops, plain big-endian. A missing or short THRESH falls back to 10000000 drops, 10 XAH. A THRESH of 0 reads as the fallback.
 8. The approval test. A spend above THRESH reads ATIM. A missing entry, or an entry of zero, rolls back with "no approval" and code 1.
-9. The window. WIN holds the window in seconds, plain big-endian. A missing or short WIN falls back to 3600, one hour. A WIN of 0 reads as the fallback. The approval age is the ledger time minus ATIM, by subtraction, so no sum can overflow. An age above WIN rolls back with "approval stale" and code 2. An approval from a later ledger time than the spend reads as fresh. The clock skew case fails open by one window at most, and the chapter states the shape in the open.
+9. The window. WIN holds the window in seconds, plain big-endian. A missing or short WIN falls back to 3600, one hour. A WIN of 0 reads as the fallback. The approval age is the ledger time minus ATIM, by subtraction, so no sum can overflow. An age above WIN rolls back with "approval stale" and code 2. An approval timestamp in the future — ATIM greater than the ledger time at the spend — rolls back with "approval from future" and code 8, and the approval stands unconsumed. Corrected 2026-12-26 under HC-07: the original text read a future approval as fresh; that shape failed open and is superseded by this rule.
 10. The consume. A fresh approval is consumed before the spend accepts. The Hook writes eight zero bytes over ATIM. One approval covers one spend. A second large spend needs a second knock. A failed consume write rolls the spend back with "state failed" and code 5. The approval then stands unspent, and the spender may retry.
 
 ## The parameter layout
@@ -63,3 +63,28 @@ The chapter then fired live on the Xahau testnet. The file `live-evidence.json` 
 - One approval covers one spend, and the consume is a zero write. A zero ATIM and a missing ATIM read the same. The Hook cannot tell a consumed approval from a never-given one. The metadata tells the story. The state does not.
 - The window runs on ledger time. Ledger close times trail real time by seconds. A window planned to the second is a window planned on the wrong instrument. The live fire kept margins of 19 seconds past the window on the stale side.
 - The second key is an account, not a person. Whoever holds the second account seed holds the second key. The Hook enforces the two-account shape. Key custody is a human problem above this layer.
+
+## Hardening — 2026-12-26 (HC-07, Pass H1)
+
+The future-timestamp fail-open is closed. The spend door now tests `ATIM > ledger_last_time` before the age test and rolls back with "approval from future" and code 8. The approval is not consumed by the rejected spend; a later spend inside the true window still stands on it.
+
+Evidence. The Node stub check passes 18 cases of 18, including: a knock at T+500, a spend at T+450 rolling back "approval from future" with ATIM unchanged, and the same approval spending at T+510. The fixed module was rebuilt through the pipeline (3,684 bytes, validator `valid: true`) and live-fired fresh on the Xahau testnet; the file `live-evidence-h1.json` holds the record. Install `B2B563D064F99EE807FBFA611F4940A8DFA3C9E5FA8B421ED8596CB893D24438`, tesSUCCESS. Knock `2A1E2659E9B7E1BE689ADD888106C83163ECBD520C03DF2F639A659422080105`, "approved", ATIM read back 851591831. Big spend `332B27E4EDA5A3D1919973CF041849EE36842C58E41E3C0E089B925C95FF1D58`, tesSUCCESS, ATIM read back 0 — consumed. Big spend again `8990BFEE267C39FED7AC4F234860E14EE28916951610A404FF5BE82BD475D11E`, tecHOOK_REJECTED, "no approval".
+
+The future case itself is stub-proven only, and the chapter says why in the open: a live knock writes ATIM from `ledger_last_time` itself, so no live knock can produce ATIM greater than the current ledger time. Producing it live would need a forged Hook-state write, and no transaction in this chapter's shape can write another account's Hook state. The stub is the honest proof level for that case.
+
+## DUAL v2 — transaction-bound approval (specification, not built)
+
+DUAL v1 authorizes a window, not a transaction. DUAL v2 binds the approval to the transaction itself. This section is a specification only. Nothing of v2 is built, installed, or live-fired.
+
+The binding construction is the existing Blood Oath / Blood Tribunal construction. This chapter invents no new binding algorithm. Where this specification needs a canonical form, a digest, or a verification property, it names Blood Oath as the approval-binding component and Blood Tribunal as the property and lifecycle verifier, and takes their constructions as given.
+
+A v2 approval record carries:
+
+- The canonical transaction representation, as defined by Blood Oath: the exact spend the second key approves — account, destination, amount, and every field the policy treats as material — in the canonical form Blood Oath defines. The spend the Hook releases must be the transaction the approval names. Any material difference is a different transaction and needs its own approval.
+- A unique approval identifier, issued under the Blood Oath construction, so two approvals can never be confused, replayed against each other, or consumed twice. Consumption is keyed to the identifier, not to a timestamp.
+- An expiry. The approval dies at a stated ledger time. A spend at or after the expiry rejects. A future-dated approval rejects, as v1 now does under HC-07.
+- A cancellation path. The approving account can revoke a standing approval before it is spent, by identifier. A cancelled approval rejects every later spend that names it.
+- A policy version. The approval names the policy version it was issued under. A policy version change invalidates standing approvals issued under the older version; they do not silently ride into the new policy.
+- Consumption. A validated spend consumes exactly the approval it names, once. Consumption, cancellation, and expiry are terminal and mutually exclusive end states for an identifier, and Blood Tribunal verifies the lifecycle properties: no identifier reaches two end states, no spend validates without a standing approval that names its canonical transaction, and no approval validates a second spend.
+
+The v1 window form remains in this chapter as the proven example. The v2 form is a design the court can audit before any build is authorized.
