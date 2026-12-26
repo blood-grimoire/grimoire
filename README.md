@@ -35,13 +35,14 @@ The table below holds the first writing only. The fourteen founding spells stand
 | Hysteria | `blood-grimoire/hysteria` | ✅ Cast — budgeted overclock, verified |
 | Will of the Necropolis | `blood-grimoire/will-of-the-necropolis` | ✅ Cast — degraded-mode guard, verified |
 
-The full census stands in `GRIMOIRE.md` and `agents.json`. The census holds 65 spells. 22 spells stand cast across three writings. The count stands on 2026-12-25.
+The full census stands in `GRIMOIRE.md` and `agents.json`. The census holds 65 spells. 37 spells stand cast across three writings. The count stands on 2026-12-25.
 
 ## What's here
 
 - **GRIMOIRE.md** — the spell list: what blood magic can do, the spell-to-code vocabulary, and the order of work.
 - **REPORT.md** — the founding deep dive: hands-on verification of Blood 0.0.23 — install, effects, the capability-lockdown replication, Python interop (pipe + C ABI), timings, and the honest limits.
 - **COVERAGE.md** — the coverage matrix: each coverage area, its status at its proven scope, and the evidence class under the claim.
+- **tools/check_registry.py** — the census checker. `agents.json` is the one canonical registry. The script prints the census from the registry and names any count in this book that disagrees. Run it after any cast, inscription, or authorization change: `python3 tools/check_registry.py`.
 
 ## Court projects
 

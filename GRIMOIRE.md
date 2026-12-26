@@ -7,6 +7,18 @@ A spell is **CAST** when it is built and verified, **WRITTEN** when its design i
 
 **The one real power** (verified hands-on, 2026-12-25): Blood's effects system makes a program's reach *provable at compile time* — a tool touches Fs, Env, Net, or Stdio only if its `needs {}` declares it, and the test runner enforces the same at the root. Combined with native speed, tiny binaries, and working Python interop (stdio pipe + ctypes cdylib), Blood's niche is small, fast, capability-jailed tools that agents can safely be handed.
 
+## Cast, qualified, authorized
+
+Three states govern execution. Each state names a different fact. No state implies the next. The SOL audit (BG-03) forced the distinction, and the adoption record rules it.
+
+- **Cast** — the implementation exists, and test evidence stands in its chapter. Cast says nothing about permission to run.
+- **Qualified** — the spell passes its qualification gates for a named environment and a named use. For the Communion writing, the gates are the COM battery.
+- **Authorized** — the operator permits one specific executable to run. The permission names a binary by its SHA-256 digest. A rebuilt or swapped binary is a new artifact. The new artifact holds no authorization until the operator pins its digest by hand.
+
+The MCP spellbook server enforces the third state. The server runs only authorized binaries. The server checks the digest before every run. The server runs the child with a scrubbed environment. The server never builds a spell. The list stands in `mcp/authorized.json`. The re-pin steps stand in `mcp/README.md`.
+
+The current position stands plain. 37 spells stand at Cast. Qualification stands at 0 of 12 for the Communion writing. Qualification stands unbegun for every other writing. Two spells stand authorized: Mark of Blood and Blood Tap. Authorization lives in the MCP list and in the operator's hand, and nowhere else.
+
 ---
 
 ## CAST
@@ -250,7 +262,7 @@ Named and mapped on Christmas night 2026, as the court looked outward — toward
 
 Named on 2026-12-25 from SOL's strategic review, as the court looked at the ledger itself. Twelve spells for XRPL work: inspection, validation, exact arithmetic. First versions work on synthetic fixtures or public ledger data. Network access stays in an existing trusted adapter. The spell computes and validates. The spell never signs.
 
-Blood Census cast on 2026-12-25, the first of this writing, on the Communion chain. Blood Sigil and Blood Scale cast the same day, on Batch A of the exsanguination map. The other nine stand proposed.
+Blood Census cast on 2026-12-25, the first of this writing, on the Communion chain. Blood Sigil and Blood Scale cast the same day, on Batch A of the exsanguination map. At inscription the other nine stood proposed. Five more of the first twelve cast in Batch B on 2026-12-25. Four of the first twelve stand proposed today: Blood Covenant, Blood Oath, Blood Seal, and Blood Ward.
 
 ### Blood Sigil — ✅ CAST 2026-12-25
 - **Repo:** [blood-grimoire/blood-sigil](https://github.com/blood-grimoire/blood-sigil)
