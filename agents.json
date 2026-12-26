@@ -503,7 +503,7 @@
         "std.sys.Fs",
         "std.sys.Stdio"
       ],
-      "summary": "Restricted HTTP POST (Communion writing) for read operations that ride POST (XRPL JSON-RPC reads): the Communion chain plus a template body whose key=value values are JSON-escaped data. Never signs, submits nothing."
+      "summary": "Restricted HTTP POST (Communion writing) for read operations that ride POST (XRPL JSON-RPC reads): a registered table of twelve reads with per-operation params schemas, the Communion chain, and a params template whose key=value values are JSON-escaped data. Never signs, submits nothing."
     },
     {
       "name": "blood-mind",

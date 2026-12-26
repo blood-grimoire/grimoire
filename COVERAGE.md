@@ -42,6 +42,9 @@ The live read matched an independent curl control on account, balance, sequence,
 A checksum-valid unknown account earned the node answer `actNotFound`.
 Petition proves `server_info` live, and the node reported build 3.5.0.
 Petition also proves `account_info` live against a curl control.
+Petition now carries a registered table of twelve read operations, with a params shape check per operation (BG-01).
+Eleven prohibited petitions each earned a named refusal in the negative battery.
+A tallying proxy in front of Mock counted zero of the eleven reaching the server.
 The submit path stands proven live in the crypto spike, in the sign proof, and in both package capstones.
 The Pulse reader proves a Hook state read on the Xahau testnet through the node API.
 The reader returned PRICE 2600000, UPDN 2, and the stored ledger time.
@@ -88,10 +91,15 @@ The Bloodbank read back per-sender counts of 3 and 1 and a total of 4.
 
 ### Binary codec
 
-Blood tests at the package root pass 43 of 43.
+Blood tests at the package root pass 45 of 45.
 Lint reports 0 findings.
-Decode agrees on 171 of 171 rendered lines across the 15 blobs.
-Every decoded blob re-encodes byte-identical to its input.
+Decode agrees on 188 of 188 rendered lines across the 20 blobs.
+Every decoded blob in the corpus re-encodes byte-identical to its input.
+The SOL audit (BG-02) found that a top-level Vector256 field lost its length prefix on re-encode.
+The corpus then held no such field, and the round-trip claim did not cover the shape.
+The repair derives the VL-encoded type set from the generated definitions.
+Five Vector256 fixtures (zero, one, three, and seven entries, and an Amendments ledger entry) joined the corpus.
+Five malformed Vector256 blobs refuse whole, 5 of 5.
 The transaction ID hash agrees 4 of 4 against the oracle.
 Two of the four are the capstone blobs against their ledger-recorded hashes.
 The remaining core types agree 81 of 81 fields, PathSet round trips included.
@@ -113,6 +121,8 @@ Chapter 8 of the cookbook validates the Hook-side conversions `util_accid` and `
 The chapter stands validated and stub-checked at 3 of 3, with one codec cross-check.
 Blood Sigil stands cast since Batch A and closes the validator gap.
 Its cross-check refuses 196 of 196 generated single-character mutations.
+Sigil's rejection lines name the record number and the reason only (BG-04).
+Rejected content, a seed included, never prints.
 
 ### Amount arithmetic
 
@@ -142,6 +152,9 @@ Blood Hookscan, Blood Imprint, Blood Memory, Blood Emission, Blood Reward, Blood
 
 ### Capability policies
 
+Petition enforces an operation policy beside the destination policy.
+The registered table holds twelve reads, and an unregistered operation refuses before the wire.
+Reach and Petition hold their response limits under a compiled-in operator ceiling of 1 MiB (BG-05).
 Blood Gate stands cast as the destination policy spell.
 Gate tests pass 6 of 6.
 The Python cross-check agrees under both fixture policies over a 20-URL corpus.
