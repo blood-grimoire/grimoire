@@ -550,3 +550,28 @@ drop).
 Mainnet spends in this issuance were only the
 activation and the genesis.
 No other mainnet payment was made.
+
+## Addendum — the front door supersedes the ceremony loader path (2026-12-26)
+
+Appended the same day, after the ceremony test and
+Zora's verdict (strategy/XAMAN-CEREMONY-TEST-2026-12-26.md;
+strategy/ZORA-XAMAN-CEREMONY-VERDICT-2026-12-26.md) and
+under Mike's rulings in
+strategy/CEREMONY-DOOR-RULINGS-2026-12-26.md.
+
+The ceremony remains what it proved to be: a sound
+derivation whose Xaman unlock leg a platform rule
+closes (one signed transaction resolves one sign
+request). It is not extended to new real-wallet
+enrollment.
+
+Real-wallet enrollment now runs through the front door
+of FORMAT amendment v1.3: SignIn enrollment, plaintext
+trails, house sessions.
+The full build record stands at
+strategy/FRONT-DOOR-BUILD-2026-12-26.md.
+The loader's ceremony-first flow is replaced; the
+ceremony and message paths stand in the loader as
+legacy lab paths, and Primus — this release's
+issuance — opens under ceremony-v1 exactly as before.
+Nothing in the sections above is rewritten.
