@@ -2,6 +2,19 @@
 
 The court records public Blood work by other builders. Each entry states the claim and the scope of the claim. The court files sightings only. A sighting is not an endorsement and not a partnership.
 
+## 2026-12-26 — Bloodwright: Playwright rebuilt in Blood
+
+- Source: an X post by @thimorrowr, 2026-12-26. Full notes sit in `research/bloodwright-2026-12-26.md`. The facts stand verified from the other side and confirmed against the GitHub API record the same day. The court ran nothing and installed nothing.
+- Repo: `Thimorrow/bloodwright`. License: Apache-2.0. Created 2026-12-25. Stars: 4 at filing time. The repo stands actively pushed on 2026-12-26, the day after creation.
+- The work: Playwright rebuilt in Blood — a browser driver, a test runner, and an MCP server in one project. The drivers are native for Chromium, Firefox, and WebKit, with partial Playwright compatibility, in the project own words. TypeScript tests still import `test` and `expect` from `@playwright/test`, so an existing suite keeps its shape while the driver and runner underneath change.
+- The tree holds 360 files, and 85 of them are `.blood` files: the driver and the runner are Blood, and the TypeScript test side is the other half. GitHub's language meter reads the repo as JavaScript on that test side. Autopsy and Bloodscreen carry the same wrinkle.
+- The agent-first angle is the substance. The MCP server exposes a single tool that lets an agent perform up to 32 actions in one call, and the server returns page deltas instead of full page text. An agent pays for what changed, not for the whole page again. The shape rhymes with the court own MCP spellbook discipline: a bounded action surface and a small, structured answer.
+- The benchmark claims stand as author claims, not run by the court, and the court files them exactly that way: the runner at 523 ms and 63 MiB against Playwright at 2,258 ms and 348 MiB on the same 32 TypeScript tests, 20 runs each, warm cache, with the author own caveat standing attached — those tests do not launch a browser. The MCP server at 5 MiB against Playwright MCP at 134 MiB. 95% less data returned on a form-submission task. The direction is plausible given Blood's footprint elsewhere in this book. The digits are claims until rerun.
+- The repo carries a `blood` topic but no `blood-lang` topic. The awesome-blood discovery machinery will not see the repo until the author adds the tag. Bediz, Autopsy, and Bloodscreen carry the same gap.
+- The court interest stands plain. The court deploy gates lean on Playwright checks, and this is the first sighting that touches the court verification machinery itself. An agent-native browser driver in Blood is build-on-blood watch material.
+- The court has not run the project. No trial and no adoption stands ordered. Either one needs the word from Mike.
+- Relation to the court: none. The court made no contact.
+
 ## 2026-12-25 — SGL for Blood: a game library shelf in Blood
 
 - Source: Mike spotted the repo himself, and the main chat reviewed it on 2026-12-25. Full notes sit in `research/sgl-blood-2026-12-25.md`. This entry files the review record as given.
