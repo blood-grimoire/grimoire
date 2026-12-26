@@ -11,6 +11,10 @@ The server has no dependencies. The server runs on the Python standard
 library alone. The server speaks MCP over stdio. Each protocol frame is
 one line of JSON.
 
+The server stands at version 0.3.0. The version carries the BG-03-A
+execution-identity repair. The Authorization section below states the
+repair in full.
+
 ## Connect an agent
 
 The operator starts the server as a subprocess of the agent host. The
@@ -62,11 +66,12 @@ The tool returns the spell's stdout and its exit code. A spell that
 exits with a nonzero code still counts as a run. The exit code stands
 in the result text.
 
-The server never builds a spell. A cast spell with no built binary
-gets a refusal: build it in the workshop, not through the book. A cast
-spell that the operator has not authorized gets a refusal that names
-the missing authorization. The Authorization section below states the
-rule and the re-pin steps.
+The server never builds a spell. The server runs a staged copy from
+the operator's bin directory, never a binary out of a spell clone. A
+cast spell with no staged binary gets a refusal that names the
+missing staging. A cast spell that the operator has not authorized
+gets a refusal that names the missing authorization. The
+Authorization section below states the rule and the staging steps.
 
 Spells whose protocol needs a host-side file step still run at the
 binary level here. The caller shapes the stdin text. The spell itself
@@ -90,22 +95,71 @@ verification record in this folder shows both spells run through this
 server. No other spell stands authorized today. A missing or malformed
 list authorizes nothing. The server fails closed.
 
+### The operator bin
+
+Authorized executables live in one place: `~/.grimoire-mcp/bin/`.
+The operator stages a binary there by hand. The server runs the
+staged copy. The server never runs a binary out of a spell clone. A
+clone is a workshop. Any file in a workshop can change at any time.
+
+The staged files carry mode 555. The bin directory carries mode 755.
+The modes bind accidents and casual writes. The modes are not the
+identity control. The identity control stands below.
+
+### Execution identity
+
+The first version of this gate resolved a path, digested the file at
+the path, and then executed the path. A swap between the digest and
+the execution could run a different artifact than the checked one.
+The BG-03-A repair binds execution to the checked identity:
+
+1. The server opens the staged file and holds the descriptor.
+2. The server confirms the path still names the opened inode.
+3. The server computes the SHA-256 from the open descriptor.
+4. The server executes the opened inode through `/proc/self/fd`.
+5. The descriptor stays open across the run.
+
+A path swap after the check changes nothing. The bytes that run are
+the bytes that were digested.
+
+### The list protects itself
+
+The server reads `authorized.json` read-only. The server never writes
+the list. The list carries mode 640 on the operator's machine. A list
+that group or world can write authorizes nothing: the server checks
+the mode before the list, and a loose mode fails closed.
+
 ### Re-pin a binary by hand
 
 The server never edits the list. The operator re-pins by hand:
 
 1. Build the spell in its own repo, in the workshop: `blood build`.
-2. Take the digest of the built binary: `sha256sum <binary>`.
-3. Open `authorized.json`. Set the spell's `sha256` value to the new
+2. Copy the built binary into `~/.grimoire-mcp/bin/`. Set the copy
+   to mode 555.
+3. Take the digest of the staged copy: `sha256sum <staged binary>`.
+4. Open `authorized.json`. Set the spell's `sha256` value to the new
    digest. Set the `pinned` date to today.
-4. Run the spell through the server once. The run is the receipt.
+5. Run the spell through the server once. The run is the receipt.
 
 To revoke a spell, delete its entry. The next request gets the
-not-authorized refusal.
+not-authorized refusal. The staged copy can stay or go. A staged
+copy without a list entry runs nothing.
+
+### What the filesystem cannot promise here
+
+On this machine every agent process runs as the same user. File modes
+therefore bind accidents. File modes do not bind a determined process
+that already holds the operator's own privileges. The digest check
+and the descriptor-bound execution are the controls that bind
+identity under that reality. A scrubbed environment is also a
+limited control. A scrubbed environment is not an operating system
+sandbox. This server claims no sandbox.
 
 ## The caps
 
 - Input: at most 1,048,576 bytes. A larger input gets a refusal.
+- Output: at most 1,048,576 bytes per stream. A run past the cap is
+  killed during execution. No output stands.
 - Run time: at most 5 seconds. A longer run is killed. No output stands.
 - Environment: the child process receives a minimal environment — a
   `PATH` and nothing else. The host environment does not pass through.

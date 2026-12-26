@@ -138,3 +138,61 @@ The older refusals stand unchanged. A proposed spell refuses by name
 and status. An input of 1,048,577 bytes refuses at the cap. The child
 process now receives a scrubbed environment: a `PATH` and nothing
 else.
+
+## Addendum, 2026-12-25 — execution identity (BG-03-A)
+
+The SOL Batch C review found the residual defect in the 0.2.0 gate:
+the server resolved a path, digested the file at the path, and then
+executed the path. A swap between the digest and the execution could
+run a different artifact than the checked one. The server now stands
+at version 0.3.0. Authorized executables live in the operator bin
+(`~/.grimoire-mcp/bin/`, mode 755, staged files mode 555). The server
+opens the staged file, digests the open descriptor, and executes that
+inode through `/proc/self/fd`. A small Python client drove the changed
+server over stdio. The verdicts:
+
+1. **An authorized spell runs, through the descriptor.** Mark of
+   Blood stands staged in the operator bin at the pinned digest
+   `1ae0fdd21df7e63159806241ab50681cb25f3579355b7d71d543c15e0e77
+   2cf3`. A stamp request returned the mark with digest
+   `10383194855416050835`, the same digest this record shows for the
+   same body text in section 5. The check on the stamped text
+   returned `MARKED handler=bg03a digest_ok=true`. Blood Tap stands
+   staged at its pinned digest and returned `68656c6c6f` for the
+   hex-encode of `hello`, as in section 6.
+2. **A corrupted clone changes nothing.** One byte of the Mark of
+   Blood binary inside its clone was flipped. The clone digest read
+   `8b0117fe0ac04323` against the pin `1ae0fdd21df7e631`. A stamp
+   request through the server still returned the correct mark with
+   digest `10383194855416050835`. The server runs the staged copy.
+   The clone was restored after the test. Its digest reads
+   `1ae0fdd21df7e631` again.
+3. **A corrupted staged copy refuses on digest.** One byte of the
+   staged Blood Tap binary was flipped. The answer: "Refused. The
+   binary for 'blood-tap' does not match the digest the operator
+   pinned." The staged copy was restored after the test. Its digest
+   reads `b471ec137751cd070a2ad8cb8a1d96706336270630afb2fc21cc007
+   bbf76df72` again.
+4. **A loose list authorizes nothing.** The mode of `authorized.json`
+   was set to 660 for one run. The list is group-writable at that
+   mode. A run request for Mark of Blood received the
+   not-authorized refusal, because the server treats a loose list as
+   an empty list. The mode stands restored at 640.
+5. **Output is bounded during execution.** The runner was exercised
+   directly with `/bin/cat` as the executed descriptor and an input
+   of 2,097,152 bytes. The run faulted on the output cap. The
+   returned output held exactly 1,048,576 bytes. No authorized spell
+   emits past the cap today, so the bound stands proven at the runner
+   level with a synthetic producer.
+6. **Time is bounded at the cap.** The runner was exercised with
+   `/bin/bash` reading a 30 second sleep from its stdin. The runner
+   killed the process at the 5 second cap and returned a timeout
+   fault. The return took 7.0 seconds in that case, because a killed
+   child's own children can hold the output pipes open. The spell
+   process itself dies at the cap.
+
+The two authorized spells stand unchanged: Mark of Blood and Blood
+Tap. No spell gained authorization in this repair. The record states
+the filesystem limit plainly in the README: on this machine every
+agent process runs as the same user, so file modes bind accidents,
+and the digest plus descriptor-bound execution bind the identity.

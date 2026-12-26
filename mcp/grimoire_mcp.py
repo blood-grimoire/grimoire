@@ -17,6 +17,14 @@ operator has authorized by name and by SHA-256 digest in authorized.json,
 inside the caps below, on the operator's own machine. The server never
 builds a spell. A missing binary is a refusal, not a build order. Spells
 hold no keys and sign nothing.
+
+Execution identity (BG-03-A): the server runs a staged copy from the
+operator's bin directory, never a binary out of a spell clone. It opens
+the staged file, computes the SHA-256 from that open file descriptor,
+and executes the very inode it digested, through /proc/self/fd. A path
+swap after the digest check therefore cannot change what runs. The
+child environment is scrubbed, but a scrubbed environment is not an
+operating system sandbox, and this server does not claim to be one.
 """
 
 import hashlib
@@ -38,14 +46,20 @@ MARK_OF_BLOOD_DIR = HOME / "workspace" / "grimoire-public" / "mark-of-blood"
 CHAPTERS_DIR = HOME / "workspace" / "grimoire-chapters"
 
 MAX_INPUT_BYTES = 1_048_576   # 1 MiB, the same cap spell.yaml declares
+MAX_OUTPUT_BYTES = 1_048_576  # per stream; a run past the cap is killed
 RUN_TIMEOUT_SECONDS = 5       # a run that exceeds the cap is killed
+
+# Authorized executables live here, staged by the operator's hand. The
+# server never executes a binary out of a spell clone: a clone is a
+# workshop, and anything in the workshop can be rebuilt at any time.
+OPERATOR_BIN_DIR = HOME / ".grimoire-mcp" / "bin"
 
 # The child process receives this environment and nothing else. The host
 # environment does not pass through: no tokens, no keys, no session state.
 CHILD_ENV = {"PATH": "/usr/local/bin:/usr/bin:/bin"}
 
 SERVER_NAME = "grimoire-mcp"
-SERVER_VERSION = "0.2.0"
+SERVER_VERSION = "0.3.0"
 DEFAULT_PROTOCOL_VERSION = "2024-11-05"
 
 
@@ -80,11 +94,6 @@ def spell_dir(name):
     else:
         candidate = CHAPTERS_DIR / name
     return candidate if candidate.is_dir() else None
-
-
-def binary_path(directory, name):
-    """Blood builds a binary named after the package, hyphens to underscores."""
-    return directory / name.replace("-", "_")
 
 
 # --------------------------------------------------------------------------
@@ -139,7 +148,18 @@ def load_authorization():
 
     A missing or malformed list authorizes nothing. The server fails
     closed: an unreadable list is an empty list, never an open gate.
+    A list that group or world can write also authorizes nothing: the
+    list the restricted agents could edit is not the operator's list.
     """
+    try:
+        mode = os.stat(AUTHORIZED_PATH).st_mode
+    except OSError as exc:
+        log("authorization list unreadable ({}); nothing is authorized".format(exc))
+        return {}
+    if mode & 0o022:
+        log("authorization list is group- or world-writable; "
+            "nothing is authorized")
+        return {}
     try:
         with open(AUTHORIZED_PATH, "r", encoding="utf-8") as fh:
             data = json.load(fh)
@@ -154,12 +174,94 @@ def load_authorization():
     return pins
 
 
-def binary_digest(path):
+def fd_digest(fd):
+    """SHA-256 of the bytes behind an open file descriptor."""
     digest = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(65536), b""):
-            digest.update(chunk)
+    os.lseek(fd, 0, os.SEEK_SET)
+    while True:
+        chunk = os.read(fd, 65536)
+        if not chunk:
+            break
+        digest.update(chunk)
+    os.lseek(fd, 0, os.SEEK_SET)
     return digest.hexdigest()
+
+
+def run_bounded(fd, data):
+    """Run the verified inode behind fd, with bounded output.
+
+    Execution goes through /proc/self/fd/<fd> with the descriptor held
+    open and passed to the child, so the bytes that run are the bytes
+    that were digested, whatever happens to any path afterwards. Both
+    output streams are drained with a hard cap: a stream that exceeds
+    the cap kills the run during execution, not after it.
+
+    Returns (stdout_bytes, stderr_bytes, returncode, fault) where fault
+    is None, "timeout", or "output".
+    """
+    import threading
+
+    proc = subprocess.Popen(
+        ["/proc/self/fd/{}".format(fd)],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=CHILD_ENV,
+        pass_fds=(fd,),
+    )
+    out_buf = bytearray()
+    err_buf = bytearray()
+    state = {"fault": None}
+
+    def feed():
+        try:
+            proc.stdin.write(data)
+            proc.stdin.close()
+        except (BrokenPipeError, OSError):
+            pass
+
+    def drain(stream, buf):
+        while True:
+            try:
+                chunk = stream.read(65536)
+            except (OSError, ValueError):
+                break
+            if not chunk:
+                break
+            room = MAX_OUTPUT_BYTES - len(buf)
+            if room > 0:
+                buf += chunk[:room]
+            if len(chunk) > room:
+                state["fault"] = "output"
+                try:
+                    proc.kill()
+                except OSError:
+                    pass
+
+    threads = [
+        threading.Thread(target=feed, daemon=True),
+        threading.Thread(target=drain, args=(proc.stdout, out_buf), daemon=True),
+        threading.Thread(target=drain, args=(proc.stderr, err_buf), daemon=True),
+    ]
+    for thread in threads:
+        thread.start()
+    try:
+        proc.wait(timeout=RUN_TIMEOUT_SECONDS)
+    except subprocess.TimeoutExpired:
+        state["fault"] = "timeout"
+        try:
+            proc.kill()
+        except OSError:
+            pass
+        proc.wait()
+    # A killed child's own children can hold the pipes open, and a
+    # buffered reader cannot be closed from another thread while a
+    # read blocks. The drain threads are daemons: join briefly, then
+    # return with the buffers as they stand. A late drain appends
+    # nothing past the cap and cannot change the returned copy.
+    for thread in threads:
+        thread.join(timeout=1)
+    return bytes(out_buf), bytes(err_buf), proc.returncode, state["fault"]
 
 
 def tool_run_spell(arguments):
@@ -188,47 +290,64 @@ def tool_run_spell(arguments):
         return (
             "Refused. The input holds {} bytes. The cap is {} bytes."
         ).format(len(data), MAX_INPUT_BYTES), True
-    directory = spell_dir(name)
-    if directory is None:
+    staged = OPERATOR_BIN_DIR / name.replace("-", "_")
+    if not staged.is_file():
         return (
-            "The spell '{}' is authorized, but no local clone stands on "
-            "this machine, so no binary stands here to run.".format(name)
-        ), True
-    binary = binary_path(directory, name)
-    if not (binary.is_file() and os.access(binary, os.X_OK)):
-        return (
-            "Refused. The spell '{name}' is authorized, but it is not "
-            "built on this machine. The book does not build. Build it in "
-            "the workshop, not through the book."
-        ).format(name=name), True
-    actual = binary_digest(binary)
-    if actual != pins[name]:
-        return (
-            "Refused. The binary for '{name}' does not match the digest "
-            "the operator pinned. A rebuilt or swapped binary is a new "
-            "artifact. The operator re-pins the digest by hand before "
-            "the book runs it."
+            "Refused. The spell '{name}' is authorized, but no staged "
+            "binary stands in the operator's bin directory. The server "
+            "runs staged copies only, never a binary out of a clone. "
+            "The operator stages the binary by hand before the book "
+            "runs it."
         ).format(name=name), True
     try:
-        proc = subprocess.run(
-            [str(binary)],
-            input=data,
-            capture_output=True,
-            timeout=RUN_TIMEOUT_SECONDS,
-            env=CHILD_ENV,
-        )
-    except subprocess.TimeoutExpired:
-        # subprocess.run kills the child before raising TimeoutExpired.
+        fd = os.open(staged, os.O_RDONLY)
+    except OSError as exc:
+        return (
+            "Refused. The staged binary for '{name}' cannot be opened "
+            "({}).".format(name, exc)
+        ), True
+    try:
+        opened = os.fstat(fd)
+        named = os.stat(staged)
+        if (opened.st_dev, opened.st_ino) != (named.st_dev, named.st_ino):
+            return (
+                "Refused. The staged path for '{name}' changed while "
+                "it was being opened. The book runs nothing it cannot "
+                "name exactly."
+            ).format(name=name), True
+        if not (opened.st_mode & 0o111):
+            return (
+                "Refused. The staged binary for '{name}' is not "
+                "executable.".format(name=name)
+            ), True
+        actual = fd_digest(fd)
+        if actual != pins[name]:
+            return (
+                "Refused. The binary for '{name}' does not match the "
+                "digest the operator pinned. A rebuilt or swapped "
+                "binary is a new artifact. The operator re-pins the "
+                "digest by hand before the book runs it."
+            ).format(name=name), True
+        out_b, err_b, returncode, fault = run_bounded(fd, data)
+    finally:
+        os.close(fd)
+    if fault == "timeout":
         return (
             "The spell '{}' ran past the {} second cap and was killed. "
             "No output stands.".format(name, RUN_TIMEOUT_SECONDS)
         ), True
-    out = proc.stdout.decode("utf-8", errors="replace")
-    err = proc.stderr.decode("utf-8", errors="replace").strip()
+    if fault == "output":
+        return (
+            "The spell '{}' produced more than the {} byte output cap "
+            "and was killed. No output stands.".format(
+                name, MAX_OUTPUT_BYTES)
+        ), True
+    out = out_b.decode("utf-8", errors="replace")
+    err = err_b.decode("utf-8", errors="replace").strip()
     result = out
     if result and not result.endswith("\n"):
         result += "\n"
-    result += "[exit code: {}]".format(proc.returncode)
+    result += "[exit code: {}]".format(returncode)
     if err:
         result += "\n[stderr: {}]".format(err)
     return result, False
@@ -279,16 +398,20 @@ TOOLS = [
             "Run an AUTHORIZED spell's binary and return its stdout and "
             "exit code. Cast is not authorized: the spell must also stand "
             "on the operator's list in mcp/authorized.json, with a SHA-256 "
-            "digest that matches the binary on disk. The server never "
-            "builds; a missing binary is a refusal. The 'input' text goes "
+            "digest that matches the staged binary in the operator's bin "
+            "directory. The server digests the staged file through an "
+            "open descriptor and executes that same inode, so a later "
+            "path swap cannot change what runs. The server never "
+            "builds; a missing staged binary is a refusal. The 'input' text goes "
             "to the spell's stdin exactly, byte for byte, in the protocol "
             "the spell's SPELL.md or README defines (most spells read a "
             "command or header on the first line). Spells whose protocol "
             "needs a host-side file step still run at the binary level "
             "here: the caller shapes the stdin text, the spell never "
             "touches files itself. The child process runs with a scrubbed "
-            "environment. Caps: input at most 1,048,576 bytes, run at "
-            "most 5 seconds, then the run is killed. Proposed spells and "
+            "environment. Caps: input at most 1,048,576 bytes, output "
+            "at most 1,048,576 bytes per stream, run at most 5 seconds, "
+            "then the run is killed. Proposed spells and "
             "unauthorized spells are refused by name."
         ),
         "inputSchema": {
