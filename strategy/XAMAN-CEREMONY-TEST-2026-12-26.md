@@ -296,3 +296,48 @@ local signing from its backend in a single round?
 The test stands where the evidence stops.
 One signature short, four rounds running.
 The record does not round that up.
+
+## Addendum — return-URL experiment (2026-12-26, later)
+
+Per Mike's sequencing ruling
+(strategy/CEREMONY-DOOR-RULINGS-2026-12-26.md), the
+{txblob} return-URL experiment ran.
+
+Setup: a throwaway receiver Worker, bloodcart-returnlab,
+on workers.dev, backed by a KV capture vault; its
+self-test passed. Payload
+b0fb8544-983d-4b20-afd7-f8b40b41391a carried the pinned
+ceremony template plus options.return_url_web pointing
+at the receiver, with {id} and {txblob} placeholders.
+Creation accepted the placeholder (HTTP 200). The stored
+payload record never echoed the return URL —
+meta.return_url_web read null.
+
+Result: FAILED on both channels. The payload resolved
+UNSIGNED at 2026-12-26T19:56:27Z — origintype
+EVENT_LIST, signmethod null: the round-4 death shape,
+a session engaged from the Events list and terminated
+before the biometric step. The receiver vault holds
+exactly one entry, the deploy self-test. No redirect
+hit, no blob. Either the return URL was silently
+dropped at creation or the flow died before any return
+step; observably, the {txblob} channel delivered
+nothing.
+
+Consequence, on the ruling's own terms: the experiment
+having failed, the lane proceeds to Route B — the
+"prove it's your wallet" front door. The Xaman ceremony
+door stands where Zora's verdict left it: REVISE v1.2,
+production door held.
+
+Companion finding, researched the same day from the
+canonical clone ~/workspace/repos/eludu5: eLudu5
+contains no return_url and no {txblob} anywhere. The
+return-URL fix Mike recalled is not in that codebase.
+(XRPixelJets' own code is not in this workspace; its
+archived notes document no payload construction.)
+eLudu5's proven pattern is a different one: Fee and
+Sequence are never set on signing payloads — Xaman
+autofills both; expire is always set; submit:true for
+payments and submit:false only for SignIn; resolution
+is by REST polling, with the ledger as witness.
