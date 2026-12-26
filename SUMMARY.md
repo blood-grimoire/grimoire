@@ -86,6 +86,7 @@
 * [Bloodhound — Search the Castle](strategy/SOS-BLOODHOUND-2026-12-25.md)
 * [Interview Rulings — Six Questions Closed](strategy/RULINGS-2026-12-25.md)
 * [Bloodlock v0 — Judge-Held Key Custody](strategy/BLOODLOCK-V0-2026-12-26.md)
+* [SOL — Hookcraft Closure Audit](strategy/SOL-HOOKCRAFT-REVIEW-2026-12-26.md)
 
 ## Research
 
