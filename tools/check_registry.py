@@ -20,6 +20,8 @@ Documents checked:
 - `COVERAGE.md` — the count block under "The book in one count", and
   any line that calls a cast spell proposed.
 - `mcp/README.md` — the inventory numbers in the `list_spells` section.
+- `STRATEGY.md` — the current-position cast count in the
+  maturity-ladder section.
 - `GRIMOIRE.md` — the first-writing closure line, the Ledger
   inscription summary, the cast total in "Cast, qualified,
   authorized", the authorized total in the same section, and the
@@ -46,6 +48,7 @@ GRIMOIRE_PATH = ROOT / "GRIMOIRE.md"
 README_PATH = ROOT / "README.md"
 COVERAGE_PATH = ROOT / "COVERAGE.md"
 MCP_README_PATH = ROOT / "mcp" / "README.md"
+STRATEGY_PATH = ROOT / "STRATEGY.md"
 AUTHORIZED_PATH = ROOT / "mcp" / "authorized.json"
 
 WORD_NUMBERS = {
@@ -214,6 +217,15 @@ def main():
                     print("DRIFT  GRIMOIRE.md marker: '{}' cast in "
                           "registry, no marker".format(slug))
     print("ok     GRIMOIRE.md membership and markers checked")
+    print()
+
+    # -- STRATEGY.md current position -----------------------------------
+    strategy = STRATEGY_PATH.read_text(encoding="utf-8")
+    check("STRATEGY.md current-position cast",
+          first_match(strategy,
+                      r"Current position, stated honestly: (\d+) spells "
+                      r"stand at Cast", "x"),
+          cast)
     print()
 
     # -- README.md -------------------------------------------------------

@@ -32,7 +32,7 @@ Each spell stays useful on its own. A developer needs no SanguineOS install and 
 - **Qualified** — approved for a specific environment and use case.
 - **Sealed** — execution prohibited pending correction or requalification.
 
-Current position, stated honestly: 14 spells stand at Cast. The court cross-checks each spell against an independent Python implementation. The same author wrote both sides. That evidence supports Cast. Verified requires a second pair of eyes — a reviewer who did not write the spell. No spell stands at Verified today. No spell stands at Qualified. Production use requires Qualified, and Qualified requires evidence the court does not yet hold.
+Current position, stated honestly: 37 spells stand at Cast. The court cross-checks each spell against an independent Python implementation. The same author wrote both sides. That evidence supports Cast. Verified requires a second pair of eyes — a reviewer who did not write the spell. No spell stands at Verified today. No spell stands at Qualified. Production use requires Qualified, and Qualified requires evidence the court does not yet hold.
 
 ## The law, amended
 
@@ -58,7 +58,7 @@ A compiler declaration is not an operating-system sandbox. The court enforces bo
 ## The roadmap, with positions
 
 - **Phase 0 — Foundation.** Common spell specification. Exit: standard manifests and repo templates. *Status: exit condition met on 2026-12-25. SPELL-SPEC.md states the manifest and the anatomy. The template stands in `template/`. Mark of Blood carries the full anatomy as the proof spell. The retrofit pass for the remaining thirteen cast spells is open work, one pass per spell, documentation and evidence only.*
-- **Phase 1 — Core.** Pure computation spells. Exit: reproducible tests and restricted execution. *Status: substantially done for the first writing. 14 spells stand at Cast.*
+- **Phase 1 — Core.** Pure computation spells. Exit: reproducible tests and restricted execution. *Status: substantially done for the first writing; its 14 spells stand at Cast.*
 - **Phase 2 — Ledger.** Read-only XRPL and Xahau tools. Exit: independent ledger comparisons. *Status: opened. The third writing names the 12 spells. The Inscription Loader in SanguineOS already reads the live ledger, in JavaScript, as interface proof.*
 - **Phase 3 — Hookcraft.** Blood-to-Hook compatibility. Exit: validated wasm and testnet execution. *Status: S0, S1, and S2 complete. S2 passed all three proofs on 2026-12-25. The public testnet validator accepts the transformed module. The module is 1,251 bytes. S3 complete on 2026-12-25. The accept-all Hook stands on a fresh testnet account. A real payment fired the Hook. S4 complete on 2026-12-25. A rule-bearing Hook validates, installs, and decides on the testnet. Both branches carry ledger evidence. The pipeline name is BloodHook. The Hook API cookbook is the Phase 3 work ahead.*
 - **Phase 4 — Agent integration.** Agent-callable spell registry. Exit: capability enforcement and execution receipts. *Status: not started. agents.json is the seed.*
