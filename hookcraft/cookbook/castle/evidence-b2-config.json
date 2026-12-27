@@ -1,0 +1,502 @@
+{
+ "chapter": "castle-build-2",
+ "stage": "effective-config",
+ "network": "xahau-testnet",
+ "accounts": {
+  "keep": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "gatehouse": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "dispenser": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+  "reserve": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+  "watchtower": "rhoLA1eEDtmwzmbanx5doqtcp8cqGu2beX",
+  "keeper": "r3wLYQY9ssCenopyHBrULFoYmGZT8Nec7R",
+  "splitter": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+  "sponsor": "rG7DzxzpVfudNr4GdGRifd79homW7R8EB3",
+  "dualvault": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+  "approver": "rP43kjCouHsmbzahoFrnebQQ6izZ1WRcBt",
+  "vigilvault": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+  "vigilowner": "raNoK83RxCmF7US49b859PP2GJPauk8AJ8",
+  "vigilbenf": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+  "claimant1": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+  "claimant2": "rwpmChaLayZGEADGKzgrKkXMZs5eS9dwkJ",
+  "sybil1": "rGaTAZWPQwqgwqReoM51so3TLb4e5TgQ49",
+  "sybil2": "rE3LcCEAmQvwTgLbyQHk3gAtc68WMqbcAL",
+  "sybil3": "rh5WnhbkxSD69xZdBzFknD64K7uYMrossY",
+  "attacker": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "sacdisp": "rs6KKDJFzYSeqLsrX4aVkdnTSac82oHFPv",
+  "gatehouse2": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+  "topup": "rE76RdqmhhQVUm93DrC3PaACogFrhyxSLF",
+  "operator": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh",
+  "cagekeep": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+  "claimant3": "rE1Lubp6yTbGBtP1hken15gpSntX8ykraH"
+ },
+ "perimeter": {
+  "keep": {
+   "address": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+   "accountFlags": 0,
+   "ownerCount": 9,
+   "sequence": 851642544,
+   "signerListPresent": false,
+   "hookObjects": [
+    {
+     "Account": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+     "Flags": 0,
+     "Hooks": [
+      {
+       "Hook": {
+        "Flags": 0,
+        "HookHash": "AE6321FD0FA9E514468B1659657C2849066AA7A24B2C6E35C3E02D98B91B4248",
+        "HookParameters": [
+         {
+          "HookParameter": {
+           "HookParameterName": "414C5731",
+           "HookParameterValue": "168840FE4001951012D7C7346D6E9915E1CFBA9F"
+          }
+         },
+         {
+          "HookParameter": {
+           "HookParameterName": "414C5732",
+           "HookParameterValue": "9C0DA75C37FDD5FD749F8A02C04FA35C5716C55D"
+          }
+         },
+         {
+          "HookParameter": {
+           "HookParameterName": "414C5733",
+           "HookParameterValue": "7D0321D8299C5C413B34B7A0DA34EE57623351A1"
+          }
+         },
+         {
+          "HookParameter": {
+           "HookParameterName": "44434150",
+           "HookParameterValue": "0000000005F5E100"
+          }
+         },
+         {
+          "HookParameter": {
+           "HookParameterName": "4B494C4C",
+           "HookParameterValue": "00"
+          }
+         },
+         {
+          "HookParameter": {
+           "HookParameterName": "4D41585458",
+           "HookParameterValue": "00000000017D7840"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "LedgerEntryType": "Hook",
+     "OwnerNode": "0",
+     "PreviousTxnID": "57293C55F5887EB620EE8406FA968B933BD7617098076598B96177418B364DCE",
+     "PreviousTxnLgrSeq": 15269807,
+     "index": "74EC39CC022A0CB48EFE8AAB98EDBB86DA422A7EB37605A6085D686FB358FAE5"
+    }
+   ],
+   "definitions": [
+    {
+     "hookHash": "AE6321FD0FA9E514468B1659657C2849066AA7A24B2C6E35C3E02D98B91B4248",
+     "definition": {
+      "error": "[XahaudError(unknownOption, {\"api_version\":1,\"error\":\"unknownOption\",\"id\":5,\"ledger_hash\":\"C2E7DC07CF9F26AC8B29088667CF9"
+     }
+    }
+   ]
+  },
+  "gatehouseStanding": {
+   "address": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+   "accountFlags": 0,
+   "ownerCount": 4,
+   "sequence": 851643111,
+   "signerListPresent": false,
+   "hookObjects": [
+    {
+     "Account": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+     "Flags": 0,
+     "Hooks": [
+      {
+       "Hook": {
+        "Flags": 0,
+        "HookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24",
+        "HookParameters": [
+         {
+          "HookParameter": {
+           "HookParameterName": "414D54",
+           "HookParameterValue": "00000000000F4240"
+          }
+         },
+         {
+          "HookParameter": {
+           "HookParameterName": "44544147",
+           "HookParameterValue": "000000000135296A"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "LedgerEntryType": "Hook",
+     "OwnerNode": "0",
+     "PreviousTxnID": "8C163E2A1D1EAE68B5BB208FD56527EBD4D29271D65CBD752B86ECBCADD9E707",
+     "PreviousTxnLgrSeq": 15269810,
+     "index": "B6B0F19E689F1A3731FCEED14404B74C7B9D22339479D92752729D298DA61DB7"
+    }
+   ],
+   "definitions": [
+    {
+     "hookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24",
+     "definition": {
+      "error": "[XahaudError(unknownOption, {\"api_version\":1,\"error\":\"unknownOption\",\"id\":9,\"ledger_hash\":\"C2E7DC07CF9F26AC8B29088667CF9"
+     }
+    }
+   ]
+  },
+  "gatehouseRetired": {
+   "address": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+   "accountFlags": 0,
+   "ownerCount": 3,
+   "sequence": 851642653,
+   "signerListPresent": false,
+   "hookObjects": [
+    {
+     "Account": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+     "Flags": 0,
+     "Hooks": [
+      {
+       "Hook": {
+        "Flags": 0,
+        "HookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24",
+        "HookParameters": [
+         {
+          "HookParameter": {
+           "HookParameterName": "414D54",
+           "HookParameterValue": "00000000000F4240"
+          }
+         },
+         {
+          "HookParameter": {
+           "HookParameterName": "44544147",
+           "HookParameterValue": "000000000135296A"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "LedgerEntryType": "Hook",
+     "OwnerNode": "0",
+     "PreviousTxnID": "E294DE4C64F029900C0F26A92FA59D088A6F6625D599C0CA38529B68675F39EA",
+     "PreviousTxnLgrSeq": 15269659,
+     "index": "B2BB9AC16DF971C69A954490E70C7D6B0E5918A7E132ECCC80CCFE3B0C14E853"
+    }
+   ],
+   "definitions": [
+    {
+     "hookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24",
+     "definition": {
+      "error": "[XahaudError(unknownOption, {\"api_version\":1,\"error\":\"unknownOption\",\"id\":13,\"ledger_hash\":\"C2E7DC07CF9F26AC8B29088667CF"
+     }
+    }
+   ]
+  },
+  "dispenser": {
+   "address": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+   "accountFlags": 0,
+   "ownerCount": 16,
+   "sequence": 851642664,
+   "signerListPresent": false,
+   "hookObjects": [
+    {
+     "Account": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+     "Flags": 0,
+     "Hooks": [
+      {
+       "Hook": {
+        "HookHash": "A377520926271EAA437BA318C66EA0A84E5DCE692DE37407DF2FC6DBBFA22BE4"
+       }
+      }
+     ],
+     "LedgerEntryType": "Hook",
+     "OwnerNode": "0",
+     "PreviousTxnID": "75B0301CFD553FB685455E25886C64B444CE5D425C88382E16BD0EB6AF77D95C",
+     "PreviousTxnLgrSeq": 15270790,
+     "index": "A9F8820431B56FA0D5BE8056B33184EE9BEB4046D4DE0C699B3842D52A638638"
+    }
+   ],
+   "definitions": [
+    {
+     "hookHash": "A377520926271EAA437BA318C66EA0A84E5DCE692DE37407DF2FC6DBBFA22BE4",
+     "definition": {
+      "error": "[XahaudError(unknownOption, {\"api_version\":1,\"error\":\"unknownOption\",\"id\":17,\"ledger_hash\":\"0DE62E040C995898E9488FEB6B67"
+     }
+    }
+   ]
+  },
+  "reserve": {
+   "address": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+   "accountFlags": 0,
+   "ownerCount": 2,
+   "sequence": 851642672,
+   "signerListPresent": false,
+   "hookObjects": [
+    {
+     "Account": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+     "Flags": 0,
+     "Hooks": [
+      {
+       "Hook": {
+        "Flags": 0,
+        "HookHash": "0CED246D3C132555AE7A97292BE0E7946A08BCC28E8C0178D195DDFA138190DA",
+        "HookParameters": [
+         {
+          "HookParameter": {
+           "HookParameterName": "554E4C4F434B",
+           "HookParameterValue": "0000000032CC43D7"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "LedgerEntryType": "Hook",
+     "OwnerNode": "0",
+     "PreviousTxnID": "E41757446E3F98BB492744F34989B4DAF3CD6D5A8898E72284DB7F98B558F3C4",
+     "PreviousTxnLgrSeq": 15269675,
+     "index": "D8DA30F0EFFE7943F11AD34E54D44D91A07ABCDDA24C20F8623229F1FE7CE849"
+    }
+   ],
+   "definitions": [
+    {
+     "hookHash": "0CED246D3C132555AE7A97292BE0E7946A08BCC28E8C0178D195DDFA138190DA",
+     "definition": {
+      "error": "[XahaudError(unknownOption, {\"api_version\":1,\"error\":\"unknownOption\",\"id\":21,\"ledger_hash\":\"0DE62E040C995898E9488FEB6B67"
+     }
+    }
+   ]
+  },
+  "watchtower": {
+   "address": "rhoLA1eEDtmwzmbanx5doqtcp8cqGu2beX",
+   "accountFlags": 0,
+   "ownerCount": 5,
+   "sequence": 851642541,
+   "signerListPresent": false,
+   "hookObjects": [
+    {
+     "Account": "rhoLA1eEDtmwzmbanx5doqtcp8cqGu2beX",
+     "Flags": 0,
+     "Hooks": [
+      {
+       "Hook": {
+        "Flags": 0,
+        "HookHash": "E664FE3112538E519AFCFE31A29613EB4A8E6A2DEDFDBB5963136F0FB4F79E99",
+        "HookParameters": [
+         {
+          "HookParameter": {
+           "HookParameterName": "555044",
+           "HookParameterValue": "4E8CEFC19DDA356A8A2DDC8ADD2CA81D0FCD29A2"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "LedgerEntryType": "Hook",
+     "OwnerNode": "0",
+     "PreviousTxnID": "C9849BCD78EAEF6F2BB3E96CE7799BE504A48E5D70075C7422CF6F3CA7148BA3",
+     "PreviousTxnLgrSeq": 15269677,
+     "index": "8DEBD9EE114A864C91DD49DA2A5D5A0306A68156DD828B0DFAB5739DF875F1D6"
+    }
+   ],
+   "definitions": [
+    {
+     "hookHash": "E664FE3112538E519AFCFE31A29613EB4A8E6A2DEDFDBB5963136F0FB4F79E99",
+     "definition": {
+      "error": "[XahaudError(unknownOption, {\"api_version\":1,\"error\":\"unknownOption\",\"id\":25,\"ledger_hash\":\"0DE62E040C995898E9488FEB6B67"
+     }
+    }
+   ]
+  },
+  "splitter": {
+   "address": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+   "accountFlags": 0,
+   "ownerCount": 8,
+   "sequence": 851642552,
+   "signerListPresent": false,
+   "hookObjects": [
+    {
+     "Account": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+     "Flags": 0,
+     "Hooks": [
+      {
+       "Hook": {
+        "Flags": 0,
+        "HookHash": "9026F52E3CD2EEED604854AACCFC376E8883A34A135D9BE0D9845BA77A6E89BF",
+        "HookParameters": [
+         {
+          "HookParameter": {
+           "HookParameterName": "44535431",
+           "HookParameterValue": "8A2632B3019A848670CD44F53FEBE12D40BE99C4"
+          }
+         },
+         {
+          "HookParameter": {
+           "HookParameterName": "44535432",
+           "HookParameterValue": "168840FE4001951012D7C7346D6E9915E1CFBA9F"
+          }
+         },
+         {
+          "HookParameter": {
+           "HookParameterName": "44535433",
+           "HookParameterValue": "9C0DA75C37FDD5FD749F8A02C04FA35C5716C55D"
+          }
+         },
+         {
+          "HookParameter": {
+           "HookParameterName": "4D494E",
+           "HookParameterValue": "00000000000F4240"
+          }
+         },
+         {
+          "HookParameter": {
+           "HookParameterName": "50435431",
+           "HookParameterValue": "32"
+          }
+         },
+         {
+          "HookParameter": {
+           "HookParameterName": "50435432",
+           "HookParameterValue": "1E"
+          }
+         },
+         {
+          "HookParameter": {
+           "HookParameterName": "50435433",
+           "HookParameterValue": "14"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "LedgerEntryType": "Hook",
+     "OwnerNode": "0",
+     "PreviousTxnID": "11116DB46E6EB77CC81C2242CC916D947427767119BCADCF6F9E1E49762EB3BE",
+     "PreviousTxnLgrSeq": 15269681,
+     "index": "C82774603F4EE1B520C1F6F956E829D58CB8FA3CD6234D54BA4DA79D7E43242C"
+    }
+   ],
+   "definitions": [
+    {
+     "hookHash": "9026F52E3CD2EEED604854AACCFC376E8883A34A135D9BE0D9845BA77A6E89BF",
+     "definition": {
+      "error": "[XahaudError(unknownOption, {\"api_version\":1,\"error\":\"unknownOption\",\"id\":29,\"ledger_hash\":\"0DE62E040C995898E9488FEB6B67"
+     }
+    }
+   ]
+  },
+  "dualvault": {
+   "address": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+   "accountFlags": 0,
+   "ownerCount": 5,
+   "sequence": 851642567,
+   "signerListPresent": false,
+   "hookObjects": [
+    {
+     "Account": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+     "Flags": 0,
+     "Hooks": [
+      {
+       "Hook": {
+        "Flags": 0,
+        "HookHash": "2368EDEC288A149FA5F39050E1894181453EA54EDDF88DED1419FF9C1A35AD4F",
+        "HookParameters": [
+         {
+          "HookParameter": {
+           "HookParameterName": "41505052",
+           "HookParameterValue": "F551F9A727290D97C52B2DBDA47CC09F2603AECA"
+          }
+         },
+         {
+          "HookParameter": {
+           "HookParameterName": "544852455348",
+           "HookParameterValue": "0000000000989680"
+          }
+         },
+         {
+          "HookParameter": {
+           "HookParameterName": "57494E",
+           "HookParameterValue": "0000000000000E10"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "LedgerEntryType": "Hook",
+     "OwnerNode": "0",
+     "PreviousTxnID": "D6F99C5D3FA77E44AB41BB9CFD3C8498D4EE2B3633652959A14A1D56AE16EBF8",
+     "PreviousTxnLgrSeq": 15269686,
+     "index": "33ABD841453355931B8F6FB886889767319621250EE5A6780CB0865D8AF9C997"
+    }
+   ],
+   "definitions": [
+    {
+     "hookHash": "2368EDEC288A149FA5F39050E1894181453EA54EDDF88DED1419FF9C1A35AD4F",
+     "definition": {
+      "error": "[XahaudError(unknownOption, {\"api_version\":1,\"error\":\"unknownOption\",\"id\":33,\"ledger_hash\":\"0DE62E040C995898E9488FEB6B67"
+     }
+    }
+   ]
+  },
+  "vigilvault": {
+   "address": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+   "accountFlags": 0,
+   "ownerCount": 5,
+   "sequence": 851642574,
+   "signerListPresent": false,
+   "hookObjects": [
+    {
+     "Account": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+     "Flags": 0,
+     "Hooks": [
+      {
+       "Hook": {
+        "Flags": 0,
+        "HookHash": "24F909DBC18D081E2D4976E4B8313DA8D1B92DF2D69EED216CB212B935A5C1B6",
+        "HookParameters": [
+         {
+          "HookParameter": {
+           "HookParameterName": "42454E46",
+           "HookParameterValue": "1969FB8AF8D7B7F5C1E787288D8EFD4D67CC80F8"
+          }
+         },
+         {
+          "HookParameter": {
+           "HookParameterName": "4F574E4552",
+           "HookParameterValue": "3974B49EE461DBA29ADE97A32830FCF04E0FB216"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "LedgerEntryType": "Hook",
+     "OwnerNode": "0",
+     "PreviousTxnID": "0125E6B1C73C02F9CA572714C1A7FC34F17EF06D787239B6215E1C0D7693D57C",
+     "PreviousTxnLgrSeq": 15269688,
+     "index": "ECC7BBE5D54B7E68879837148235796605892F91347390C5C68C597BCC2DD02C"
+    }
+   ],
+   "definitions": [
+    {
+     "hookHash": "24F909DBC18D081E2D4976E4B8313DA8D1B92DF2D69EED216CB212B935A5C1B6",
+     "definition": {
+      "error": "[XahaudError(unknownOption, {\"api_version\":1,\"error\":\"unknownOption\",\"id\":37,\"ledger_hash\":\"0DE62E040C995898E9488FEB6B67"
+     }
+    }
+   ]
+  }
+ },
+ "ledger": 15270912,
+ "ledgerHash": "C2E7DC07CF9F26AC8B29088667CF9AB087E76192C1614B64F725031CD7F35700",
+ "nodeVersion": "2026.10.16-tmp-dev"
+}

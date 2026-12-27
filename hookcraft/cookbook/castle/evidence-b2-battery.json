@@ -1,0 +1,111 @@
+{
+ "chapter": "castle-build-2",
+ "stage": "portcullis-battery",
+ "network": "xahau-testnet",
+ "accounts": {
+  "keep": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "gatehouse": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "dispenser": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+  "reserve": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+  "watchtower": "rhoLA1eEDtmwzmbanx5doqtcp8cqGu2beX",
+  "keeper": "r3wLYQY9ssCenopyHBrULFoYmGZT8Nec7R",
+  "splitter": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+  "sponsor": "rG7DzxzpVfudNr4GdGRifd79homW7R8EB3",
+  "dualvault": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+  "approver": "rP43kjCouHsmbzahoFrnebQQ6izZ1WRcBt",
+  "vigilvault": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+  "vigilowner": "raNoK83RxCmF7US49b859PP2GJPauk8AJ8",
+  "vigilbenf": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+  "claimant1": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+  "claimant2": "rwpmChaLayZGEADGKzgrKkXMZs5eS9dwkJ",
+  "sybil1": "rGaTAZWPQwqgwqReoM51so3TLb4e5TgQ49",
+  "sybil2": "rE3LcCEAmQvwTgLbyQHk3gAtc68WMqbcAL",
+  "sybil3": "rh5WnhbkxSD69xZdBzFknD64K7uYMrossY",
+  "attacker": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "sacdisp": "rs6KKDJFzYSeqLsrX4aVkdnTSac82oHFPv",
+  "gatehouse2": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+  "topup": "rE76RdqmhhQVUm93DrC3PaACogFrhyxSLF",
+  "operator": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh",
+  "cagekeep": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+  "claimant3": "rE1Lubp6yTbGBtP1hken15gpSntX8ykraH"
+ },
+ "steps": [
+  {
+   "name": "claimBeforeOpen",
+   "hash": "FE4BE73EAB907A59D9F6C620EA4AC2B09113BB4945626174B21FFAB51D143A84",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15270850,
+   "account": "rE1Lubp6yTbGBtP1hken15gpSntX8ykraH",
+   "destination": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+   "amount": "1000",
+   "executions": [
+    {
+     "HookReturnCode": "14",
+     "HookReturnString": "season not open",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "name": "openKnockStranger",
+   "hash": "C8774D43FAC1BC0E95580BCA015B8F0A1F45E9E728F8B1D91519546598C78D85",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15270852,
+   "account": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+   "destination": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+   "amount": "1",
+   "executions": [
+    {
+     "HookReturnCode": "1c",
+     "HookReturnString": "not the operator",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "name": "openKnockOperator",
+   "hash": "8331838248FD3DF846E5A884FB7F2A2EC1831316BEB0648EB60AA981E7B1B336",
+   "result": "tesSUCCESS",
+   "ledger": 15270854,
+   "account": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh",
+   "destination": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+   "amount": "1",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "season open",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "name": "claimWrongKnock",
+   "hash": "7DE154FDCB402A50181C727203237D21FB563CA50458526DE271E63EB41BF341",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15270856,
+   "account": "rE1Lubp6yTbGBtP1hken15gpSntX8ykraH",
+   "destination": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+   "amount": "2000",
+   "executions": [
+    {
+     "HookReturnCode": "18",
+     "HookReturnString": "wrong knock",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  }
+ ],
+ "attackerBalanceBefore": "1013510707",
+ "seasAfterOpen": {
+  "value": 1,
+  "prevTxn": "8331838248FD3DF846E5A884FB7F2A2EC1831316BEB0648EB60AA981E7B1B336"
+ },
+ "aolAfterOpen": {
+  "value": 851646323,
+  "prevTxn": "8331838248FD3DF846E5A884FB7F2A2EC1831316BEB0648EB60AA981E7B1B336"
+ }
+}

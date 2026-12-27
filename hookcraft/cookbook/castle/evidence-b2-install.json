@@ -1,0 +1,99 @@
+{
+ "chapter": "castle-build-2",
+ "stage": "portcullis-install",
+ "network": "xahau-testnet",
+ "accounts": {
+  "keep": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "gatehouse": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "dispenser": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+  "reserve": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+  "watchtower": "rhoLA1eEDtmwzmbanx5doqtcp8cqGu2beX",
+  "keeper": "r3wLYQY9ssCenopyHBrULFoYmGZT8Nec7R",
+  "splitter": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+  "sponsor": "rG7DzxzpVfudNr4GdGRifd79homW7R8EB3",
+  "dualvault": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+  "approver": "rP43kjCouHsmbzahoFrnebQQ6izZ1WRcBt",
+  "vigilvault": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+  "vigilowner": "raNoK83RxCmF7US49b859PP2GJPauk8AJ8",
+  "vigilbenf": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+  "claimant1": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+  "claimant2": "rwpmChaLayZGEADGKzgrKkXMZs5eS9dwkJ",
+  "sybil1": "rGaTAZWPQwqgwqReoM51so3TLb4e5TgQ49",
+  "sybil2": "rE3LcCEAmQvwTgLbyQHk3gAtc68WMqbcAL",
+  "sybil3": "rh5WnhbkxSD69xZdBzFknD64K7uYMrossY",
+  "attacker": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "sacdisp": "rs6KKDJFzYSeqLsrX4aVkdnTSac82oHFPv",
+  "gatehouse2": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+  "topup": "rE76RdqmhhQVUm93DrC3PaACogFrhyxSLF",
+  "operator": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh",
+  "cagekeep": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+  "claimant3": "rE1Lubp6yTbGBtP1hken15gpSntX8ykraH"
+ },
+ "portcullisHookHash": "A377520926271EAA437BA318C66EA0A84E5DCE692DE37407DF2FC6DBBFA22BE4",
+ "params": {
+  "CAP": 3,
+  "PER": 86400,
+  "DRIP": 1000000,
+  "KNOCK": 1000,
+  "SCAP": 88000000,
+  "SCAP_DERIVATION": "100,000,000 season budget - 12,000,000 authorized under VALVE v1 (build 1)",
+  "SEASON": 1,
+  "OPENAT": 0,
+  "CLOSEAT": 0,
+  "MINRES": 2000000,
+  "MAXFEE": 100000,
+  "OPER": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh"
+ },
+ "ledgerAtStart": 15270784,
+ "nodeVersion": "2026.10.16-tmp-dev",
+ "dispenserBalanceBefore": "26011880",
+ "dispenserHooksBefore": [
+  {
+   "HookHash": "6B9F441D57045DBF4BBDB1EE5AADA4340C5CBC83135E979E863EB5FFA4177C33",
+   "HookParameters": [
+    {
+     "name": "CAP",
+     "value": "0000000000000003"
+    },
+    {
+     "name": "PER",
+     "value": "0000000000015180"
+    }
+   ]
+  }
+ ],
+ "install": {
+  "hash": "75B0301CFD553FB685455E25886C64B444CE5D425C88382E16BD0EB6AF77D95C",
+  "result": "tesSUCCESS",
+  "ledger": 15270790,
+  "account": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+  "destination": null,
+  "amount": null,
+  "executions": []
+ },
+ "dispenserHooksAfter": [
+  {
+   "HookHash": "A377520926271EAA437BA318C66EA0A84E5DCE692DE37407DF2FC6DBBFA22BE4",
+   "HookParameters": []
+  }
+ ],
+ "dispenserHookObjectRaw": [
+  {
+   "Account": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+   "Flags": 0,
+   "Hooks": [
+    {
+     "Hook": {
+      "HookHash": "A377520926271EAA437BA318C66EA0A84E5DCE692DE37407DF2FC6DBBFA22BE4"
+     }
+    }
+   ],
+   "LedgerEntryType": "Hook",
+   "OwnerNode": "0",
+   "PreviousTxnID": "75B0301CFD553FB685455E25886C64B444CE5D425C88382E16BD0EB6AF77D95C",
+   "PreviousTxnLgrSeq": 15270790,
+   "index": "A9F8820431B56FA0D5BE8056B33184EE9BEB4046D4DE0C699B3842D52A638638"
+  }
+ ],
+ "dispenserBalanceAfter": "21011880"
+}

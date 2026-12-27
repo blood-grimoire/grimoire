@@ -1,0 +1,227 @@
+{
+ "chapter": "castle-build-2",
+ "stage": "portcullis-closure",
+ "network": "xahau-testnet",
+ "accounts": {
+  "keep": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "gatehouse": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "dispenser": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+  "reserve": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+  "watchtower": "rhoLA1eEDtmwzmbanx5doqtcp8cqGu2beX",
+  "keeper": "r3wLYQY9ssCenopyHBrULFoYmGZT8Nec7R",
+  "splitter": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+  "sponsor": "rG7DzxzpVfudNr4GdGRifd79homW7R8EB3",
+  "dualvault": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+  "approver": "rP43kjCouHsmbzahoFrnebQQ6izZ1WRcBt",
+  "vigilvault": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+  "vigilowner": "raNoK83RxCmF7US49b859PP2GJPauk8AJ8",
+  "vigilbenf": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+  "claimant1": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+  "claimant2": "rwpmChaLayZGEADGKzgrKkXMZs5eS9dwkJ",
+  "sybil1": "rGaTAZWPQwqgwqReoM51so3TLb4e5TgQ49",
+  "sybil2": "rE3LcCEAmQvwTgLbyQHk3gAtc68WMqbcAL",
+  "sybil3": "rh5WnhbkxSD69xZdBzFknD64K7uYMrossY",
+  "attacker": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "sacdisp": "rs6KKDJFzYSeqLsrX4aVkdnTSac82oHFPv",
+  "gatehouse2": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+  "topup": "rE76RdqmhhQVUm93DrC3PaACogFrhyxSLF",
+  "operator": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh",
+  "cagekeep": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+  "claimant3": "rE1Lubp6yTbGBtP1hken15gpSntX8ykraH"
+ },
+ "steps": [
+  {
+   "name": "battery_claim1_drip",
+   "hash": {
+    "hash": "DB52D405BB29252C5072CFD4059A84896A7F33E6EF850119BDDCB647D0429D1C",
+    "result": "tesSUCCESS",
+    "ledger": 15270871,
+    "account": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+    "destination": "rE1Lubp6yTbGBtP1hken15gpSntX8ykraH",
+    "amount": "1000000",
+    "emitDetails": {
+     "EmitBurden": "1",
+     "EmitGeneration": 1,
+     "EmitHookHash": "A377520926271EAA437BA318C66EA0A84E5DCE692DE37407DF2FC6DBBFA22BE4",
+     "EmitNonce": "35BB40020B44A2522D1501F408802B254B829335D20A0C695C0E33DEC8683564",
+     "EmitParentTxnID": "DEB01FB97DE3306D5DB924F9919C94AA2C9397A3DFC2CAD057F5CB12FB968024"
+    }
+   },
+   "result": null,
+   "ledger": null,
+   "executions": []
+  },
+  {
+   "name": "battery_claim2_drip",
+   "hash": {
+    "hash": "1D647D94F3572F09123CFDA2BBAC4DC20F1382BED25BB2BD3B10BADBFDC52E84",
+    "result": "tesSUCCESS",
+    "ledger": 15270885,
+    "account": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+    "destination": "rE1Lubp6yTbGBtP1hken15gpSntX8ykraH",
+    "amount": "1000000",
+    "emitDetails": {
+     "EmitBurden": "1",
+     "EmitGeneration": 1,
+     "EmitHookHash": "A377520926271EAA437BA318C66EA0A84E5DCE692DE37407DF2FC6DBBFA22BE4",
+     "EmitNonce": "8D91E1566129E1B2D56893F5548F9951AAE33ADA6AEA49F2F6E91E41F6956ED0",
+     "EmitParentTxnID": "ECCFD8E499E496DF69E2AC9647E3D494F794AEF9C4E96B58A3B2BA9293EBA4A5"
+    }
+   },
+   "result": null,
+   "ledger": null,
+   "executions": []
+  },
+  {
+   "name": "battery_claim3_drip",
+   "hash": {
+    "hash": "AAB5B81E53587C27E5720637E56E02B167B6F6850E1C22A1CD411AD105DAD93C",
+    "result": "tesSUCCESS",
+    "ledger": 15270898,
+    "account": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+    "destination": "rE1Lubp6yTbGBtP1hken15gpSntX8ykraH",
+    "amount": "1000000",
+    "emitDetails": {
+     "EmitBurden": "1",
+     "EmitGeneration": 1,
+     "EmitHookHash": "A377520926271EAA437BA318C66EA0A84E5DCE692DE37407DF2FC6DBBFA22BE4",
+     "EmitNonce": "0902FC200BC5195A763D07ABD9EE1655259DA6D6A57F375B335DB42EA882613F",
+     "EmitParentTxnID": "2A68427448D4B3BCB9392B01F8F2288B5CAF760660C4F1CFBD0061F7E5BEE9B6"
+    }
+   },
+   "result": null,
+   "ledger": null,
+   "executions": []
+  },
+  {
+   "name": "governanceReinstall",
+   "hash": "F62500BB8893E7309FBF6D4BC81C6446B6D8819D1A29C51C8AE8E707C7A47862",
+   "result": "tesSUCCESS",
+   "ledger": 15270959,
+   "account": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+   "destination": null,
+   "amount": null,
+   "executions": []
+  },
+  {
+   "name": "lastClaim",
+   "hash": "A22938747BD03BD42CDD9FA42F868A6BCAC4EFDF20ACE837D31C9423AA35ECF4",
+   "result": "tesSUCCESS",
+   "ledger": 15270961,
+   "account": "rwpmChaLayZGEADGKzgrKkXMZs5eS9dwkJ",
+   "destination": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+   "amount": "1000",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "dripped",
+     "HookStateChangeCount": 6,
+     "HookEmitCount": 1
+    }
+   ]
+  },
+  {
+   "name": "closeKnock",
+   "hash": "FAD59FE962050690E949071F1C7465EF33227E34CC3087FED26E05110D0A1B46",
+   "result": "tesSUCCESS",
+   "ledger": 15270963,
+   "account": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh",
+   "destination": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+   "amount": "1",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "season closed",
+     "HookStateChangeCount": 2,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "name": "lastClaimDrip",
+   "hash": {
+    "hash": "0CAF51C08074BF8894BDA97A2430550907C73C314DC2DBD5F07247C7AD356C24",
+    "result": "tesSUCCESS",
+    "ledger": 15270962,
+    "account": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+    "destination": "rwpmChaLayZGEADGKzgrKkXMZs5eS9dwkJ",
+    "amount": "1000000",
+    "emitDetails": {
+     "EmitBurden": "1",
+     "EmitGeneration": 1,
+     "EmitHookHash": "A377520926271EAA437BA318C66EA0A84E5DCE692DE37407DF2FC6DBBFA22BE4",
+     "EmitNonce": "A9873D6ADC2F2FEB9924AA09865ECB33E62D4351369A42E01308778144E03B02",
+     "EmitParentTxnID": "A22938747BD03BD42CDD9FA42F868A6BCAC4EFDF20ACE837D31C9423AA35ECF4"
+    }
+   },
+   "result": null,
+   "ledger": null,
+   "executions": []
+  },
+  {
+   "name": "claimAfterClose",
+   "hash": "5422C4A5D77E07A5FDC942FB89B2BC4DE82CE56BB94FB941C89A08172FA48F3E",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15270975,
+   "account": "rE1Lubp6yTbGBtP1hken15gpSntX8ykraH",
+   "destination": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+   "amount": "1000",
+   "executions": [
+    {
+     "HookReturnCode": "15",
+     "HookReturnString": "season closed",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "name": "openKnockAfterClose",
+   "hash": "6B40026FF440777F4B2EF3692ABB845C54DEF0B6E0835669ADA9123607BF4C12",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15270977,
+   "account": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh",
+   "destination": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+   "amount": "1",
+   "executions": [
+    {
+     "HookReturnCode": "1d",
+     "HookReturnString": "season state",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  }
+ ],
+ "gtotBeforeGovernance": {
+  "value": 3000000,
+  "prevTxn": "2A68427448D4B3BCB9392B01F8F2288B5CAF760660C4F1CFBD0061F7E5BEE9B6"
+ },
+ "section44": {
+  "claimLedger": 15270961,
+  "closeLedger": 15270963,
+  "dripLedger": null,
+  "emissionSettledAfterAuthorizationClose": false
+ },
+ "seasAfterClose": {
+  "value": 2,
+  "prevTxn": "FAD59FE962050690E949071F1C7465EF33227E34CC3087FED26E05110D0A1B46"
+ },
+ "aclAfterClose": {
+  "value": 851646661,
+  "prevTxn": "FAD59FE962050690E949071F1C7465EF33227E34CC3087FED26E05110D0A1B46"
+ },
+ "aolRecorded": {
+  "value": 851646323,
+  "prevTxn": "8331838248FD3DF846E5A884FB7F2A2EC1831316BEB0648EB60AA981E7B1B336"
+ },
+ "gtotFinal": {
+  "value": 4000000,
+  "prevTxn": "A22938747BD03BD42CDD9FA42F868A6BCAC4EFDF20ACE837D31C9423AA35ECF4"
+ },
+ "claimant2Count": {
+  "value": 2,
+  "prevTxn": "A22938747BD03BD42CDD9FA42F868A6BCAC4EFDF20ACE837D31C9423AA35ECF4"
+ },
+ "dispenserBalanceEnd": "11845574"
+}

@@ -1,0 +1,83 @@
+{
+ "chapter": "castle-build-2",
+ "stage": "settle-liability",
+ "network": "xahau-testnet",
+ "accounts": {
+  "keep": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "gatehouse": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "dispenser": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+  "reserve": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+  "watchtower": "rhoLA1eEDtmwzmbanx5doqtcp8cqGu2beX",
+  "keeper": "r3wLYQY9ssCenopyHBrULFoYmGZT8Nec7R",
+  "splitter": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+  "sponsor": "rG7DzxzpVfudNr4GdGRifd79homW7R8EB3",
+  "dualvault": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+  "approver": "rP43kjCouHsmbzahoFrnebQQ6izZ1WRcBt",
+  "vigilvault": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+  "vigilowner": "raNoK83RxCmF7US49b859PP2GJPauk8AJ8",
+  "vigilbenf": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+  "claimant1": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+  "claimant2": "rwpmChaLayZGEADGKzgrKkXMZs5eS9dwkJ",
+  "sybil1": "rGaTAZWPQwqgwqReoM51so3TLb4e5TgQ49",
+  "sybil2": "rE3LcCEAmQvwTgLbyQHk3gAtc68WMqbcAL",
+  "sybil3": "rh5WnhbkxSD69xZdBzFknD64K7uYMrossY",
+  "attacker": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "sacdisp": "rs6KKDJFzYSeqLsrX4aVkdnTSac82oHFPv",
+  "gatehouse2": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+  "topup": "rE76RdqmhhQVUm93DrC3PaACogFrhyxSLF",
+  "operator": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh",
+  "cagekeep": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+  "claimant3": "rE1Lubp6yTbGBtP1hken15gpSntX8ykraH"
+ },
+ "steps": [
+  {
+   "name": "courtTopUp",
+   "hash": "207029C0FE2912584412F9AF5CB9BD8B9F6CDB37CB0A4F69A4D1FDBE89BF1757",
+   "result": "tesSUCCESS",
+   "ledger": 15275346,
+   "account": "rG7DzxzpVfudNr4GdGRifd79homW7R8EB3",
+   "destination": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+   "amount": "5000000",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "refunded",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 1
+    }
+   ]
+  },
+  {
+   "name": "settlementPayment",
+   "hash": "A06DE574DF73160BF020384F582FA78E2796DCE9D247762C954122C48BBD43B6",
+   "result": "tecUNFUNDED_PAYMENT",
+   "ledger": 15275348,
+   "account": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+   "destination": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+   "amount": "1500000",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    },
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  }
+ ],
+ "inboundHash": "D1492BAA15D8301F900D114F262365087D4B4F34836A321E481DCFD92598B7CB",
+ "principal": "1500000",
+ "originalSender": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+ "inboundAmount": "1500000",
+ "retiredBalanceBefore": "2499980",
+ "retiredBalanceAfterTopUp": "7499980",
+ "settled": false,
+ "retiredBalanceAfter": "2390009",
+ "senderBalanceAfter": "1011404697"
+}

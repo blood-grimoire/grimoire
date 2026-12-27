@@ -1,0 +1,191 @@
+{
+ "chapter": "castle-build-2",
+ "stage": "kill-drill",
+ "network": "xahau-testnet",
+ "accounts": {
+  "keep": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "gatehouse": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "dispenser": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+  "reserve": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+  "watchtower": "rhoLA1eEDtmwzmbanx5doqtcp8cqGu2beX",
+  "keeper": "r3wLYQY9ssCenopyHBrULFoYmGZT8Nec7R",
+  "splitter": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+  "sponsor": "rG7DzxzpVfudNr4GdGRifd79homW7R8EB3",
+  "dualvault": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+  "approver": "rP43kjCouHsmbzahoFrnebQQ6izZ1WRcBt",
+  "vigilvault": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+  "vigilowner": "raNoK83RxCmF7US49b859PP2GJPauk8AJ8",
+  "vigilbenf": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+  "claimant1": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+  "claimant2": "rwpmChaLayZGEADGKzgrKkXMZs5eS9dwkJ",
+  "sybil1": "rGaTAZWPQwqgwqReoM51so3TLb4e5TgQ49",
+  "sybil2": "rE3LcCEAmQvwTgLbyQHk3gAtc68WMqbcAL",
+  "sybil3": "rh5WnhbkxSD69xZdBzFknD64K7uYMrossY",
+  "attacker": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "sacdisp": "rs6KKDJFzYSeqLsrX4aVkdnTSac82oHFPv",
+  "gatehouse2": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+  "topup": "rE76RdqmhhQVUm93DrC3PaACogFrhyxSLF",
+  "operator": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh",
+  "cagekeep": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+  "claimant3": "rE1Lubp6yTbGBtP1hken15gpSntX8ykraH"
+ },
+ "steps": [
+  {
+   "name": "installNoKillParam",
+   "hash": "8A32C93E3F8185BA15CD396395B16DB6B7B5DA52F191C72BB9D4B75AD8E97C83",
+   "result": "tesSUCCESS",
+   "ledger": 15270998,
+   "account": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+   "destination": null,
+   "amount": null,
+   "executions": []
+  },
+  {
+   "name": "payWithKillParamAbsent",
+   "hash": "29DB62AAE3A3A36014D5FB0422EABC4798FCA805304291450A746CC69A6025EC",
+   "result": "tesSUCCESS",
+   "ledger": 15271000,
+   "account": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+   "destination": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh",
+   "amount": "1000000",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "name": "installKillZero",
+   "hash": "C5768356AD1C6D9894CE881EAB904B3656A649FA899447C7AE919F78B555936F",
+   "result": "tesSUCCESS",
+   "ledger": 15271002,
+   "account": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+   "destination": null,
+   "amount": null,
+   "executions": []
+  },
+  {
+   "name": "payWithKillZero",
+   "hash": "ADE55714DF289C4F3A366CE83344B0AD80BE4CA7583F23C8006D7A5E5B71AE4C",
+   "result": "tesSUCCESS",
+   "ledger": 15271004,
+   "account": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+   "destination": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh",
+   "amount": "1000000",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 3,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "name": "offerCreateUnguardedType",
+   "hash": "378562F3863B03B41A16029E501EA596B26FC6081022D9F73CF7B4D5168C404E",
+   "result": "tesSUCCESS",
+   "ledger": 15271006,
+   "account": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+   "destination": null,
+   "amount": null,
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "name": "armKill",
+   "hash": "117EDE51547A76EA4B868207C14ABE5DA0375DA55E7D8DAA1E12E64AE7AC3C4E",
+   "result": "tesSUCCESS",
+   "ledger": 15271010,
+   "account": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+   "destination": null,
+   "amount": null,
+   "executions": []
+  },
+  {
+   "name": "payWhileArmed",
+   "hash": "E68BDF1156688D54ED10A791C5897F1D008E56EAB4DD5AEB1AE4987CC3923AED",
+   "result": "tesSUCCESS",
+   "ledger": 15271012,
+   "account": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+   "destination": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh",
+   "amount": "1000000",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 3,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "name": "disarmAttempt",
+   "hash": "895814804F1A721E5B1C50094149AE279C203D71EB7C85B9563965AAE893769D",
+   "result": "tesSUCCESS",
+   "ledger": 15271013,
+   "account": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+   "destination": null,
+   "amount": null,
+   "executions": []
+  },
+  {
+   "name": "removeHooksAttempt",
+   "clientError": "[XahlError(Transaction failed, temMALFORMED: Malformed transaction.)]"
+  },
+  {
+   "name": "foreignSignedSetHook",
+   "hash": "791EC0F43439079CB0ABB50B22116245543304BEEBBA3CCF77AEB978282A7A8E",
+   "result": "tesSUCCESS",
+   "ledger": 15271015,
+   "account": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+   "destination": null,
+   "amount": null,
+   "executions": []
+  },
+  {
+   "name": "incomingWhileArmed",
+   "hash": "3075C262CF4E0F8658F69B45575BCC35B58A687E3E7208E5F53A5E9F782589E2",
+   "result": "tesSUCCESS",
+   "ledger": 15271016,
+   "account": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh",
+   "destination": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+   "amount": "1000",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  }
+ ],
+ "subject": "sacrificial account cagekeep; the standing Keep is never armed",
+ "offerCancel": {
+  "hash": "84CAF5B6CECB100858E0A668406CFD12E79577553BD7244CDCA9FDF741083EC7",
+  "result": "tesSUCCESS",
+  "ledger": 15271008,
+  "account": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+  "destination": null,
+  "amount": null,
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "ok",
+    "HookStateChangeCount": 0,
+    "HookEmitCount": 0
+   }
+  ]
+ },
+ "cagekeepBalanceEnd": "976726320"
+}

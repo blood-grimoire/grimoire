@@ -1,0 +1,860 @@
+/// Castle build 2: the Portcullis, the first purpose-built Castle
+/// Hook (SOL Castle review section 3; adopted in
+/// strategy/CASTLE-ADOPTION-2026-12-26.md). The Portcullis stands
+/// on the Dispenser account and owns, in one module, the five
+/// things SOL required it to distinguish:
+///
+/// - Incoming legitimate claims: a native Payment to the
+///   Dispenser with DestinationTag 3, the exact KNOCK amount, and
+///   the defined simple Payment form (no partial-payment flag, no
+///   SendMax, no DeliverMin, no Paths). A claim is rationed per
+///   claimant (CAP inside a fixed PER window, the VALVE v1 rule),
+///   charged against the season authorization cap at
+///   AUTHORIZATION time (the VALVE v2 minimum control: the
+///   reservation stands when the claim accepts, not when the
+///   emission settles), bounded by the season time window
+///   (OPENAT / CLOSEAT) and the season state machine, and paid
+///   exactly DRIP by emission.
+/// - Valid Hook-authorized emissions: the module's own emitted
+///   drip, recognized on the outgoing side by PROTOCOL behavior,
+///   never by a reproducible marker. An emitted transaction is
+///   the only transaction on this account that carries
+///   EmitDetails and an empty SigningPubKey; a submitted
+///   transaction cannot carry ledger-assigned EmitDetails, and an
+///   unsigned submitted transaction cannot pass signature
+///   verification. The outgoing branch therefore tests exactly
+///   those two protocol facts, and then verifies the emission
+///   shape this module can make (a Payment of exactly DRIP).
+/// - Direct account-signed transfers: an outgoing Payment with a
+///   signature rolls back with "direct spend refused". This is
+///   the CASTLE-01 answer: the account's own key no longer walks
+///   value out of the Dispenser past this Hook.
+/// - Disallowed transaction types: every outgoing type except
+///   SetHook rolls back with "type refused".
+/// - Authorized governance and recovery: an outgoing SetHook
+///   accepts with "governance". The account authority can always
+///   replace or remove this Hook; the cage never bricks its own
+///   governance. Recovery from any state below is: govern.
+///
+/// Season controls (the VALVE v2 minimum extract, SOL section 3):
+/// - SCAP: the season-wide authorization cap in drops. GTOT state
+///   accumulates authorized drops; a claim that would push GTOT
+///   past SCAP rolls back with "season cap reached". SCAP has NO
+///   nonzero fallback: a missing or short SCAP reads as 0 and
+///   every claim refuses. The installer must set SCAP.
+/// - SEASON: the season identifier, recorded in the chapter
+///   manifest; the Hook carries it as a parameter so the install
+///   receipt binds the module to the season it serves.
+/// - OPENAT / CLOSEAT: the preconfigured season bound in ledger
+///   time. A claim before OPENAT rolls back "season not open"; a
+///   claim at or after CLOSEAT rolls back "season closed".
+///   CLOSEAT is the authorization close; settlement close is an
+///   evidence-layer point, not a Hook state.
+/// - The season state machine, state key SEAS: 0 (or absent) is
+///   NOT OPEN, 1 is OPEN, 2 is CLOSED. An incoming Payment with
+///   DestinationTag 76 from the OPER account opens (only from
+///   state 0) and writes AOL, the authorization-open ledger time.
+///   An incoming Payment with DestinationTag 77 from OPER writes
+///   state 2 and ACL, the authorization-close ledger time. This
+///   is the CASTLE-02 emergency closure: a ledger condition, not
+///   a website condition. A knock with either tag from any other
+///   account rolls back with "not the operator".
+/// - MINRES: the minimum reserve in drops. Before emitting, the
+///   Hook reads its own balance through the account keylet and
+///   slot API (the VIGIL pattern) and refuses the claim with
+///   "reserve floor" when balance < MINRES + DRIP + MAXFEE.
+/// - MAXFEE: the maximum permitted emission fee in drops. The
+///   priced emission fee above MAXFEE rolls the claim back with
+///   "emission fee too high" before the emit call.
+///
+/// Emission failure policy (court rule, carried from VALVE v1 and
+/// H1): a failed emission step at Hook time rolls the claim back;
+/// the rollback discards the count, period, and GTOT writes, so a
+/// failed drip consumes neither the claimant ration nor the
+/// season reservation. A ledger-level emission failure after
+/// acceptance stands in the H1 outcome classes for the evidence
+/// layer to reconcile; this module does not reclaim it (SOL
+/// deferred automatic recovery of failed allowances).
+///
+/// REMAINING TRUST ASSUMPTIONS, stated as SOL required:
+/// - Governance authority is NOT caged. A SetHook signed by the
+///   account can replace or remove this Hook and change every
+///   parameter. Season one does not claim proof against
+///   unrestricted governance authority; governance integrity is
+///   an evidence-layer verdict (invariant Revision 2), not a
+///   Hook guarantee.
+/// - The emission provenance test trusts two ledger protocol
+///   facts: EmitDetails is ledger-assigned to Hook emissions and
+///   cannot be carried by a submitted transaction as an emission,
+///   and an emitted transaction carries no SigningPubKey. This
+///   module is the ONLY Hook on the Dispenser; an emission from
+///   this account can only be this module's own.
+/// - The operator knocks are authority by account, not by
+///   secret: anyone who can sign for OPER can open or close the
+///   season. OPER is a court account under lab custody.
+/// - Incoming non-claim Payments accept as ordinary money. The
+///   funding paths (Keep refills, sponsorship shares) depend on
+///   that acceptance, as they did under VALVE v1.
+/// - State written by VALVE v1 in this namespace (claimant counts
+///   and period starts) is read by this module in the same
+///   layout; the season's ration history carries across the
+///   install.
+namespace portcullis
+
+/// The Hook API functions this module needs, declared by exact C symbol.
+/// The `_g` return type is i32. Every other function returns i64.
+extern service HookApi {
+    fn g(id: u32, maxiter: u32) -> i32 = "_g"
+    fn accept(msg: [u8], error_code: i64) -> i64 = "accept"
+    fn rollback(msg: [u8], error_code: i64) -> i64 = "rollback"
+    fn otxn_type() -> i64 = "otxn_type"
+    fn otxn_field(mut buf: [u8], field_id: u32) -> i64 = "otxn_field"
+    fn hook_account(mut buf: [u8]) -> i64 = "hook_account"
+    fn hook_param(mut buf: [u8], name: [u8]) -> i64 = "hook_param"
+    fn read_state(mut buf: [u8], key: [u8]) -> i64 = "state"
+    fn state_set(data: [u8], key: [u8]) -> i64 = "state_set"
+    fn ledger_last_time() -> i64 = "ledger_last_time"
+    fn ledger_seq() -> i64 = "ledger_seq"
+    fn util_keylet(mut out: [u8], keylet_type: u32, a: [u8], b_ptr: u32, b_len: u32, c_ptr: u32, c_len: u32) -> i64 = "util_keylet"
+    fn slot_set(keylet: [u8], slot_no: u32) -> i64 = "slot_set"
+    fn slot_subfield(parent_slot: u32, field_id: u32, new_slot: u32) -> i64 = "slot_subfield"
+    fn slot_read(mut out: [u8], slot_no: u32) -> i64 = "slot"
+    fn etxn_reserve(count: u32) -> i64 = "etxn_reserve"
+    fn etxn_details(mut buf: [u8]) -> i64 = "etxn_details"
+    fn etxn_fee_base(buf: [u8]) -> i64 = "etxn_fee_base"
+    fn emit(mut hash_out: [u8], txn: [u8]) -> i64 = "emit"
+}
+
+/// sfAccount: type code 8, field code 1, packed as (8 << 16) | 1.
+priv const SF_ACCOUNT: u32 = 524289
+/// sfAmount: type code 6, field code 1, packed as (6 << 16) | 1.
+priv const SF_AMOUNT: u32 = 393217
+/// sfDestination: type code 8, field code 3, packed as (8 << 16) | 3.
+priv const SF_DESTINATION: u32 = 524291
+/// sfDestinationTag: type code 2, field code 14, packed as (2 << 16) | 14.
+priv const SF_DEST_TAG: u32 = 131086
+/// sfFlags: type code 2, field code 2, packed as (2 << 16) | 2.
+priv const SF_FLAGS: u32 = 131074
+/// sfSigningPubKey: type code 7, field code 3, packed as (7 << 16) | 3.
+priv const SF_SIGNING_PUBKEY: u32 = 458755
+/// sfEmitDetails: type code 14, field code 13, packed as (14 << 16) | 13.
+priv const SF_EMIT_DETAILS: u32 = 917517
+/// sfSendMax: type code 6, field code 9, packed as (6 << 16) | 9.
+priv const SF_SEND_MAX: u32 = 393225
+/// sfDeliverMin: type code 6, field code 10, packed as (6 << 16) | 10.
+priv const SF_DELIVER_MIN: u32 = 393226
+/// sfPaths: type code 18, field code 1, packed as (18 << 16) | 1.
+priv const SF_PATHS: u32 = 1179649
+/// sfBalance: type code 6, field code 2, packed value 393218 (the
+/// H1 correction: 393218, not 393219).
+priv const SF_BALANCE: u32 = 393218
+/// ttPAYMENT.
+priv const TT_PAYMENT: i64 = 0
+/// ttSET_HOOK.
+priv const TT_SET_HOOK: i64 = 22
+/// The claim mark: DestinationTag 3 (the VALVE chapter constant).
+priv const CLAIM_TAG: u32 = 3
+/// The season-open knock: DestinationTag 76.
+priv const OPEN_TAG: u32 = 76
+/// The emergency-close knock: DestinationTag 77.
+priv const CLOSE_TAG: u32 = 77
+/// tfPartialPayment, the Flags bit a claim must not carry.
+priv const TF_PARTIAL: u32 = 131072
+/// The account keylet type: ltACCOUNT_ROOT, value 3 (the H1
+/// correction: 3, not 97).
+priv const KEYLET_ACCOUNT: u32 = 3
+/// The CAP fallback: 3 claims per period.
+priv const DEFAULT_CAP: u64 = 3
+/// The PER fallback: 86400 seconds, one day.
+priv const DEFAULT_PER: u64 = 86400
+/// The DRIP fallback: 1000000 drops, 1 XAH.
+priv const DEFAULT_DRIP: u64 = 1000000
+/// The KNOCK fallback: 1000 drops.
+priv const DEFAULT_KNOCK: u64 = 1000
+/// The MAXFEE fallback: 1000000 drops.
+priv const DEFAULT_MAXFEE: u64 = 1000000
+
+// The 8-byte big-endian parameter reads are inlined at each
+// call site, in the VALVE chapter style: the proven chapters
+// carry the read in the open rather than behind a helper.
+
+/// The Hook entry point.
+@export("hook")
+pub fn hook(reserved: u32) -> i64 needs { HookApi } {
+    HookApi.g(1, 1)
+
+    // Direction. The transaction is outgoing when its Account
+    // field names the hook account (the RIBCAGE test). Any other
+    // transaction is incoming. A failed read fails closed.
+    let acct = [0u8; 20]
+    let mine = [0u8; 20]
+    let acct_len = HookApi.otxn_field(mut acct, SF_ACCOUNT)
+    let mine_len = HookApi.hook_account(mut mine)
+    if acct_len != 20 || mine_len != 20 {
+        HookApi.rollback([97u8, 99u8, 99u8, 111u8, 117u8, 110u8, 116u8, 32u8, 114u8, 101u8, 97u8, 100u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 5)
+        return 0
+    }
+    let outgoing = true
+    let i: u64 = 0
+    while i < 20 {
+        if acct[i] != mine[i] { outgoing = false }
+        i = i + 1
+    }
+
+    // The DRIP parameter, read before the branch: the outgoing
+    // emission test needs the one amount this module can emit.
+    let drbuf = [0u8; 8]
+    let drlen = HookApi.hook_param(mut drbuf, [68u8, 82u8, 73u8, 80u8])
+    let drip: u64 = DEFAULT_DRIP
+    if drlen == 8 {
+        drip = (drbuf[0].to_u64() << 56)
+            | (drbuf[1].to_u64() << 48)
+            | (drbuf[2].to_u64() << 40)
+            | (drbuf[3].to_u64() << 32)
+            | (drbuf[4].to_u64() << 24)
+            | (drbuf[5].to_u64() << 16)
+            | (drbuf[6].to_u64() << 8)
+            | drbuf[7].to_u64()
+    }
+    if drip == 0 { drip = DEFAULT_DRIP }
+
+    if outgoing {
+        let ttype = HookApi.otxn_type()
+
+        // Authorized governance. A SetHook signed by the account
+        // always passes. The cage never bricks its own removal.
+        if ttype == TT_SET_HOOK {
+            HookApi.accept([103u8, 111u8, 118u8, 101u8, 114u8, 110u8, 97u8, 110u8, 99u8, 101u8], 0)
+            return 0
+        }
+
+        // Emission provenance, from protocol behavior. An
+        // emitted transaction carries EmitDetails and an empty
+        // SigningPubKey. No submitted transaction can stand in
+        // that shape: EmitDetails is ledger-assigned, and an
+        // unsigned submission fails signature verification.
+        let spk = [1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 9u8, 10u8, 11u8, 12u8, 13u8, 14u8, 15u8, 16u8, 17u8, 18u8, 19u8, 20u8, 21u8, 22u8, 23u8, 24u8, 25u8, 26u8, 27u8, 28u8, 29u8, 30u8, 31u8, 32u8, 33u8, 34u8, 35u8, 36u8, 37u8, 38u8, 39u8, 40u8, 41u8, 42u8, 43u8, 44u8, 45u8, 46u8, 47u8, 48u8, 49u8, 50u8, 51u8, 52u8, 53u8, 54u8, 55u8, 56u8, 57u8, 58u8, 59u8, 60u8, 61u8, 62u8, 63u8, 64u8, 65u8, 66u8, 67u8, 68u8, 69u8, 70u8, 71u8, 72u8, 73u8, 74u8, 75u8, 76u8, 77u8, 78u8, 79u8, 80u8, 81u8, 82u8, 83u8, 84u8, 85u8, 86u8, 87u8, 88u8, 89u8, 90u8, 91u8, 92u8, 93u8, 94u8, 95u8, 96u8, 97u8, 98u8, 99u8, 100u8, 101u8, 102u8, 103u8, 104u8, 105u8, 106u8, 107u8, 108u8, 109u8, 110u8, 111u8, 112u8, 113u8, 114u8, 115u8, 116u8, 117u8, 118u8, 119u8, 120u8, 121u8, 122u8, 123u8, 124u8, 125u8, 126u8, 127u8, 128u8]
+        let spk_len = HookApi.otxn_field(mut spk, SF_SIGNING_PUBKEY)
+        let edet = [1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 9u8, 10u8, 11u8, 12u8, 13u8, 14u8, 15u8, 16u8, 17u8, 18u8, 19u8, 20u8, 21u8, 22u8, 23u8, 24u8, 25u8, 26u8, 27u8, 28u8, 29u8, 30u8, 31u8, 32u8, 33u8, 34u8, 35u8, 36u8, 37u8, 38u8, 39u8, 40u8, 41u8, 42u8, 43u8, 44u8, 45u8, 46u8, 47u8, 48u8, 49u8, 50u8, 51u8, 52u8, 53u8, 54u8, 55u8, 56u8, 57u8, 58u8, 59u8, 60u8, 61u8, 62u8, 63u8, 64u8, 65u8, 66u8, 67u8, 68u8, 69u8, 70u8, 71u8, 72u8, 73u8, 74u8, 75u8, 76u8, 77u8, 78u8, 79u8, 80u8, 81u8, 82u8, 83u8, 84u8, 85u8, 86u8, 87u8, 88u8, 89u8, 90u8, 91u8, 92u8, 93u8, 94u8, 95u8, 96u8, 97u8, 98u8, 99u8, 100u8, 101u8, 102u8, 103u8, 104u8, 105u8, 106u8, 107u8, 108u8, 109u8, 110u8, 111u8, 112u8, 113u8, 114u8, 115u8, 116u8, 117u8, 118u8, 119u8, 120u8, 121u8, 122u8, 123u8, 124u8, 125u8, 126u8, 127u8, 128u8, 129u8, 130u8, 131u8, 132u8, 133u8, 134u8, 135u8, 136u8, 137u8, 138u8, 139u8, 140u8, 141u8, 142u8, 143u8, 144u8, 145u8, 146u8, 147u8, 148u8, 149u8, 150u8, 151u8, 152u8, 153u8, 154u8, 155u8, 156u8, 157u8, 158u8, 159u8, 160u8, 161u8, 162u8, 163u8, 164u8, 165u8, 166u8, 167u8, 168u8, 169u8, 170u8, 171u8, 172u8, 173u8, 174u8, 175u8, 176u8, 177u8, 178u8, 179u8, 180u8, 181u8, 182u8, 183u8, 184u8, 185u8, 186u8, 187u8, 188u8, 189u8, 190u8, 191u8, 192u8, 193u8, 194u8, 195u8, 196u8, 197u8, 198u8, 199u8, 200u8, 201u8, 202u8, 203u8, 204u8, 205u8, 206u8, 207u8, 208u8, 209u8, 210u8, 211u8, 212u8, 213u8, 214u8, 215u8, 216u8, 217u8, 218u8, 219u8, 220u8, 221u8, 222u8, 223u8, 224u8, 225u8, 226u8, 227u8, 228u8, 229u8, 230u8, 231u8, 232u8, 233u8, 234u8, 235u8, 236u8, 237u8, 238u8, 239u8, 240u8, 241u8, 242u8, 243u8, 244u8, 245u8, 246u8, 247u8, 248u8, 249u8, 250u8, 251u8, 1u8, 2u8, 3u8, 4u8, 5u8]
+        let edet_len = HookApi.otxn_field(mut edet, SF_EMIT_DETAILS)
+        if spk_len == 0 && edet_len > 0 {
+            // The emission must wear the one shape this module
+            // makes: a Payment of exactly DRIP. Any other
+            // emission-shaped transaction is refused; this
+            // module never made it.
+            if ttype != TT_PAYMENT {
+                HookApi.rollback([101u8, 109u8, 105u8, 115u8, 115u8, 105u8, 111u8, 110u8, 32u8, 115u8, 104u8, 97u8, 112u8, 101u8], 30)
+                return 0
+            }
+            let eamt = [0u8; 8]
+            let eamt_len = HookApi.otxn_field(mut eamt, SF_AMOUNT)
+            if eamt_len != 8 {
+                HookApi.rollback([101u8, 109u8, 105u8, 115u8, 115u8, 105u8, 111u8, 110u8, 32u8, 115u8, 104u8, 97u8, 112u8, 101u8], 30)
+                return 0
+            }
+            let edrops = ((eamt[0] & 63u8).to_u64() << 56)
+                | (eamt[1].to_u64() << 48)
+                | (eamt[2].to_u64() << 40)
+                | (eamt[3].to_u64() << 32)
+                | (eamt[4].to_u64() << 24)
+                | (eamt[5].to_u64() << 16)
+                | (eamt[6].to_u64() << 8)
+                | eamt[7].to_u64()
+            if edrops != drip {
+                HookApi.rollback([101u8, 109u8, 105u8, 115u8, 115u8, 105u8, 111u8, 110u8, 32u8, 115u8, 104u8, 97u8, 112u8, 101u8], 30)
+                return 0
+            }
+            HookApi.accept([101u8, 109u8, 105u8, 115u8, 115u8, 105u8, 111u8, 110u8], 0)
+            return 0
+        }
+
+        // A signed outgoing Payment is a direct spend. The
+        // account key no longer walks value out of this account.
+        if ttype == TT_PAYMENT {
+            HookApi.rollback([100u8, 105u8, 114u8, 101u8, 99u8, 116u8, 32u8, 115u8, 112u8, 101u8, 110u8, 100u8, 32u8, 114u8, 101u8, 102u8, 117u8, 115u8, 101u8, 100u8], 31)
+            return 0
+        }
+
+        // Every other outgoing type is outside the permitted set.
+        HookApi.rollback([116u8, 121u8, 112u8, 101u8, 32u8, 114u8, 101u8, 102u8, 117u8, 115u8, 101u8, 100u8], 32)
+        return 0
+    }
+
+    // Incoming. A non-Payment accepts; the module governs the
+    // Payment doors only on this side.
+    if HookApi.otxn_type() != TT_PAYMENT {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // Arrival. The module governs Payments that name the hook
+    // account as destination. Any other Payment accepts.
+    let dest = [0u8; 20]
+    let dest_len = HookApi.otxn_field(mut dest, SF_DESTINATION)
+    let arrived = false
+    if dest_len == 20 {
+        arrived = true
+        let j: u64 = 0
+        while j < 20 {
+            if dest[j] != mine[j] { arrived = false }
+            j = j + 1
+        }
+    }
+    if !arrived {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // The tag. An absent tag reads as no mark.
+    let tagbuf = [0u8; 4]
+    let tag_len = HookApi.otxn_field(mut tagbuf, SF_DEST_TAG)
+    let tag: u32 = 0
+    let have_tag = false
+    if tag_len == 4 {
+        tag = (tagbuf[0].to_u32() << 24)
+            | (tagbuf[1].to_u32() << 16)
+            | (tagbuf[2].to_u32() << 8)
+            | tagbuf[3].to_u32()
+        have_tag = true
+    }
+
+    // The operator knocks. Tags 76 and 77 are authority doors:
+    // only the OPER account may use them, and the OPER parameter
+    // must stand configured. A knock from any other account, or
+    // with OPER unconfigured, rolls back.
+    if have_tag && (tag == OPEN_TAG || tag == CLOSE_TAG) {
+        let oper = [0u8; 20]
+        let oper_len = HookApi.hook_param(mut oper, [79u8, 80u8, 69u8, 82u8])
+        let is_oper = false
+        if oper_len == 20 {
+            is_oper = true
+            let k: u64 = 0
+            while k < 20 {
+                if acct[k] != oper[k] { is_oper = false }
+                k = k + 1
+            }
+        }
+        if !is_oper {
+            HookApi.rollback([110u8, 111u8, 116u8, 32u8, 116u8, 104u8, 101u8, 32u8, 111u8, 112u8, 101u8, 114u8, 97u8, 116u8, 111u8, 114u8], 28)
+            return 0
+        }
+        let now_i = HookApi.ledger_last_time()
+        if now_i < 0 {
+            HookApi.rollback([110u8, 111u8, 32u8, 108u8, 101u8, 100u8, 103u8, 101u8, 114u8, 32u8, 116u8, 105u8, 109u8, 101u8], 4)
+            return 0
+        }
+        let now = now_i.to_u64()
+        let sbuf = [0u8; 1]
+        let slen = HookApi.read_state(mut sbuf, [83u8, 69u8, 65u8, 83u8])
+        let seas: u8 = 0u8
+        if slen == 1 { seas = sbuf[0] }
+        let nout = [0u8; 8]
+        nout[0] = ((now >> 56) & 255u64).to_u8()
+        nout[1] = ((now >> 48) & 255u64).to_u8()
+        nout[2] = ((now >> 40) & 255u64).to_u8()
+        nout[3] = ((now >> 32) & 255u64).to_u8()
+        nout[4] = ((now >> 24) & 255u64).to_u8()
+        nout[5] = ((now >> 16) & 255u64).to_u8()
+        nout[6] = ((now >> 8) & 255u64).to_u8()
+        nout[7] = (now & 255u64).to_u8()
+        if tag == OPEN_TAG {
+            if seas != 0u8 {
+                HookApi.rollback([115u8, 101u8, 97u8, 115u8, 111u8, 110u8, 32u8, 115u8, 116u8, 97u8, 116u8, 101u8], 29)
+                return 0
+            }
+            let w1 = HookApi.state_set([1u8], [83u8, 69u8, 65u8, 83u8])
+            if w1 != 1 {
+                HookApi.rollback([115u8, 116u8, 97u8, 116u8, 101u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 6)
+                return 0
+            }
+            let w2 = HookApi.state_set(nout, [65u8, 79u8, 76u8])
+            if w2 != 8 {
+                HookApi.rollback([115u8, 116u8, 97u8, 116u8, 101u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 6)
+                return 0
+            }
+            HookApi.accept([115u8, 101u8, 97u8, 115u8, 111u8, 110u8, 32u8, 111u8, 112u8, 101u8, 110u8], 0)
+            return 0
+        }
+        // The close knock. From OPEN or NOT OPEN; a second close
+        // is a state error, so the close stands singular.
+        if seas == 2u8 {
+            HookApi.rollback([115u8, 101u8, 97u8, 115u8, 111u8, 110u8, 32u8, 115u8, 116u8, 97u8, 116u8, 101u8], 29)
+            return 0
+        }
+        let w3 = HookApi.state_set([2u8], [83u8, 69u8, 65u8, 83u8])
+        if w3 != 1 {
+            HookApi.rollback([115u8, 116u8, 97u8, 116u8, 101u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 6)
+            return 0
+        }
+        let w4 = HookApi.state_set(nout, [65u8, 67u8, 76u8])
+        if w4 != 8 {
+            HookApi.rollback([115u8, 116u8, 97u8, 116u8, 101u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 6)
+            return 0
+        }
+        HookApi.accept([115u8, 101u8, 97u8, 115u8, 111u8, 110u8, 32u8, 99u8, 108u8, 111u8, 115u8, 101u8, 100u8], 0)
+        return 0
+    }
+
+    // An unmarked Payment, or a Payment under any other tag,
+    // accepts as ordinary money. The funding paths depend on it.
+    if !have_tag || tag != CLAIM_TAG {
+        HookApi.accept([111u8, 107u8], 0)
+        return 0
+    }
+
+    // The claim stands. The claimant is the transaction Account
+    // (the local name is acct; VALVE called it sender).
+
+    // The clock first: the season gates run on ledger time.
+    let now_i = HookApi.ledger_last_time()
+    if now_i < 0 {
+        HookApi.rollback([110u8, 111u8, 32u8, 108u8, 101u8, 100u8, 103u8, 101u8, 114u8, 32u8, 116u8, 105u8, 109u8, 101u8], 4)
+        return 0
+    }
+    let now = now_i.to_u64()
+
+    // The season state gate (CASTLE-02): claims authorize only
+    // in state OPEN. State 0 is NOT OPEN; state 2 is CLOSED.
+    let sbuf2 = [0u8; 1]
+    let slen2 = HookApi.read_state(mut sbuf2, [83u8, 69u8, 65u8, 83u8])
+    let seas2: u8 = 0u8
+    if slen2 == 1 { seas2 = sbuf2[0] }
+    if seas2 == 2u8 {
+        HookApi.rollback([115u8, 101u8, 97u8, 115u8, 111u8, 110u8, 32u8, 99u8, 108u8, 111u8, 115u8, 101u8, 100u8], 21)
+        return 0
+    }
+    if seas2 != 1u8 {
+        HookApi.rollback([115u8, 101u8, 97u8, 115u8, 111u8, 110u8, 32u8, 110u8, 111u8, 116u8, 32u8, 111u8, 112u8, 101u8, 110u8], 20)
+        return 0
+    }
+
+    // The preconfigured season bound. OPENAT and CLOSEAT are
+    // ledger times; 0 leaves that side unbounded. CLOSEAT is the
+    // authorization close: at or after it, no new authorization.
+    let oabuf = [0u8; 8]
+    let oalen = HookApi.hook_param(mut oabuf, [79u8, 80u8, 69u8, 78u8, 65u8, 84u8])
+    let openat: u64 = 0
+    if oalen == 8 {
+        openat = (oabuf[0].to_u64() << 56)
+            | (oabuf[1].to_u64() << 48)
+            | (oabuf[2].to_u64() << 40)
+            | (oabuf[3].to_u64() << 32)
+            | (oabuf[4].to_u64() << 24)
+            | (oabuf[5].to_u64() << 16)
+            | (oabuf[6].to_u64() << 8)
+            | oabuf[7].to_u64()
+    }
+    if openat > 0 && now < openat {
+        HookApi.rollback([115u8, 101u8, 97u8, 115u8, 111u8, 110u8, 32u8, 110u8, 111u8, 116u8, 32u8, 111u8, 112u8, 101u8, 110u8], 20)
+        return 0
+    }
+    let cabuf = [0u8; 8]
+    let calen = HookApi.hook_param(mut cabuf, [67u8, 76u8, 79u8, 83u8, 69u8, 65u8, 84u8])
+    let closeat: u64 = 0
+    if calen == 8 {
+        closeat = (cabuf[0].to_u64() << 56)
+            | (cabuf[1].to_u64() << 48)
+            | (cabuf[2].to_u64() << 40)
+            | (cabuf[3].to_u64() << 32)
+            | (cabuf[4].to_u64() << 24)
+            | (cabuf[5].to_u64() << 16)
+            | (cabuf[6].to_u64() << 8)
+            | cabuf[7].to_u64()
+    }
+    if closeat > 0 && now >= closeat {
+        HookApi.rollback([115u8, 101u8, 97u8, 115u8, 111u8, 110u8, 32u8, 99u8, 108u8, 111u8, 115u8, 101u8, 100u8], 21)
+        return 0
+    }
+
+    // The defined claim form (SOL section 3): a plain native
+    // Payment of exactly KNOCK drops. An issued amount is not
+    // native. A partial-payment flag, a SendMax, a DeliverMin,
+    // or a Paths field makes the form complex, and a complex
+    // claim is refused even though it carries a native Amount.
+    let amt = [0u8; 8]
+    let amt_len = HookApi.otxn_field(mut amt, SF_AMOUNT)
+    if amt_len != 8 {
+        HookApi.rollback([110u8, 111u8, 116u8, 32u8, 110u8, 97u8, 116u8, 105u8, 118u8, 101u8, 32u8, 88u8, 65u8, 72u8], 2)
+        return 0
+    }
+    let knock_drops = ((amt[0] & 63u8).to_u64() << 56)
+        | (amt[1].to_u64() << 48)
+        | (amt[2].to_u64() << 40)
+        | (amt[3].to_u64() << 32)
+        | (amt[4].to_u64() << 24)
+        | (amt[5].to_u64() << 16)
+        | (amt[6].to_u64() << 8)
+        | amt[7].to_u64()
+    let knbuf = [0u8; 8]
+    let knlen = HookApi.hook_param(mut knbuf, [75u8, 78u8, 79u8, 67u8, 75u8])
+    let knock: u64 = DEFAULT_KNOCK
+    if knlen == 8 {
+        knock = (knbuf[0].to_u64() << 56)
+            | (knbuf[1].to_u64() << 48)
+            | (knbuf[2].to_u64() << 40)
+            | (knbuf[3].to_u64() << 32)
+            | (knbuf[4].to_u64() << 24)
+            | (knbuf[5].to_u64() << 16)
+            | (knbuf[6].to_u64() << 8)
+            | knbuf[7].to_u64()
+    }
+    if knock == 0 { knock = DEFAULT_KNOCK }
+    if knock_drops != knock {
+        HookApi.rollback([119u8, 114u8, 111u8, 110u8, 103u8, 32u8, 107u8, 110u8, 111u8, 99u8, 107u8], 24)
+        return 0
+    }
+    let flbuf = [0u8; 4]
+    let fllen = HookApi.otxn_field(mut flbuf, SF_FLAGS)
+    if fllen == 4 {
+        let flags = (flbuf[0].to_u32() << 24)
+            | (flbuf[1].to_u32() << 16)
+            | (flbuf[2].to_u32() << 8)
+            | flbuf[3].to_u32()
+        if (flags & TF_PARTIAL) != 0u32 {
+            HookApi.rollback([112u8, 97u8, 114u8, 116u8, 105u8, 97u8, 108u8, 32u8, 112u8, 97u8, 121u8, 109u8, 101u8, 110u8, 116u8], 22)
+            return 0
+        }
+    }
+    let smbuf = [1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 9u8, 10u8, 11u8, 12u8, 13u8, 14u8, 15u8, 16u8, 17u8, 18u8, 19u8, 20u8, 21u8, 22u8, 23u8, 24u8, 25u8, 26u8, 27u8, 28u8, 29u8, 30u8, 31u8, 32u8, 33u8, 34u8, 35u8, 36u8, 37u8, 38u8, 39u8, 40u8, 41u8, 42u8, 43u8, 44u8, 45u8, 46u8, 47u8, 48u8]
+    if HookApi.otxn_field(mut smbuf, SF_SEND_MAX) > 0 {
+        HookApi.rollback([99u8, 111u8, 109u8, 112u8, 108u8, 101u8, 120u8, 32u8, 112u8, 97u8, 121u8, 109u8, 101u8, 110u8, 116u8], 23)
+        return 0
+    }
+    let dmbuf = [1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 9u8, 10u8, 11u8, 12u8, 13u8, 14u8, 15u8, 16u8, 17u8, 18u8, 19u8, 20u8, 21u8, 22u8, 23u8, 24u8, 25u8, 26u8, 27u8, 28u8, 29u8, 30u8, 31u8, 32u8, 33u8, 34u8, 35u8, 36u8, 37u8, 38u8, 39u8, 40u8, 41u8, 42u8, 43u8, 44u8, 45u8, 46u8, 47u8, 48u8]
+    if HookApi.otxn_field(mut dmbuf, SF_DELIVER_MIN) > 0 {
+        HookApi.rollback([99u8, 111u8, 109u8, 112u8, 108u8, 101u8, 120u8, 32u8, 112u8, 97u8, 121u8, 109u8, 101u8, 110u8, 116u8], 23)
+        return 0
+    }
+    let pabuf = [0u8; 16]
+    if HookApi.otxn_field(mut pabuf, SF_PATHS) > 0 {
+        HookApi.rollback([99u8, 111u8, 109u8, 112u8, 108u8, 101u8, 120u8, 32u8, 112u8, 97u8, 121u8, 109u8, 101u8, 110u8, 116u8], 23)
+        return 0
+    }
+
+    // The ration parameters, VALVE v1 encodings.
+    let cpbuf = [0u8; 8]
+    let cplen = HookApi.hook_param(mut cpbuf, [67u8, 65u8, 80u8])
+    let cap: u64 = DEFAULT_CAP
+    if cplen == 8 {
+        cap = (cpbuf[0].to_u64() << 56)
+            | (cpbuf[1].to_u64() << 48)
+            | (cpbuf[2].to_u64() << 40)
+            | (cpbuf[3].to_u64() << 32)
+            | (cpbuf[4].to_u64() << 24)
+            | (cpbuf[5].to_u64() << 16)
+            | (cpbuf[6].to_u64() << 8)
+            | cpbuf[7].to_u64()
+    }
+    if cap == 0 { cap = DEFAULT_CAP }
+    let prbuf = [0u8; 8]
+    let prlen = HookApi.hook_param(mut prbuf, [80u8, 69u8, 82u8])
+    let per: u64 = DEFAULT_PER
+    if prlen == 8 {
+        per = (prbuf[0].to_u64() << 56)
+            | (prbuf[1].to_u64() << 48)
+            | (prbuf[2].to_u64() << 40)
+            | (prbuf[3].to_u64() << 32)
+            | (prbuf[4].to_u64() << 24)
+            | (prbuf[5].to_u64() << 16)
+            | (prbuf[6].to_u64() << 8)
+            | prbuf[7].to_u64()
+    }
+    if per == 0 { per = DEFAULT_PER }
+
+    // The period entry (VALVE layout: claimant key plus 0x50).
+    let pkey = [0u8; 21]
+    let pi: u64 = 0
+    while pi < 20 {
+        pkey[pi] = acct[pi]
+        pi = pi + 1
+    }
+    pkey[20] = 80u8
+    let pcur = [0u8; 8]
+    let plen = HookApi.read_state(mut pcur, pkey)
+    let start: u64 = 0
+    let have_start = false
+    if plen == 8 {
+        start = (pcur[0].to_u64() << 56)
+            | (pcur[1].to_u64() << 48)
+            | (pcur[2].to_u64() << 40)
+            | (pcur[3].to_u64() << 32)
+            | (pcur[4].to_u64() << 24)
+            | (pcur[5].to_u64() << 16)
+            | (pcur[6].to_u64() << 8)
+            | pcur[7].to_u64()
+        have_start = true
+    }
+    let fresh = !have_start
+    if have_start && now >= start && now - start >= per {
+        fresh = true
+    }
+    let count: u64 = 0
+    if !fresh {
+        let ccur = [0u8; 8]
+        let clen = HookApi.read_state(mut ccur, acct)
+        if clen == 8 {
+            count = (ccur[0].to_u64() << 56)
+                | (ccur[1].to_u64() << 48)
+                | (ccur[2].to_u64() << 40)
+                | (ccur[3].to_u64() << 32)
+                | (ccur[4].to_u64() << 24)
+                | (ccur[5].to_u64() << 16)
+                | (ccur[6].to_u64() << 8)
+                | ccur[7].to_u64()
+        }
+    }
+    if fresh { start = now }
+    if count >= cap {
+        HookApi.rollback([99u8, 108u8, 97u8, 105u8, 109u8, 32u8, 99u8, 97u8, 112u8, 32u8, 114u8, 101u8, 97u8, 99u8, 104u8, 101u8, 100u8], 1)
+        return 0
+    }
+
+    // The season authorization cap (VALVE v2 minimum, CASTLE-04).
+    // GTOT accumulates authorized drops at authorization time;
+    // the reservation stands before the emission exists. SCAP
+    // has no nonzero fallback: a missing or short SCAP reads as
+    // 0 and every claim refuses here.
+    let scbuf = [0u8; 8]
+    let sclen = HookApi.hook_param(mut scbuf, [83u8, 67u8, 65u8, 80u8])
+    let scap: u64 = 0
+    if sclen == 8 {
+        scap = (scbuf[0].to_u64() << 56)
+            | (scbuf[1].to_u64() << 48)
+            | (scbuf[2].to_u64() << 40)
+            | (scbuf[3].to_u64() << 32)
+            | (scbuf[4].to_u64() << 24)
+            | (scbuf[5].to_u64() << 16)
+            | (scbuf[6].to_u64() << 8)
+            | scbuf[7].to_u64()
+    }
+    let gcur = [0u8; 8]
+    let glen = HookApi.read_state(mut gcur, [71u8, 84u8, 79u8, 84u8])
+    let gtot: u64 = 0
+    if glen == 8 {
+        gtot = (gcur[0].to_u64() << 56)
+            | (gcur[1].to_u64() << 48)
+            | (gcur[2].to_u64() << 40)
+            | (gcur[3].to_u64() << 32)
+            | (gcur[4].to_u64() << 24)
+            | (gcur[5].to_u64() << 16)
+            | (gcur[6].to_u64() << 8)
+            | gcur[7].to_u64()
+    }
+    if gtot + drip > scap {
+        HookApi.rollback([115u8, 101u8, 97u8, 115u8, 111u8, 110u8, 32u8, 99u8, 97u8, 112u8, 32u8, 114u8, 101u8, 97u8, 99u8, 104u8, 101u8, 100u8], 25)
+        return 0
+    }
+
+    // The fee bound, read before the reserve test uses it.
+    let mfbuf = [0u8; 8]
+    let mflen = HookApi.hook_param(mut mfbuf, [77u8, 65u8, 88u8, 70u8, 69u8, 69u8])
+    let maxfee: u64 = DEFAULT_MAXFEE
+    if mflen == 8 {
+        maxfee = (mfbuf[0].to_u64() << 56)
+            | (mfbuf[1].to_u64() << 48)
+            | (mfbuf[2].to_u64() << 40)
+            | (mfbuf[3].to_u64() << 32)
+            | (mfbuf[4].to_u64() << 24)
+            | (mfbuf[5].to_u64() << 16)
+            | (mfbuf[6].to_u64() << 8)
+            | mfbuf[7].to_u64()
+    }
+    if maxfee == 0 { maxfee = DEFAULT_MAXFEE }
+
+    // The minimum reserve (VALVE v2 minimum). The balance read
+    // follows the VIGIL pattern: account keylet, slot, subfield
+    // to sfBalance, serialized amount. Any failed step fails
+    // closed. The balance stands pre-knock; the test is
+    // conservative by the knock amount.
+    let mrbuf = [0u8; 8]
+    let mrlen = HookApi.hook_param(mut mrbuf, [77u8, 73u8, 78u8, 82u8, 69u8, 83u8])
+    let minres: u64 = 0
+    if mrlen == 8 {
+        minres = (mrbuf[0].to_u64() << 56)
+            | (mrbuf[1].to_u64() << 48)
+            | (mrbuf[2].to_u64() << 40)
+            | (mrbuf[3].to_u64() << 32)
+            | (mrbuf[4].to_u64() << 24)
+            | (mrbuf[5].to_u64() << 16)
+            | (mrbuf[6].to_u64() << 8)
+            | mrbuf[7].to_u64()
+    }
+    let kbuf = [0u8; 34]
+    let klen = HookApi.util_keylet(mut kbuf, KEYLET_ACCOUNT, mine, 0u32, 0u32, 0u32, 0u32)
+    if klen != 34 {
+        HookApi.rollback([98u8, 97u8, 108u8, 97u8, 110u8, 99u8, 101u8, 32u8, 114u8, 101u8, 97u8, 100u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 10)
+        return 0
+    }
+    if HookApi.slot_set(kbuf, 1u32) < 0 {
+        HookApi.rollback([98u8, 97u8, 108u8, 97u8, 110u8, 99u8, 101u8, 32u8, 114u8, 101u8, 97u8, 100u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 10)
+        return 0
+    }
+    if HookApi.slot_subfield(1u32, SF_BALANCE, 2u32) < 0 {
+        HookApi.rollback([98u8, 97u8, 108u8, 97u8, 110u8, 99u8, 101u8, 32u8, 114u8, 101u8, 97u8, 100u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 10)
+        return 0
+    }
+    let bal = [0u8; 8]
+    let bal_len = HookApi.slot_read(mut bal, 2u32)
+    if bal_len != 8 {
+        HookApi.rollback([98u8, 97u8, 108u8, 97u8, 110u8, 99u8, 101u8, 32u8, 114u8, 101u8, 97u8, 100u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 10)
+        return 0
+    }
+    let balance = ((bal[0] & 63u8).to_u64() << 56)
+        | (bal[1].to_u64() << 48)
+        | (bal[2].to_u64() << 40)
+        | (bal[3].to_u64() << 32)
+        | (bal[4].to_u64() << 24)
+        | (bal[5].to_u64() << 16)
+        | (bal[6].to_u64() << 8)
+        | bal[7].to_u64()
+    if balance < minres + drip + maxfee {
+        HookApi.rollback([114u8, 101u8, 115u8, 101u8, 114u8, 118u8, 101u8, 32u8, 102u8, 108u8, 111u8, 111u8, 114u8], 26)
+        return 0
+    }
+
+    // The drip. Exactly one emission is reserved. The template
+    // is the shared 238-byte Payment template, spliced from the
+    // VALVE chapter by program at chapter-build time (the
+    // element count is asserted by the splice, never by hand).
+    if HookApi.etxn_reserve(1u32) < 0 {
+        HookApi.rollback([100u8, 114u8, 105u8, 112u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 3)
+        return 0
+    }
+    let txn = [
+        18u8, 0u8, 0u8, 34u8, 0u8, 0u8, 0u8, 0u8, 36u8, 0u8,
+        0u8, 0u8, 0u8, 32u8, 26u8, 0u8, 0u8, 0u8, 0u8, 32u8,
+        27u8, 0u8, 0u8, 0u8, 0u8, 97u8, 64u8, 0u8, 0u8, 0u8,
+        0u8, 15u8, 66u8, 64u8, 104u8, 64u8, 0u8, 0u8, 0u8, 0u8,
+        0u8, 0u8, 0u8, 115u8, 33u8, 0u8, 0u8, 0u8, 0u8, 0u8,
+        0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8,
+        0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8,
+        0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 129u8, 20u8,
+        0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8,
+        0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8,
+        131u8, 20u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8,
+        0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8,
+        0u8, 0u8, 0u8, 1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8,
+        8u8, 9u8, 10u8, 11u8, 12u8, 13u8, 14u8, 15u8, 16u8, 17u8,
+        18u8, 19u8, 20u8, 21u8, 22u8, 23u8, 24u8, 25u8, 26u8, 27u8,
+        28u8, 29u8, 30u8, 31u8, 32u8, 33u8, 34u8, 35u8, 36u8, 37u8,
+        38u8, 39u8, 40u8, 41u8, 42u8, 43u8, 44u8, 45u8, 46u8, 47u8,
+        48u8, 49u8, 50u8, 51u8, 52u8, 53u8, 54u8, 55u8, 56u8, 57u8,
+        58u8, 59u8, 60u8, 61u8, 62u8, 63u8, 64u8, 65u8, 66u8, 67u8,
+        68u8, 69u8, 70u8, 71u8, 72u8, 73u8, 74u8, 75u8, 76u8, 77u8,
+        78u8, 79u8, 80u8, 81u8, 82u8, 83u8, 84u8, 85u8, 86u8, 87u8,
+        88u8, 89u8, 90u8, 91u8, 92u8, 93u8, 94u8, 95u8, 96u8, 97u8,
+        98u8, 99u8, 100u8, 101u8, 102u8, 103u8, 104u8, 105u8, 106u8, 107u8,
+        108u8, 109u8, 110u8, 111u8, 112u8, 113u8, 114u8, 115u8
+    ]
+    let fls = (HookApi.ledger_seq() + 1).to_u64()
+    txn[15] = ((fls >> 24) & 255u64).to_u8()
+    txn[16] = ((fls >> 16) & 255u64).to_u8()
+    txn[17] = ((fls >> 8) & 255u64).to_u8()
+    txn[18] = (fls & 255u64).to_u8()
+    let lls = fls + 4u64
+    txn[21] = ((lls >> 24) & 255u64).to_u8()
+    txn[22] = ((lls >> 16) & 255u64).to_u8()
+    txn[23] = ((lls >> 8) & 255u64).to_u8()
+    txn[24] = (lls & 255u64).to_u8()
+    let a: u64 = 0
+    while a < 20 {
+        txn[80 + a] = mine[a]
+        a = a + 1
+    }
+    let sv = 4611686018427387904u64 + drip
+    txn[26] = ((sv >> 56) & 255u64).to_u8()
+    txn[27] = ((sv >> 48) & 255u64).to_u8()
+    txn[28] = ((sv >> 40) & 255u64).to_u8()
+    txn[29] = ((sv >> 32) & 255u64).to_u8()
+    txn[30] = ((sv >> 24) & 255u64).to_u8()
+    txn[31] = ((sv >> 16) & 255u64).to_u8()
+    txn[32] = ((sv >> 8) & 255u64).to_u8()
+    txn[33] = (sv & 255u64).to_u8()
+    let d: u64 = 0
+    while d < 20 {
+        txn[102 + d] = acct[d]
+        d = d + 1
+    }
+    if HookApi.etxn_details(mut txn[122..238]) < 0 {
+        HookApi.rollback([100u8, 114u8, 105u8, 112u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 3)
+        return 0
+    }
+    // The fee bound (VALVE v2 minimum): the priced emission fee
+    // must stand at or below MAXFEE before the emit call.
+    let fee = HookApi.etxn_fee_base(txn)
+    if fee < 0 {
+        HookApi.rollback([100u8, 114u8, 105u8, 112u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 3)
+        return 0
+    }
+    if fee.to_u64() > maxfee {
+        HookApi.rollback([101u8, 109u8, 105u8, 115u8, 115u8, 105u8, 111u8, 110u8, 32u8, 102u8, 101u8, 101u8, 32u8, 116u8, 111u8, 111u8, 32u8, 104u8, 105u8, 103u8, 104u8], 27)
+        return 0
+    }
+    // Authorization. The writes land together, after the fee
+    // stands priced inside its bound: claimant count, period
+    // start, and the season reservation GTOT. A rolled-back
+    // claim discards all three, so a Hook-time emission failure
+    // consumes neither ration nor reservation.
+    let new_count = count + 1u64
+    let out = [0u8; 8]
+    out[0] = ((new_count >> 56) & 255u64).to_u8()
+    out[1] = ((new_count >> 48) & 255u64).to_u8()
+    out[2] = ((new_count >> 40) & 255u64).to_u8()
+    out[3] = ((new_count >> 32) & 255u64).to_u8()
+    out[4] = ((new_count >> 24) & 255u64).to_u8()
+    out[5] = ((new_count >> 16) & 255u64).to_u8()
+    out[6] = ((new_count >> 8) & 255u64).to_u8()
+    out[7] = (new_count & 255u64).to_u8()
+    let wlen = HookApi.state_set(out, acct)
+    if wlen != 8 {
+        HookApi.rollback([115u8, 116u8, 97u8, 116u8, 101u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 6)
+        return 0
+    }
+    let sout = [0u8; 8]
+    sout[0] = ((start >> 56) & 255u64).to_u8()
+    sout[1] = ((start >> 48) & 255u64).to_u8()
+    sout[2] = ((start >> 40) & 255u64).to_u8()
+    sout[3] = ((start >> 32) & 255u64).to_u8()
+    sout[4] = ((start >> 24) & 255u64).to_u8()
+    sout[5] = ((start >> 16) & 255u64).to_u8()
+    sout[6] = ((start >> 8) & 255u64).to_u8()
+    sout[7] = (start & 255u64).to_u8()
+    let swlen = HookApi.state_set(sout, pkey)
+    if swlen != 8 {
+        HookApi.rollback([115u8, 116u8, 97u8, 116u8, 101u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 6)
+        return 0
+    }
+    let new_gtot = gtot + drip
+    let gout = [0u8; 8]
+    gout[0] = ((new_gtot >> 56) & 255u64).to_u8()
+    gout[1] = ((new_gtot >> 48) & 255u64).to_u8()
+    gout[2] = ((new_gtot >> 40) & 255u64).to_u8()
+    gout[3] = ((new_gtot >> 32) & 255u64).to_u8()
+    gout[4] = ((new_gtot >> 24) & 255u64).to_u8()
+    gout[5] = ((new_gtot >> 16) & 255u64).to_u8()
+    gout[6] = ((new_gtot >> 8) & 255u64).to_u8()
+    gout[7] = (new_gtot & 255u64).to_u8()
+    let gwlen = HookApi.state_set(gout, [71u8, 84u8, 79u8, 84u8])
+    if gwlen != 8 {
+        HookApi.rollback([115u8, 116u8, 97u8, 116u8, 101u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 6)
+        return 0
+    }
+
+    let fv = 4611686018427387904u64 + fee.to_u64()
+    txn[35] = ((fv >> 56) & 255u64).to_u8()
+    txn[36] = ((fv >> 48) & 255u64).to_u8()
+    txn[37] = ((fv >> 40) & 255u64).to_u8()
+    txn[38] = ((fv >> 32) & 255u64).to_u8()
+    txn[39] = ((fv >> 24) & 255u64).to_u8()
+    txn[40] = ((fv >> 16) & 255u64).to_u8()
+    txn[41] = ((fv >> 8) & 255u64).to_u8()
+    txn[42] = (fv & 255u64).to_u8()
+    let hash = [0u8; 32]
+    if HookApi.emit(mut hash, txn) != 32 {
+        HookApi.rollback([100u8, 114u8, 105u8, 112u8, 32u8, 102u8, 97u8, 105u8, 108u8, 101u8, 100u8], 3)
+        return 0
+    }
+
+    HookApi.accept([100u8, 114u8, 105u8, 112u8, 112u8, 101u8, 100u8], 0)
+    0
+}
