@@ -79,3 +79,8 @@ hash table. The console is a snapshot of a living system; the
 living system continues in blood-cartridge, bloodhook-defense,
 and SanguineOS, and a future freeze would be a new dated
 snapshot, not an edit of this one.
+
+Follow-on design note (2026-12-26): polls and forms as Ledger
+Console applications, with aggregate running totals —
+`strategy/LEDGER-CONSOLE-POLLS-FORMS-2026-12-26.md`. Design
+only; nothing built.
