@@ -119,6 +119,7 @@ The full census stands in `GRIMOIRE.md` and `agents.json`. The census holds 65 s
 - **COVERAGE.md** — the coverage matrix: each coverage area, its status at its proven scope, and the evidence class under the claim.
 - **STRATEGY.md** — the strategy: the layered architecture, the maturity ladder, and the phases.
 - **STATUS.md** — the current state of the book, generated from its own records by `tools/gen_status.py`. Do not hand-edit it.
+- **GAME-PLAN.md** — the working map: the lanes, what remains in each, what unblocks it, and the check-offs as they land.
 - **EVIDENCE.md** — the evidence-integrity rule: an incomplete result is an acceptable outcome; an invented receipt is an integrity failure.
 - **SECURITY.md** — the security policy: how to report a vulnerability, and who holds final authorization.
 - **welcome/** — the greeting as a running Blood program. Its output stands at the top of this page.
