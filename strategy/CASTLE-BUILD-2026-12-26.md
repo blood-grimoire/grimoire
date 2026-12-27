@@ -135,3 +135,12 @@ Nothing below was half-built in build 1. This scope is the adopted opening posit
 > The court must not issue a WALL HELD verdict until it reconciles the complete observation interval and all outstanding authorizations.
 
 — *End of build record. Season 1 stands in SHADOW. The BAIT does not open on this record.*
+
+---
+
+## ERRATUM (appended 2026-12-27 — the KILL statements above)
+
+This record states at §2 that RIBCAGE was installed with "KILL 0 (explicit)" and at §7 (CASTLE-03) that "RIBCAGE's KILL stands explicitly disarmed (0)". Both statements are corrected as follows; nothing above is rewritten.
+
+- The build-1 install (`01-build-wall.mjs`, line 46) wrote KILL as a **one-byte** value (`be8(0)`), while the build-2 drills on the sacrificial account wrote it as an **8-byte** big-endian value. The RIBCAGE chapter as then written read KILL as **one byte**. Under the 8-byte installs the chapter's check could never match: build 2's CASTLE-03 arming drill (2026-12-26) proved the switch **inert as installed** — the arming SetHook validated and the next payment validated behind it. "KILL disarmed" in this record should therefore be read as **"KILL inert as installed (one-byte chapter check vs the installs' parameter widths)"**: the Keep was never protected by an operable kill switch during season 1, and no armed state was ever in force on it. (The one-byte 0 on the Keep itself read as disarmed under both widths; the defect's bite was that ARMING, at the court's 8-byte convention, silently did nothing.)
+- The fix, ruled by Mike 2026-12-27 (widen the chapter to the court's 8-byte convention — one canonical form, no dual-width acceptance): the RIBCAGE chapter now decodes KILL as 8-byte big-endian (1 arms, 0 disarms, absent disarms), and any other width or value fails closed with "kill param malformed" (code 8). New module HookHash `7DC067712B412A1DCBA85A6577C80392B2E8DD13D99A1E30CD61E3D286AF8DD8` (grimoire commit `e6715c0`). The arming drill was re-proven on the sacrificial account cagekeep — arm → payment refused `tecHOOK_REJECTED` "kill switch on"; disarm → payment validates — and the fixed module was reinstalled on the standing Keep with its effective configuration preserved exactly (allowlist, DCAP, MAXTX unchanged; KILL disarmed, restated at the canonical width). The Keep was not armed at any point. Full record: `strategy/CASTLE-KILL-FIX-2026-12-27.md`; evidence: `hookcraft/cookbook/castle/evidence-killfix.json`, `evidence-killfix-keep.json`.
