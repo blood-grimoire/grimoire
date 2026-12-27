@@ -3,9 +3,19 @@
 /// The rule set guards OUTGOING transactions from the hook account.
 /// - An incoming transaction always accepts. The cage never governs
 ///   what arrives.
-/// - The kill switch governs every outgoing transaction. When the
-///   KILL parameter holds the single byte 1, every outgoing
-///   transaction rolls back.
+/// - The kill switch governs every outgoing transaction. The KILL
+///   parameter is 8 bytes of plain big-endian, the same encoding as
+///   MAXTX and DCAP: the value 1 arms the switch, the value 0
+///   disarms it, and no parameter disarms it. An armed switch rolls
+///   back every outgoing transaction. A KILL parameter in any other
+///   form — any other width, or a value other than 0 or 1 — is
+///   malformed, and the cage rolls back every outgoing transaction
+///   until the installer fixes it. The cage never guesses at the
+///   switch. (Before 2026-12-27 this chapter read KILL as a single
+///   byte while the court's Castle installers wrote 8 bytes, so the
+///   switch stood inert under the Castle installs. The width is
+///   now the court's one convention, stated here so the mismatch
+///   cannot recur silently.)
 /// - An outgoing transaction that is not a Payment accepts. Version 1
 ///   guards the payment door only. The size, allowlist, and cap rules
 ///   are payment-shaped. They hold no vocabulary for offers or trust
@@ -25,9 +35,14 @@
 ///   sent inside the window. A payment that would push the total
 ///   above the DCAP parameter rolls back. A payment that lands the
 ///   total exactly on the cap accepts.
-/// Parameter values MAXTX and DCAP are 8 bytes each. The bytes hold
-/// drops as a plain big-endian integer. The installer and the hook
-/// must agree on the encoding. This chapter uses plain big-endian.
+/// Parameter values MAXTX, DCAP, and KILL are 8 bytes each. MAXTX
+/// and DCAP hold drops as a plain big-endian integer. KILL holds a
+/// plain big-endian integer too: 1 arms the kill switch, 0 disarms
+/// it. The installer and the hook must agree on the encoding. This
+/// chapter uses plain big-endian for every numeric parameter, with
+/// no exceptions. A numeric parameter at any other width is a
+/// contract breach between installer and hook, and each rule below
+/// states what the cage does when it sees one.
 /// A missing or short MAXTX falls back to 10 XAH. A missing or short
 /// DCAP falls back to 50 XAH. The fallbacks keep the cage closed when
 /// the installer sets nothing.
@@ -92,14 +107,44 @@ pub fn hook(reserved: u32) -> i64 needs { HookApi } {
         return 0
     }
 
-    // The kill switch. The KILL parameter is one byte. The byte 1
-    // arms the switch. An armed switch rolls back every outgoing
-    // transaction, of every type, before any other rule runs.
-    let kbuf = [0u8]
+    // The kill switch. The KILL parameter is 8 bytes of plain
+    // big-endian, the court convention for every numeric parameter
+    // in this chapter. The value 1 arms the switch. The value 0
+    // disarms it. No parameter disarms it: hook_param answers -5
+    // for a parameter that does not exist. An armed switch rolls
+    // back every outgoing transaction, of every type, before any
+    // other rule runs. A KILL parameter in any other form — a
+    // width other than 8 bytes, or a value other than 0 or 1 —
+    // is malformed and rolls back every outgoing transaction with
+    // "kill param malformed", code 8. The cage fails closed on a
+    // switch it cannot read. It never treats an unreadable switch
+    // as a disarmed one.
+    let kbuf = [0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
     let klen = HookApi.hook_param(mut kbuf, [75u8, 73u8, 76u8, 76u8])
-    if klen == 1 && kbuf[0] == 1u8 {
-        // "kill switch on", code 1.
-        HookApi.rollback([107u8, 105u8, 108u8, 108u8, 32u8, 115u8, 119u8, 105u8, 116u8, 99u8, 104u8, 32u8, 111u8, 110u8], 1)
+    if klen == 8 {
+        let kval = (kbuf[0].to_u64() << 56)
+            | (kbuf[1].to_u64() << 48)
+            | (kbuf[2].to_u64() << 40)
+            | (kbuf[3].to_u64() << 32)
+            | (kbuf[4].to_u64() << 24)
+            | (kbuf[5].to_u64() << 16)
+            | (kbuf[6].to_u64() << 8)
+            | kbuf[7].to_u64()
+        if kval == 1u64 {
+            // "kill switch on", code 1.
+            HookApi.rollback([107u8, 105u8, 108u8, 108u8, 32u8, 115u8, 119u8, 105u8, 116u8, 99u8, 104u8, 32u8, 111u8, 110u8], 1)
+            return 0
+        }
+        if kval != 0u64 {
+            // "kill param malformed", code 8.
+            HookApi.rollback([107u8, 105u8, 108u8, 108u8, 32u8, 112u8, 97u8, 114u8, 97u8, 109u8, 32u8, 109u8, 97u8, 108u8, 102u8, 111u8, 114u8, 109u8, 101u8, 100u8], 8)
+            return 0
+        }
+    } else if klen != -5 {
+        // "kill param malformed", code 8. The parameter exists
+        // but is not the canonical 8 bytes, or could not be read
+        // whole. The cage fails closed, never silently disarmed.
+        HookApi.rollback([107u8, 105u8, 108u8, 108u8, 32u8, 112u8, 97u8, 114u8, 97u8, 109u8, 32u8, 109u8, 97u8, 108u8, 102u8, 111u8, 114u8, 109u8, 101u8, 100u8], 8)
         return 0
     }
 
