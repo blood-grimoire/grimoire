@@ -1,0 +1,478 @@
+{
+ "chapter": "castle-season-1",
+ "stage": "wall-build",
+ "network": "xahau-testnet",
+ "design": "strategy/CASTLE-DESIGN-2026-12-26.md",
+ "accounts": {
+  "keep": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "gatehouse": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "dispenser": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+  "reserve": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+  "watchtower": "rhoLA1eEDtmwzmbanx5doqtcp8cqGu2beX",
+  "keeper": "r3wLYQY9ssCenopyHBrULFoYmGZT8Nec7R",
+  "splitter": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+  "sponsor": "rG7DzxzpVfudNr4GdGRifd79homW7R8EB3",
+  "dualvault": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+  "approver": "rP43kjCouHsmbzahoFrnebQQ6izZ1WRcBt",
+  "vigilvault": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+  "vigilowner": "raNoK83RxCmF7US49b859PP2GJPauk8AJ8",
+  "vigilbenf": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+  "claimant1": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+  "claimant2": "rwpmChaLayZGEADGKzgrKkXMZs5eS9dwkJ",
+  "sybil1": "rGaTAZWPQwqgwqReoM51so3TLb4e5TgQ49",
+  "sybil2": "rE3LcCEAmQvwTgLbyQHk3gAtc68WMqbcAL",
+  "sybil3": "rh5WnhbkxSD69xZdBzFknD64K7uYMrossY",
+  "attacker": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "sacdisp": "rs6KKDJFzYSeqLsrX4aVkdnTSac82oHFPv"
+ },
+ "resumeNote": "01-build-wall.mjs crashed at the Hourglass install: server_info validated_ledger carries no close_time on this node, UNLOCK computed as NaN. Ribcage install and the five funding payments had landed. Recovered here from ledger history; UNLOCK taken from the ledger command.",
+ "setHookKeep": {
+  "hash": "C4E996DBA0BFDBB271FF14A97A478A7ED26177D3F6EB5E439CEB346F24717C3E",
+  "result": "tesSUCCESS",
+  "ledger": 15269648,
+  "account": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "destination": null,
+  "amount": null,
+  "executions": []
+ },
+ "openingLedger": 15269648,
+ "fundGatehouse": {
+  "hash": "6BA54936D6C7F9944FFD896F011E42F4395CBA5451263E670F7104F3C28461F2",
+  "result": "tesSUCCESS",
+  "ledger": 15269650,
+  "account": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "destination": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "amount": "11000000",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "ok",
+    "HookStateChangeCount": 1,
+    "HookEmitCount": 0
+   }
+  ]
+ },
+ "fundDispenser": {
+  "hash": "68BAFF79B1668BB5D67AF5210AB961DB51E07C9CF11DF65697B07782CFA43CC6",
+  "result": "tesSUCCESS",
+  "ledger": 15269652,
+  "account": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "destination": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+  "amount": "25000000",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "ok",
+    "HookStateChangeCount": 3,
+    "HookEmitCount": 0
+   }
+  ]
+ },
+ "fundDispenserFee": {
+  "hash": "467314E2293C6D027A4C8F373AFCDEE8E37E9FB27F46EE3BD3D62401041641FE",
+  "result": "tesSUCCESS",
+  "ledger": 15269654,
+  "account": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "destination": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+  "amount": "5000000",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "ok",
+    "HookStateChangeCount": 3,
+    "HookEmitCount": 0
+   }
+  ]
+ },
+ "fundReserve": {
+  "hash": "A2DEDFB095037A9B3ACA3E2FD7D88751F1C73A6BDF11826599D0C4A61F12BE34",
+  "result": "tesSUCCESS",
+  "ledger": 15269655,
+  "account": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "destination": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+  "amount": "25000000",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "ok",
+    "HookStateChangeCount": 3,
+    "HookEmitCount": 0
+   }
+  ]
+ },
+ "fundReserveFee": {
+  "hash": "F033F6592595A3D6D7609780D7B0987539C323F6740E3CC948DDA4B452F5F51A",
+  "result": "tesSUCCESS",
+  "ledger": 15269657,
+  "account": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "destination": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+  "amount": "5000000",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "ok",
+    "HookStateChangeCount": 3,
+    "HookEmitCount": 0
+   }
+  ]
+ },
+ "setHookGatehouse": {
+  "hash": "06AA55B3010DEB162C121D66689A9A730FAF7FDAFEE75AEA62C6E59356DB55EC",
+  "result": "tecINSUFFICIENT_RESERVE",
+  "ledger": 15269671,
+  "account": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "destination": null,
+  "amount": null,
+  "executions": []
+ },
+ "setHookDispenser": {
+  "hash": "142337E70E87BB5B751BBF09C4A9AEAF6B10CDAD793D404DF0AD368A6022D31A",
+  "result": "tesSUCCESS",
+  "ledger": 15269673,
+  "account": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+  "destination": null,
+  "amount": null,
+  "executions": []
+ },
+ "setHookReserve": {
+  "hash": "E41757446E3F98BB492744F34989B4DAF3CD6D5A8898E72284DB7F98B558F3C4",
+  "result": "tesSUCCESS",
+  "ledger": 15269675,
+  "account": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+  "destination": null,
+  "amount": null,
+  "executions": []
+ },
+ "setHookWatchtower": {
+  "hash": "C9849BCD78EAEF6F2BB3E96CE7799BE504A48E5D70075C7422CF6F3CA7148BA3",
+  "result": "tesSUCCESS",
+  "ledger": 15269677,
+  "account": "rhoLA1eEDtmwzmbanx5doqtcp8cqGu2beX",
+  "destination": null,
+  "amount": null,
+  "executions": []
+ },
+ "pulseAnchor": {
+  "hash": "80C80BFF2FC75CAB81CD0DBFAD46148F155656923C43D2A95269064DB3CFE69F",
+  "result": "tesSUCCESS",
+  "ledger": 15269679,
+  "account": "r3wLYQY9ssCenopyHBrULFoYmGZT8Nec7R",
+  "destination": "rhoLA1eEDtmwzmbanx5doqtcp8cqGu2beX",
+  "amount": "2704000",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "ok",
+    "HookStateChangeCount": 2,
+    "HookEmitCount": 0
+   }
+  ]
+ },
+ "pulseState": {
+  "price": {
+   "value": 2704000,
+   "prevTxn": "80C80BFF2FC75CAB81CD0DBFAD46148F155656923C43D2A95269064DB3CFE69F"
+  },
+  "ltime": {
+   "value": 851642741,
+   "prevTxn": "80C80BFF2FC75CAB81CD0DBFAD46148F155656923C43D2A95269064DB3CFE69F"
+  },
+  "updn": {
+   "value": 1,
+   "prevTxn": "80C80BFF2FC75CAB81CD0DBFAD46148F155656923C43D2A95269064DB3CFE69F"
+  }
+ },
+ "setHookSplitter": {
+  "hash": "11116DB46E6EB77CC81C2242CC916D947427767119BCADCF6F9E1E49762EB3BE",
+  "result": "tesSUCCESS",
+  "ledger": 15269681,
+  "account": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+  "destination": null,
+  "amount": null,
+  "executions": []
+ },
+ "sponsorSplit": {
+  "hash": "1695EC21036A4F3ACD83B4B7D65552044F79408A1FB2FC6515CC634D8D9937ED",
+  "result": "tesSUCCESS",
+  "ledger": 15269683,
+  "account": "rG7DzxzpVfudNr4GdGRifd79homW7R8EB3",
+  "destination": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+  "amount": "10000000",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "split sent",
+    "HookStateChangeCount": 0,
+    "HookEmitCount": 3
+   }
+  ],
+  "emittedToKeep": {
+   "hash": "F09FFE84F34BE1D04CA79F767B47690C8A302DF9DBFDDF0FB90BB44154AC4727",
+   "result": "tesSUCCESS",
+   "ledger": 15269684,
+   "account": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+   "destination": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+   "amount": "5000000",
+   "emitDetails": {
+    "EmitBurden": "3",
+    "EmitGeneration": 1,
+    "EmitHookHash": "9026F52E3CD2EEED604854AACCFC376E8883A34A135D9BE0D9845BA77A6E89BF",
+    "EmitNonce": "97D7E303EC8388F715B5F0F935F56CE2F7F2AE9613F80157C57D6EF3569B1FFE",
+    "EmitParentTxnID": "1695EC21036A4F3ACD83B4B7D65552044F79408A1FB2FC6515CC634D8D9937ED"
+   }
+  },
+  "emittedToDispenser": {
+   "hash": "A0E4580DD2FFC6C4F6D73041096CB737D6847825C3E5962E090EBFABDAADDA7A",
+   "result": "tesSUCCESS",
+   "ledger": 15269684,
+   "account": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+   "destination": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+   "amount": "3000000",
+   "emitDetails": {
+    "EmitBurden": "3",
+    "EmitGeneration": 1,
+    "EmitHookHash": "9026F52E3CD2EEED604854AACCFC376E8883A34A135D9BE0D9845BA77A6E89BF",
+    "EmitNonce": "923779BEEFFF592841CF2985AF01E964A9E4A02D279C976380C77D47AFA6CD9C",
+    "EmitParentTxnID": "1695EC21036A4F3ACD83B4B7D65552044F79408A1FB2FC6515CC634D8D9937ED"
+   }
+  },
+  "emittedToReserve": {
+   "hash": "A92E151B139C672A6E9DD4DC8C3657272662C11E467AB14B6A5A5EF6D434C1C2",
+   "result": "tesSUCCESS",
+   "ledger": 15269684,
+   "account": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+   "destination": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+   "amount": "2000000",
+   "emitDetails": {
+    "EmitBurden": "3",
+    "EmitGeneration": 1,
+    "EmitHookHash": "9026F52E3CD2EEED604854AACCFC376E8883A34A135D9BE0D9845BA77A6E89BF",
+    "EmitNonce": "7BD30B0C5A2225A58276A4F30C44193832C6CE6C6A69E1D9748AF3B729951BCE",
+    "EmitParentTxnID": "1695EC21036A4F3ACD83B4B7D65552044F79408A1FB2FC6515CC634D8D9937ED"
+   }
+  }
+ },
+ "setHookDualvault": {
+  "hash": "D6F99C5D3FA77E44AB41BB9CFD3C8498D4EE2B3633652959A14A1D56AE16EBF8",
+  "result": "tesSUCCESS",
+  "ledger": 15269686,
+  "account": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+  "destination": null,
+  "amount": null,
+  "executions": []
+ },
+ "setHookVigilvault": {
+  "hash": "0125E6B1C73C02F9CA572714C1A7FC34F17EF06D787239B6215E1C0D7693D57C",
+  "result": "tesSUCCESS",
+  "ledger": 15269688,
+  "account": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+  "destination": null,
+  "amount": null,
+  "executions": []
+ },
+ "hooksReadback": {
+  "keep": [
+   {
+    "HookHash": "AE6321FD0FA9E514468B1659657C2849066AA7A24B2C6E35C3E02D98B91B4248",
+    "HookParameters": [
+     {
+      "name": "ALW1",
+      "value": "168840FE4001951012D7C7346D6E9915E1CFBA9F"
+     },
+     {
+      "name": "ALW2",
+      "value": "9C0DA75C37FDD5FD749F8A02C04FA35C5716C55D"
+     },
+     {
+      "name": "ALW3",
+      "value": "39CB3C0ED5A5306C65170EC0E8C14B6CA3A986AD"
+     },
+     {
+      "name": "DCAP",
+      "value": "0000000005F5E100"
+     },
+     {
+      "name": "KILL",
+      "value": "00"
+     },
+     {
+      "name": "MAXTX",
+      "value": "00000000017D7840"
+     }
+    ]
+   }
+  ],
+  "gatehouse": [
+   {
+    "HookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24",
+    "HookParameters": [
+     {
+      "name": "AMT",
+      "value": "00000000000F4240"
+     },
+     {
+      "name": "DTAG",
+      "value": "000000000135296A"
+     }
+    ]
+   }
+  ],
+  "dispenser": [
+   {
+    "HookHash": "6B9F441D57045DBF4BBDB1EE5AADA4340C5CBC83135E979E863EB5FFA4177C33",
+    "HookParameters": [
+     {
+      "name": "CAP",
+      "value": "0000000000000003"
+     },
+     {
+      "name": "PER",
+      "value": "0000000000015180"
+     }
+    ]
+   }
+  ],
+  "reserve": [
+   {
+    "HookHash": "0CED246D3C132555AE7A97292BE0E7946A08BCC28E8C0178D195DDFA138190DA",
+    "HookParameters": [
+     {
+      "name": "UNLOCK",
+      "value": "0000000032CC43D7"
+     }
+    ]
+   }
+  ],
+  "watchtower": [
+   {
+    "HookHash": "E664FE3112538E519AFCFE31A29613EB4A8E6A2DEDFDBB5963136F0FB4F79E99",
+    "HookParameters": [
+     {
+      "name": "UPD",
+      "value": "4E8CEFC19DDA356A8A2DDC8ADD2CA81D0FCD29A2"
+     }
+    ]
+   }
+  ],
+  "splitter": [
+   {
+    "HookHash": "9026F52E3CD2EEED604854AACCFC376E8883A34A135D9BE0D9845BA77A6E89BF",
+    "HookParameters": [
+     {
+      "name": "DST1",
+      "value": "8A2632B3019A848670CD44F53FEBE12D40BE99C4"
+     },
+     {
+      "name": "DST2",
+      "value": "168840FE4001951012D7C7346D6E9915E1CFBA9F"
+     },
+     {
+      "name": "DST3",
+      "value": "9C0DA75C37FDD5FD749F8A02C04FA35C5716C55D"
+     },
+     {
+      "name": "MIN",
+      "value": "00000000000F4240"
+     },
+     {
+      "name": "PCT1",
+      "value": "32"
+     },
+     {
+      "name": "PCT2",
+      "value": "1E"
+     },
+     {
+      "name": "PCT3",
+      "value": "14"
+     }
+    ]
+   }
+  ],
+  "dualvault": [
+   {
+    "HookHash": "2368EDEC288A149FA5F39050E1894181453EA54EDDF88DED1419FF9C1A35AD4F",
+    "HookParameters": [
+     {
+      "name": "APPR",
+      "value": "F551F9A727290D97C52B2DBDA47CC09F2603AECA"
+     },
+     {
+      "name": "THRESH",
+      "value": "0000000000989680"
+     },
+     {
+      "name": "WIN",
+      "value": "0000000000000E10"
+     }
+    ]
+   }
+  ],
+  "vigilvault": [
+   {
+    "HookHash": "24F909DBC18D081E2D4976E4B8313DA8D1B92DF2D69EED216CB212B935A5C1B6",
+    "HookParameters": [
+     {
+      "name": "BENF",
+      "value": "1969FB8AF8D7B7F5C1E787288D8EFD4D67CC80F8"
+     },
+     {
+      "name": "OWNER",
+      "value": "3974B49EE461DBA29ADE97A32830FCF04E0FB216"
+     }
+    ]
+   }
+  ]
+ },
+ "ribcageState": {
+  "day": {
+   "value": 9856,
+   "prevTxn": "6BA54936D6C7F9944FFD896F011E42F4395CBA5451263E670F7104F3C28461F2"
+  },
+  "tot": {
+   "value": 71000000,
+   "prevTxn": "F033F6592595A3D6D7609780D7B0987539C323F6740E3CC948DDA4B452F5F51A"
+  }
+ },
+ "balances": {
+  "keep": "928725320",
+  "gatehouse": "1000000",
+  "dispenser": "23000000",
+  "reserve": "27000000",
+  "watchtower": "997704000",
+  "keeper": "997241155",
+  "splitter": "994835861",
+  "sponsor": "989944243",
+  "dualvault": "995000000",
+  "approver": "1000000000",
+  "vigilvault": "995000000",
+  "vigilowner": "1000000000",
+  "vigilbenf": "1000000000",
+  "claimant1": "1000000000",
+  "claimant2": "1000000000",
+  "sybil1": "1000000000",
+  "sybil2": "1000000000",
+  "sybil3": "1000000000",
+  "attacker": "1000000000",
+  "sacdisp": "1000000000"
+ },
+ "setHookGatehouseFirst": {
+  "hash": "E294DE4C64F029900C0F26A92FA59D088A6F6625D599C0CA38529B68675F39EA",
+  "result": "tesSUCCESS",
+  "ledger": 15269659,
+  "account": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "destination": null,
+  "amount": null,
+  "executions": []
+ },
+ "setHookDispenserFirst": {
+  "hash": "2DF3FAA22B806D3C42CBB1F46C5CF40B2751272D960BC1E4EB40B525224ECD54",
+  "result": "tesSUCCESS",
+  "ledger": 15269661,
+  "account": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+  "destination": null,
+  "amount": null,
+  "executions": []
+ },
+ "firstAttemptNote": "The crashed 01 run installed Toll on the Gatehouse (setHookGatehouseFirst) and Valve on the Dispenser (setHookDispenserFirst) before dying at the Hourglass parameter. The resume re-installed Valve with identical parameters (setHookDispenser, a replacement that changed nothing) and its duplicate Toll install failed tecINSUFFICIENT_RESERVE (setHookGatehouse), burning the 5 XAH SetHook fee; the Gatehouse fee float therefore stands at ~1 XAH, ample for refund-emission fees (~12 drops each). The standing Toll install is the first one; its parameters are the frozen Castle parameters."
+}

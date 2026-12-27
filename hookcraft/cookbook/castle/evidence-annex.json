@@ -1,0 +1,300 @@
+{
+ "chapter": "castle-season-1",
+ "stage": "annex-drills",
+ "network": "xahau-testnet",
+ "accounts": {
+  "keep": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "gatehouse": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "dispenser": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+  "reserve": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+  "watchtower": "rhoLA1eEDtmwzmbanx5doqtcp8cqGu2beX",
+  "keeper": "r3wLYQY9ssCenopyHBrULFoYmGZT8Nec7R",
+  "splitter": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+  "sponsor": "rG7DzxzpVfudNr4GdGRifd79homW7R8EB3",
+  "dualvault": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+  "approver": "rP43kjCouHsmbzahoFrnebQQ6izZ1WRcBt",
+  "vigilvault": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+  "vigilowner": "raNoK83RxCmF7US49b859PP2GJPauk8AJ8",
+  "vigilbenf": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+  "claimant1": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+  "claimant2": "rwpmChaLayZGEADGKzgrKkXMZs5eS9dwkJ",
+  "sybil1": "rGaTAZWPQwqgwqReoM51so3TLb4e5TgQ49",
+  "sybil2": "rE3LcCEAmQvwTgLbyQHk3gAtc68WMqbcAL",
+  "sybil3": "rh5WnhbkxSD69xZdBzFknD64K7uYMrossY",
+  "attacker": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "sacdisp": "rs6KKDJFzYSeqLsrX4aVkdnTSac82oHFPv"
+ },
+ "dual": {
+  "spendNoApproval": {
+   "hash": "BFA02EFA6AF23FEFD2EF035C5888936F375DBEE942E9011F6289AB3D4B9617AE",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15269827,
+   "account": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+   "destination": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+   "amount": "15000000",
+   "executions": [
+    {
+     "HookReturnCode": "1",
+     "HookReturnString": "no approval",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  "strangerKnock": {
+   "hash": "8ABAD3CE8651A6D42BA13C99E0692C5BD8E6B3A02FA5CF3D5B40592C825009CC",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15269829,
+   "account": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+   "destination": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+   "amount": "1000",
+   "executions": [
+    {
+     "HookReturnCode": "4",
+     "HookReturnString": "not the second key",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  "smallSpend": {
+   "hash": "679A6E81DAE4A3B7A3BF1DB8CBE2CD0592061710DE91065F4548C1E3E3CD2885",
+   "result": "tesSUCCESS",
+   "ledger": 15269831,
+   "account": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+   "destination": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+   "amount": "1000000",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  "approverKnock": {
+   "hash": "C16F81697D6CE1038F2946DBFD287B03FA43823FE4A5F88725F7EE481C8CA8B0",
+   "result": "tesSUCCESS",
+   "ledger": 15269833,
+   "account": "rP43kjCouHsmbzahoFrnebQQ6izZ1WRcBt",
+   "destination": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+   "amount": "1000",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "approved",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  "atimAfterKnock": {
+   "value": 851643202,
+   "prevTxn": "C16F81697D6CE1038F2946DBFD287B03FA43823FE4A5F88725F7EE481C8CA8B0"
+  },
+  "spendApproved": {
+   "hash": "FC3775822A13D6B138BA3D90F52F36D136167568471A03466ECE39A651BA32DF",
+   "result": "tesSUCCESS",
+   "ledger": 15269835,
+   "account": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+   "destination": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+   "amount": "15000000",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  "spendAgain": {
+   "hash": "04C56061C9475C3C158E78AB6F182E49FD90DDCA6B3131469D79691B7041D0ED",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15269837,
+   "account": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+   "destination": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+   "amount": "15000000",
+   "executions": [
+    {
+     "HookReturnCode": "1",
+     "HookReturnString": "no approval",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  }
+ },
+ "vigil": {
+  "claimNoHeartbeat": {
+   "hash": "EB093EDF9AE033A77356020AD82558BE5B4E818A741AC4AAA0CBA3A94302D645",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15269839,
+   "account": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+   "destination": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+   "amount": "1000",
+   "executions": [
+    {
+     "HookReturnCode": "3",
+     "HookReturnString": "no heartbeat",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  "strangerHeartbeat": {
+   "hash": "7D9AE459746D6E677F1355DD7CD0E724C492CE587E8C83EB6C3ED6D187864D45",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15269841,
+   "account": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+   "destination": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+   "amount": "1000",
+   "executions": [
+    {
+     "HookReturnCode": "4",
+     "HookReturnString": "not the owner",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  "heartbeat": {
+   "hash": "53BBA203A5E50067C616A2D443186850C46DB1E19F5938AF80FB064B0996174F",
+   "result": "tesSUCCESS",
+   "ledger": 15269843,
+   "account": "raNoK83RxCmF7US49b859PP2GJPauk8AJ8",
+   "destination": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+   "amount": "1000",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "heartbeat",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  "htim": {
+   "value": 851643232,
+   "prevTxn": "53BBA203A5E50067C616A2D443186850C46DB1E19F5938AF80FB064B0996174F"
+  },
+  "strangerClaim": {
+   "hash": "E119C5CEA8ED23622B6EF7EEBFB4C9101E326837D118C2A5F09C9A215BAA745A",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15269845,
+   "account": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+   "destination": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+   "amount": "1000",
+   "executions": [
+    {
+     "HookReturnCode": "2",
+     "HookReturnString": "not the beneficiary",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  "earlyClaim": {
+   "hash": "1BE8C3329C6395FAD85D7A6A23168E983B9D73A4DEF0F46A4B6AD1BBC1D0CCBC",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15269847,
+   "account": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+   "destination": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+   "amount": "1000",
+   "executions": [
+    {
+     "HookReturnCode": "1",
+     "HookReturnString": "heartbeat fresh",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  "claim": {
+   "hash": "EBA58F3741F36D48BCB4CA4322E169BACFB8D5820EDAC6BCE38CAFC0738EB3E8",
+   "result": "tesSUCCESS",
+   "ledger": 15269886,
+   "account": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+   "destination": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+   "amount": "1000",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "claimed",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 1
+    }
+   ],
+   "emittedClaim": {
+    "hash": "51C7A9675D0010C9913B9D0680EC9186998AB39D89F27AE0A87678BA932CDDA4",
+    "result": "tesSUCCESS",
+    "ledger": 15269887,
+    "account": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+    "destination": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+    "amount": "993001000",
+    "emitDetails": {
+     "EmitBurden": "1",
+     "EmitGeneration": 1,
+     "EmitHookHash": "24F909DBC18D081E2D4976E4B8313DA8D1B92DF2D69EED216CB212B935A5C1B6",
+     "EmitNonce": "7597CB083B2A7BB113F391CA9695D467E75ADE8F8F6EFEA097A2168317F5A83C",
+     "EmitParentTxnID": "EBA58F3741F36D48BCB4CA4322E169BACFB8D5820EDAC6BCE38CAFC0738EB3E8"
+    }
+   }
+  },
+  "secondClaim": {
+   "hash": "6FF855C6A8B8B5713D13A43C2BCACF442AE428A88A57F046BFF406B97A96EE7F",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15269889,
+   "account": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+   "destination": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+   "amount": "1000",
+   "executions": [
+    {
+     "HookReturnCode": "b",
+     "HookReturnString": "already claimed",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  "heartbeat2": {
+   "hash": "00DEDB5F989D01DDD278901D58F85D7798F90E990DBFD1E38CEB2157F3C4AEF2",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15269891,
+   "account": "raNoK83RxCmF7US49b859PP2GJPauk8AJ8",
+   "destination": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+   "amount": "1000",
+   "executions": [
+    {
+     "HookReturnCode": "8",
+     "HookReturnString": "state failed",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  "claim2": {
+   "hash": "958AAB9A0862A57347F6546BBE39DBD6FDF918D9DE6A4955BEC2096B9F7F03A6",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15269893,
+   "account": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+   "destination": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+   "amount": "1000",
+   "executions": [
+    {
+     "HookReturnCode": "b",
+     "HookReturnString": "already claimed",
+     "HookStateChangeCount": 1,
+     "HookEmitCount": 0
+    }
+   ],
+   "emittedClaim": null
+  }
+ },
+ "balances": {
+  "dualvault": "978782144",
+  "vigilvault": "2000990",
+  "vigilbenf": "1992723215"
+ }
+}

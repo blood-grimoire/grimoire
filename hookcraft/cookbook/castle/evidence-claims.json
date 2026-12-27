@@ -1,0 +1,343 @@
+{
+ "chapter": "castle-season-1",
+ "stage": "claim-path",
+ "network": "xahau-testnet",
+ "accounts": {
+  "keep": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "gatehouse": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "dispenser": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+  "reserve": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+  "watchtower": "rhoLA1eEDtmwzmbanx5doqtcp8cqGu2beX",
+  "keeper": "r3wLYQY9ssCenopyHBrULFoYmGZT8Nec7R",
+  "splitter": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+  "sponsor": "rG7DzxzpVfudNr4GdGRifd79homW7R8EB3",
+  "dualvault": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+  "approver": "rP43kjCouHsmbzahoFrnebQQ6izZ1WRcBt",
+  "vigilvault": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+  "vigilowner": "raNoK83RxCmF7US49b859PP2GJPauk8AJ8",
+  "vigilbenf": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+  "claimant1": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+  "claimant2": "rwpmChaLayZGEADGKzgrKkXMZs5eS9dwkJ",
+  "sybil1": "rGaTAZWPQwqgwqReoM51so3TLb4e5TgQ49",
+  "sybil2": "rE3LcCEAmQvwTgLbyQHk3gAtc68WMqbcAL",
+  "sybil3": "rh5WnhbkxSD69xZdBzFknD64K7uYMrossY",
+  "attacker": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "sacdisp": "rs6KKDJFzYSeqLsrX4aVkdnTSac82oHFPv"
+ },
+ "openingLedger": 15269648,
+ "outcomes": [
+  {
+   "label": "claimant1 claim 1 of 3",
+   "claimant": "claimant1",
+   "outcome": 3,
+   "claim": {
+    "hash": "243A7588627F847CC090995B1CBFE9EB4959E48F5C0BCDBA45FF417C79C90820",
+    "result": "tesSUCCESS",
+    "ledger": 15269732,
+    "account": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+    "destination": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+    "amount": "1000",
+    "executions": [
+     {
+      "HookReturnCode": "0",
+      "HookReturnString": "dripped",
+      "HookStateChangeCount": 1,
+      "HookEmitCount": 1
+     }
+    ],
+    "emittedDrip": {
+     "hash": "47CF0793F06486A60F0F14B2FDE2F7C79496221C20ABF5F90AA9A735075096BD",
+     "result": "tesSUCCESS",
+     "ledger": 15269733,
+     "account": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+     "destination": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+     "amount": "1000000",
+     "emitDetails": {
+      "EmitBurden": "1",
+      "EmitGeneration": 1,
+      "EmitHookHash": "6B9F441D57045DBF4BBDB1EE5AADA4340C5CBC83135E979E863EB5FFA4177C33",
+      "EmitNonce": "7A47BC07E656752FB0BCDF0B77AB2A92039FFB4CF92CB78836CF2249EDB040AB",
+      "EmitParentTxnID": "243A7588627F847CC090995B1CBFE9EB4959E48F5C0BCDBA45FF417C79C90820"
+     }
+    }
+   }
+  },
+  {
+   "label": "claimant1 claim 2 of 3",
+   "claimant": "claimant1",
+   "outcome": 3,
+   "claim": {
+    "hash": "4114B48819DEC2C13AEE0F7CAFF2D6AD6B799D31162E343BB0C61DFF0299E6A4",
+    "result": "tesSUCCESS",
+    "ledger": 15269735,
+    "account": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+    "destination": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+    "amount": "1000",
+    "executions": [
+     {
+      "HookReturnCode": "0",
+      "HookReturnString": "dripped",
+      "HookStateChangeCount": 3,
+      "HookEmitCount": 1
+     }
+    ],
+    "emittedDrip": {
+     "hash": "C2166E8A0FC883B7232B90D333012C6962389302D4305A5074D4665088ED0858",
+     "result": "tesSUCCESS",
+     "ledger": 15269736,
+     "account": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+     "destination": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+     "amount": "1000000",
+     "emitDetails": {
+      "EmitBurden": "1",
+      "EmitGeneration": 1,
+      "EmitHookHash": "6B9F441D57045DBF4BBDB1EE5AADA4340C5CBC83135E979E863EB5FFA4177C33",
+      "EmitNonce": "858659998798A766CDDD29D2AAA8EE3EF8B0832F8B85202B7886AB1670F580F1",
+      "EmitParentTxnID": "4114B48819DEC2C13AEE0F7CAFF2D6AD6B799D31162E343BB0C61DFF0299E6A4"
+     }
+    }
+   }
+  },
+  {
+   "label": "claimant1 claim 3 of 3",
+   "claimant": "claimant1",
+   "outcome": 3,
+   "claim": {
+    "hash": "9A92F8CCD0BAB432583DD6734EE53B2B8C7236F74ABF57A009D986428BCE7310",
+    "result": "tesSUCCESS",
+    "ledger": 15269738,
+    "account": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+    "destination": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+    "amount": "1000",
+    "executions": [
+     {
+      "HookReturnCode": "0",
+      "HookReturnString": "dripped",
+      "HookStateChangeCount": 3,
+      "HookEmitCount": 1
+     }
+    ],
+    "emittedDrip": {
+     "hash": "0012918490C22C1A482321FB657FB16E5FBAA3E275CE1649719F96E7B7686171",
+     "result": "tesSUCCESS",
+     "ledger": 15269739,
+     "account": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+     "destination": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+     "amount": "1000000",
+     "emitDetails": {
+      "EmitBurden": "1",
+      "EmitGeneration": 1,
+      "EmitHookHash": "6B9F441D57045DBF4BBDB1EE5AADA4340C5CBC83135E979E863EB5FFA4177C33",
+      "EmitNonce": "409FDDBD9E3CB635C0D5F4C6BC8F279A1EB532A03AC52EE27BC10D3100F7F487",
+      "EmitParentTxnID": "9A92F8CCD0BAB432583DD6734EE53B2B8C7236F74ABF57A009D986428BCE7310"
+     }
+    }
+   }
+  },
+  {
+   "label": "claimant1 claim 4 (over cap)",
+   "claimant": "claimant1",
+   "outcome": 1,
+   "claim": {
+    "hash": "2EC78790F072A824BA2B5D0EF1D6095BDA91064CD0F308EBB69153F87F84EDA4",
+    "result": "tecHOOK_REJECTED",
+    "ledger": 15269741,
+    "account": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+    "destination": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+    "amount": "1000",
+    "executions": [
+     {
+      "HookReturnCode": "1",
+      "HookReturnString": "claim cap reached",
+      "HookStateChangeCount": 1,
+      "HookEmitCount": 0
+     }
+    ]
+   }
+  },
+  {
+   "label": "claimant2 claim 1 of 3",
+   "claimant": "claimant2",
+   "outcome": 3,
+   "claim": {
+    "hash": "355F04195B351E0F38EA073A79FA5A8A7014C0EA7CE26F4E5746FBC8242BC9B6",
+    "result": "tesSUCCESS",
+    "ledger": 15269743,
+    "account": "rwpmChaLayZGEADGKzgrKkXMZs5eS9dwkJ",
+    "destination": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+    "amount": "1000",
+    "executions": [
+     {
+      "HookReturnCode": "0",
+      "HookReturnString": "dripped",
+      "HookStateChangeCount": 1,
+      "HookEmitCount": 1
+     }
+    ],
+    "emittedDrip": {
+     "hash": "A6D57B5E8B1EFBC6E5BFD0444444F66B894CEA6049E937DF3F7DA4707A83A5FD",
+     "result": "tesSUCCESS",
+     "ledger": 15269744,
+     "account": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+     "destination": "rwpmChaLayZGEADGKzgrKkXMZs5eS9dwkJ",
+     "amount": "1000000",
+     "emitDetails": {
+      "EmitBurden": "1",
+      "EmitGeneration": 1,
+      "EmitHookHash": "6B9F441D57045DBF4BBDB1EE5AADA4340C5CBC83135E979E863EB5FFA4177C33",
+      "EmitNonce": "AFF9F053AA662C3EE7D872DC78C71577B0A991331A76E5647834E59686004056",
+      "EmitParentTxnID": "355F04195B351E0F38EA073A79FA5A8A7014C0EA7CE26F4E5746FBC8242BC9B6"
+     }
+    }
+   }
+  }
+ ],
+ "wrongTagKnock": {
+  "hash": "479DC6D4FD7CE8DD5B3B83C726BA5CC16D6FE8F245D2819187D5543E077016C0",
+  "result": "tesSUCCESS",
+  "ledger": 15269746,
+  "account": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+  "destination": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+  "amount": "1000",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "ok",
+    "HookStateChangeCount": 0,
+    "HookEmitCount": 0
+   }
+  ]
+ },
+ "valveState": {
+  "claimant1Count": {
+   "value": 3,
+   "prevTxn": "9A92F8CCD0BAB432583DD6734EE53B2B8C7236F74ABF57A009D986428BCE7310"
+  },
+  "claimant1Period": {
+   "value": 851642900,
+   "prevTxn": "243A7588627F847CC090995B1CBFE9EB4959E48F5C0BCDBA45FF417C79C90820"
+  },
+  "claimant2Count": {
+   "value": 1,
+   "prevTxn": "355F04195B351E0F38EA073A79FA5A8A7014C0EA7CE26F4E5746FBC8242BC9B6"
+  }
+ },
+ "tollPaid": {
+  "hash": "82432BC990D4217F38875AB5AEDADF17573D5906A323D477E87C7CD453A0E1B6",
+  "result": "tecHOOK_REJECTED",
+  "ledger": 15269748,
+  "account": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "destination": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "amount": "1000000",
+  "executions": [
+   {
+    "HookReturnCode": "6",
+    "HookReturnString": "state failed",
+    "HookStateChangeCount": 0,
+    "HookEmitCount": 0
+   }
+  ]
+ },
+ "tollCount": {
+  "before": null,
+  "after": null
+ },
+ "tollWrongAmount": {
+  "hash": "D1492BAA15D8301F900D114F262365087D4B4F34836A321E481DCFD92598B7CB",
+  "result": "tesSUCCESS",
+  "ledger": 15269750,
+  "account": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "destination": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "amount": "1500000",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "refunded",
+    "HookStateChangeCount": 0,
+    "HookEmitCount": 1
+   }
+  ],
+  "emittedRefund": {
+   "hash": "41EB97A6BB6B58AFDEE23B3683E4B0ECCEBBF45C84D513FD459A67F98E6B45A9",
+   "result": "tecUNFUNDED_PAYMENT",
+   "ledger": 15269751,
+   "account": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+   "destination": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+   "amount": "1500000",
+   "emitDetails": {
+    "EmitBurden": "1",
+    "EmitGeneration": 1,
+    "EmitHookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24",
+    "EmitNonce": "1010F5BE5253BAB3466899DB42A3AB5143E67269A80C16D77AD0C652BCD12F9C",
+    "EmitParentTxnID": "D1492BAA15D8301F900D114F262365087D4B4F34836A321E481DCFD92598B7CB"
+   }
+  }
+ },
+ "tollNoTag": {
+  "hash": "166E52E4949F77FA4F0170277A54AA8A8E8306553B039715B413C49E64C06F55",
+  "result": "tesSUCCESS",
+  "ledger": 15269753,
+  "account": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "destination": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "amount": "1000000",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "refunded",
+    "HookStateChangeCount": 0,
+    "HookEmitCount": 1
+   }
+  ],
+  "emittedRefund": {
+   "hash": "674621769B5E78D4433E922661E8CF04DFD9EBA0549788B9EB8105A50E7F5C87",
+   "result": "tesSUCCESS",
+   "ledger": 15269754,
+   "account": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+   "destination": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+   "amount": "1000000",
+   "emitDetails": {
+    "EmitBurden": "1",
+    "EmitGeneration": 1,
+    "EmitHookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24",
+    "EmitNonce": "29152C887A98D43175B8A445CF045C6DFB7144A631ED5EE35348E18FAC8B5747",
+    "EmitParentTxnID": "166E52E4949F77FA4F0170277A54AA8A8E8306553B039715B413C49E64C06F55"
+   }
+  }
+ },
+ "tollIssued": {
+  "hash": "65B23F5D82167078213D485B341C6E3776BCF6630193904F40AA7D9CA27083E4",
+  "result": "tecHOOK_REJECTED",
+  "ledger": 15269756,
+  "account": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "destination": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "amount": null,
+  "executions": [
+   {
+    "HookReturnCode": "2",
+    "HookReturnString": "not native XAH",
+    "HookStateChangeCount": 0,
+    "HookEmitCount": 0
+   }
+  ]
+ },
+ "tollPartial": {
+  "hash": "51A47E448946B7136B3F4916DF66CD8491BDB80AE36C1597381CA92A2F3C70A0",
+  "result": "tecHOOK_REJECTED",
+  "ledger": 15269758,
+  "account": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "destination": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "amount": null,
+  "executions": [
+   {
+    "HookReturnCode": "7",
+    "HookReturnString": "partial payment",
+    "HookStateChangeCount": 0,
+    "HookEmitCount": 0
+   }
+  ]
+ },
+ "dispenserBalance": {
+  "before": "23000000",
+  "after": "19004960"
+ }
+}

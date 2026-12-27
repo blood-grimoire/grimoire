@@ -1,0 +1,195 @@
+{
+ "chapter": "castle-season-1",
+ "stage": "gatehouse-remediation",
+ "network": "xahau-testnet",
+ "accounts": {
+  "keep": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "gatehouse": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "dispenser": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+  "reserve": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+  "watchtower": "rhoLA1eEDtmwzmbanx5doqtcp8cqGu2beX",
+  "keeper": "r3wLYQY9ssCenopyHBrULFoYmGZT8Nec7R",
+  "splitter": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+  "sponsor": "rG7DzxzpVfudNr4GdGRifd79homW7R8EB3",
+  "dualvault": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+  "approver": "rP43kjCouHsmbzahoFrnebQQ6izZ1WRcBt",
+  "vigilvault": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+  "vigilowner": "raNoK83RxCmF7US49b859PP2GJPauk8AJ8",
+  "vigilbenf": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+  "claimant1": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+  "claimant2": "rwpmChaLayZGEADGKzgrKkXMZs5eS9dwkJ",
+  "sybil1": "rGaTAZWPQwqgwqReoM51so3TLb4e5TgQ49",
+  "sybil2": "rE3LcCEAmQvwTgLbyQHk3gAtc68WMqbcAL",
+  "sybil3": "rh5WnhbkxSD69xZdBzFknD64K7uYMrossY",
+  "attacker": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "sacdisp": "rs6KKDJFzYSeqLsrX4aVkdnTSac82oHFPv",
+  "gatehouse2": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+  "topup": "rE76RdqmhhQVUm93DrC3PaACogFrhyxSLF"
+ },
+ "retiredGatehouse": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+ "reason": "first Gatehouse CNT state write failed (\"state failed\", code 6) at ~2.5 XAH balance after the duplicate-install fee burn; the toll door float must cover state-entry reserve headroom",
+ "controlInstall": {
+  "hash": "6FCE3DB0F02B885A2353C755F93AB1ABC79A264D82915276A1FAC5D19C68B4A3",
+  "result": "tesSUCCESS",
+  "ledger": 15269803,
+  "account": "rE76RdqmhhQVUm93DrC3PaACogFrhyxSLF",
+  "destination": null,
+  "amount": null,
+  "executions": []
+ },
+ "controlToll": {
+  "hash": "3959E8BFCBD41B1320EE62FB52015F07C101EF052766DE45DCA550CCC8CC348F",
+  "result": "tesSUCCESS",
+  "ledger": 15269805,
+  "account": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "destination": "rE76RdqmhhQVUm93DrC3PaACogFrhyxSLF",
+  "amount": "1000000",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "paid",
+    "HookStateChangeCount": 0,
+    "HookEmitCount": 0
+   }
+  ]
+ },
+ "controlCount": {
+  "value": 1,
+  "prevTxn": "3959E8BFCBD41B1320EE62FB52015F07C101EF052766DE45DCA550CCC8CC348F"
+ },
+ "governanceAllowlist": {
+  "hash": "57293C55F5887EB620EE8406FA968B933BD7617098076598B96177418B364DCE",
+  "result": "tesSUCCESS",
+  "ledger": 15269807,
+  "account": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "destination": null,
+  "amount": null,
+  "executions": []
+ },
+ "fundGatehouse2": {
+  "hash": "6C4B089D29550F65E0CA0D402D71E43D7D82253072FE1FAD716C7A3C59BAA221",
+  "result": "tesSUCCESS",
+  "ledger": 15269808,
+  "account": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "destination": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+  "amount": "11000000",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "ok",
+    "HookStateChangeCount": 3,
+    "HookEmitCount": 0
+   }
+  ]
+ },
+ "setHookGatehouse2": {
+  "hash": "8C163E2A1D1EAE68B5BB208FD56527EBD4D29271D65CBD752B86ECBCADD9E707",
+  "result": "tesSUCCESS",
+  "ledger": 15269810,
+  "account": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+  "destination": null,
+  "amount": null,
+  "executions": []
+ },
+ "tollPaid": {
+  "hash": "E2F4C03E26E2D04BA1A98865AB8C40389DBBD94BE15A02C413AD4FDB86B35E3E",
+  "result": "tesSUCCESS",
+  "ledger": 15269812,
+  "account": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "destination": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+  "amount": "1000000",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "paid",
+    "HookStateChangeCount": 0,
+    "HookEmitCount": 0
+   }
+  ]
+ },
+ "tollCount": {
+  "value": 1,
+  "prevTxn": "E2F4C03E26E2D04BA1A98865AB8C40389DBBD94BE15A02C413AD4FDB86B35E3E"
+ },
+ "tollWrongAmount": {
+  "hash": "D81FE8D619FBB5FBF3104809505D94DF1F2616BABFD3CD6758018F89EBF50163",
+  "result": "tesSUCCESS",
+  "ledger": 15269814,
+  "account": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "destination": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+  "amount": "1500000",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "refunded",
+    "HookStateChangeCount": 0,
+    "HookEmitCount": 1
+   }
+  ],
+  "emittedRefund": {
+   "hash": "ABD3C343B27E16A628992F9410919B2683044F9AEEF0C92FA2932F6EF547B84A",
+   "result": "tesSUCCESS",
+   "ledger": 15269815,
+   "account": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+   "destination": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+   "amount": "1500000",
+   "emitDetails": {
+    "EmitBurden": "1",
+    "EmitGeneration": 1,
+    "EmitHookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24",
+    "EmitNonce": "9B0ECF3FF05F013E493ADE21A2F7A6FA32A0EABCCF574A3BA37C7E27845C517F",
+    "EmitParentTxnID": "D81FE8D619FBB5FBF3104809505D94DF1F2616BABFD3CD6758018F89EBF50163"
+   }
+  }
+ },
+ "tollNoTag": {
+  "hash": "C7AD5E10D7BA79C2882E185BBF01FAE418B442FE325F603406846ACE2C38E028",
+  "result": "tesSUCCESS",
+  "ledger": 15269817,
+  "account": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "destination": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+  "amount": "1000000",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "refunded",
+    "HookStateChangeCount": 0,
+    "HookEmitCount": 1
+   }
+  ],
+  "emittedRefund": {
+   "hash": "377824181DB1567D0E95D67E2551DB8DFBE86E6CAA406AE0F3E1F944ED066EFE",
+   "result": "tesSUCCESS",
+   "ledger": 15269818,
+   "account": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+   "destination": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+   "amount": "1000000",
+   "emitDetails": {
+    "EmitBurden": "1",
+    "EmitGeneration": 1,
+    "EmitHookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24",
+    "EmitNonce": "98CA208532D6B164C6E269D4245EC28E882EFF4624803EBF9D4ACAD60F620A29",
+    "EmitParentTxnID": "C7AD5E10D7BA79C2882E185BBF01FAE418B442FE325F603406846ACE2C38E028"
+   }
+  }
+ },
+ "hooksReadbackGatehouse2": [
+  {
+   "HookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24",
+   "HookParameters": [
+    {
+     "name": "AMT",
+     "value": "00000000000F4240"
+    },
+    {
+     "name": "DTAG",
+     "value": "000000000135296A"
+    }
+   ]
+  }
+ ],
+ "balances": {
+  "gatehouseRetired": "2499980",
+  "gatehouse2": "1006999980"
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "chapter": "castle-season-1",
+ "stage": "vigil-rearm",
+ "network": "xahau-testnet",
+ "accounts": {
+  "keep": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "gatehouse": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "dispenser": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+  "reserve": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+  "watchtower": "rhoLA1eEDtmwzmbanx5doqtcp8cqGu2beX",
+  "keeper": "r3wLYQY9ssCenopyHBrULFoYmGZT8Nec7R",
+  "splitter": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+  "sponsor": "rG7DzxzpVfudNr4GdGRifd79homW7R8EB3",
+  "dualvault": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+  "approver": "rP43kjCouHsmbzahoFrnebQQ6izZ1WRcBt",
+  "vigilvault": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+  "vigilowner": "raNoK83RxCmF7US49b859PP2GJPauk8AJ8",
+  "vigilbenf": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+  "claimant1": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+  "claimant2": "rwpmChaLayZGEADGKzgrKkXMZs5eS9dwkJ",
+  "sybil1": "rGaTAZWPQwqgwqReoM51so3TLb4e5TgQ49",
+  "sybil2": "rE3LcCEAmQvwTgLbyQHk3gAtc68WMqbcAL",
+  "sybil3": "rh5WnhbkxSD69xZdBzFknD64K7uYMrossY",
+  "attacker": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "sacdisp": "rs6KKDJFzYSeqLsrX4aVkdnTSac82oHFPv"
+ },
+ "before": {
+  "balance": "2000990",
+  "ownerCount": 5
+ },
+ "topup": {
+  "hash": "074323238EF49AD0D05832E5E7BF1301A8F1F367B5CB1896AE295CFA66ADF25E",
+  "result": "tesSUCCESS",
+  "ledger": 15269920,
+  "account": "rG7DzxzpVfudNr4GdGRifd79homW7R8EB3",
+  "destination": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+  "amount": "5000000",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "ok",
+    "HookStateChangeCount": 0,
+    "HookEmitCount": 0
+   }
+  ]
+ },
+ "heartbeat2": {
+  "hash": "0ABDDB01CEA376E7FF6E6D5C67DC35E828C0099DABB81CF130327D0AB999E33F",
+  "result": "tesSUCCESS",
+  "ledger": 15269922,
+  "account": "raNoK83RxCmF7US49b859PP2GJPauk8AJ8",
+  "destination": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+  "amount": "1000",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "heartbeat",
+    "HookStateChangeCount": 0,
+    "HookEmitCount": 0
+   }
+  ]
+ },
+ "htim2": 851643471,
+ "claim2": {
+  "hash": "3D49896DDDB39FD048FFC4519999E4CF68981D64AD359B3C5CEE357A6A564BB4",
+  "result": "tesSUCCESS",
+  "ledger": 15269968,
+  "account": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+  "destination": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+  "amount": "1000",
+  "executions": [
+   {
+    "HookReturnCode": "0",
+    "HookReturnString": "claimed",
+    "HookStateChangeCount": 2,
+    "HookEmitCount": 1
+   }
+  ],
+  "emittedClaim": {
+   "hash": "FCAC33FDD7F9957010524F25DB6B736CA878729B9CE7DF27CB4C42D0D5BD1990",
+   "result": "tesSUCCESS",
+   "ledger": 15269969,
+   "account": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+   "destination": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+   "amount": "5001990",
+   "emitDetails": {
+    "EmitBurden": "1",
+    "EmitGeneration": 1,
+    "EmitHookHash": "24F909DBC18D081E2D4976E4B8313DA8D1B92DF2D69EED216CB212B935A5C1B6",
+    "EmitNonce": "84E31F9B8CEF4E8C1500313C9CFE919495EA0DC29FB409F8486206CA1FF3686F",
+    "EmitParentTxnID": "3D49896DDDB39FD048FFC4519999E4CF68981D64AD359B3C5CEE357A6A564BB4"
+   }
+  }
+ },
+ "after": {
+  "balance": "2000990",
+  "ownerCount": 5
+ }
+}
