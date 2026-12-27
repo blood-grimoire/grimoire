@@ -479,6 +479,68 @@ Weekly entries:
   The first weekly read lands one week after the first mainnet
   genesis.
 
+## Addendum — the alert ladder re-based to actuals, 2026-12-27
+
+Appended under Astra's follow-up review (§5: "Re-base the growth and
+alert model now"), adopted by Mike's ruling of 2026-12-27. The body of
+this plan is not rewritten. Two of its statements are corrected here:
+the float was funded at **3 XRP**, not 25 (the float log's first line
+records the plan figure, not the funding; the adoption record of
+2026-12-27 states the fact), and the alert ladder of Section 1 —
+WATCH at 12 XRP, TOP-UP at 6 XRP, EMERGENCY at 2.5 XRP, top-up target
+25 XRP — is **superseded**. Every one of its thresholds sat above the
+actual funding and could never fire in its intended order.
+
+### The read (XRPL mainnet, validated ledger 109283179, 2026-12-27)
+
+- House balance: **1,994,152 drops**.
+- Incoming, all time: 3,000,020 drops — the 3,000,000-drop funding
+  (tx `2E2F7349…`) and two 10-drop payments.
+- Outgoing, all time: 59 Payments, 1,000,058 drops in amounts and
+  5,810 drops in fees — one 1,000,000-drop payment that activated the
+  lab player account (tx `D44DF0E5…`), and **58 one-drop entries**
+  (57 to the first player's wallet, 1 genesis to the lab player's).
+- The ledger reconciles to the drop:
+  3,000,020 − 1,000,058 − 5,810 = 1,994,152.
+- Reserve: base reserve 1,000,000 drops; owner count 0; total reserve
+  1,000,000 drops. **Spendable: 994,152 drops.**
+- Observed cost per entry: 101 drops (the settlement record's figure:
+  the 1-drop amount plus the house's fee), consistent with the totals
+  above — 58 entries account for ≈5,858 of the 5,868 non-activation
+  drops spent.
+
+### The derivation
+
+The ladder is set by **maximum permitted issuance**, not by the
+observed rate, so it holds on the day adoption reaches the cap.
+
+- Published caps: 1 creation per address per day; 10 claims per
+  address per day; **200 entries per day globally**.
+- Maximum permitted daily burn: 200 × 101 = **20,200 drops/day**.
+- Current spendable buys 994,152 / 101 = **9,843 entries** —
+  49.2 days at the global cap. (At the observed rate — 58 entries in
+  the first ~29 hours, ≈48/day — the same spendable covers ≈205 days.
+  The ladder does not rely on that rate.)
+
+Thresholds are stated in days of maximum permitted burn, converted to
+balances (spendable = balance − 1,000,000):
+
+| State | Spendable below | Balance below | Meaning |
+|---|---|---|---|
+| WATCH | 606,000 drops (30 days) | 1,606,000 drops | Report balance and burn at every read |
+| TOP-UP | 282,800 drops (14 days) | 1,282,800 drops | Mike tops up under the Section 1 procedure |
+| EMERGENCY | 60,600 drops (3 days) | 1,060,600 drops | Genesis issuance pauses; claims continue while spendable lasts |
+
+The EMERGENCY margin — 60,600 drops above the reserve — is the
+emergency margin: 600 entries of headroom in which a top-up can land
+before the reserve strands the account. At a balance of 1,000,000
+drops the spendable float is zero by reserve rule and no issuance is
+possible, as Section 1 already states.
+
+**Current state: NORMAL.** The balance stands above WATCH, with
+49.2 days of maximum permitted burn in hand. The weekly watch-list
+reads of Section 5 compare against this ladder from this date.
+
 ## Standing limits of this plan
 
 The stressed fee is a planning figure.
