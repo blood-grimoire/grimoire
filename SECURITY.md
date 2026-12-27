@@ -23,7 +23,7 @@ The book's work runs in the operating categories stated in the README:
 | Ledger Console and Cartridge House | XRPL mainnet and testnet | House-controlled issuance |
 | SanguineOS | Mixed | Application-specific |
 
-The laboratory categories hold no keys, no payments, no production, and no real secrets. The Cartridge House operates on XRPL mainnet under house-controlled issuance, with its limits stated in its own record (the Ledger Console repo and STATUS.md). A report that touches the House's issuance authority, or any component's stated restrictions, is in scope wherever it is found.
+Local tools operate without signing authority unless explicitly documented. Ledger experiments use disposable test accounts and testnet funds. The Cartridge House operates separately under its published mainnet controls. The Cartridge House operates on XRPL mainnet under house-controlled issuance, with its limits stated in its own record (the Ledger Console repo and STATUS.md). A report that touches the House's issuance authority, or any component's stated restrictions, is in scope wherever it is found.
 
 The project is experimental and has not completed independent security qualification. CAST is not qualified, and CAST is not authorized.
 

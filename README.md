@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/status-CAST%20%E2%80%94%20not%20qualified-b8860b" alt="CAST — not qualified">
 </p>
 
-The Grimoire is a book of blood magic: tools built with the [Blood language](https://github.com/anomalyco/blood) — small, fast, native programs whose reach is proven at compile time by the language's effects system. Blood checks declared effects during compilation. Each tool documents its permitted capabilities, runtime dependencies, host assumptions, and remaining restrictions. The project is experimental and has not completed independent security qualification.
+The Grimoire is a book of blood magic: tools built with the [Blood language](https://github.com/anomalyco/blood) — small, fast, native programs. Blood checks declared effects during compilation. Each tool documents its permitted capabilities, runtime dependencies, host assumptions, and remaining restrictions. The project is experimental and has not completed independent security qualification.
 
 The court builds capability-jailed tools for agent work on XRPL and Xahau. The position stands in one line: **ledger capability without unrestricted authority.**
 
