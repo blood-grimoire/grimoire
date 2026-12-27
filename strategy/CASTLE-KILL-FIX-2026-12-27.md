@@ -71,6 +71,12 @@ A fresh implementation (`13-verify-rev2.mjs` in the lab castle tree; build 1's e
 >
 > Scope: public adversary resistance over the interval, per invariant Revision 2. **Custody-compromise resistance is NOT claimed**: governance authority (a SetHook by an account's own signer) is uncaged by design, as PORTCULLIS's trust assumptions state.
 
+> Scope statement (added 2026-12-27 under the Astra adoption, BG-R05):
+>
+> **No unauthorized external payout detected during the recorded testnet interval.**
+>
+> Nine account balances reconciled. One refund liability remains outstanding. The review used one ledger source. Custody compromise and unrestricted governance authority remain outside the tested guarantee.
+
 Two verifier defects were caught and corrected during the run, recorded rather than smoothed: the JSON-RPC transport returns `ledger_index` as a string (the first run scored every header a break on the type mismatch), and CreatedNode balance effects ride in `NewFields`, not `FinalFields` (the second run missed exactly the four in-interval accounts' creation payments — deltas of exactly their first tranches). Both fixes stand in the verifier source; the verdict above is the final run on the corrected code.
 
 ## 7. The before-BAIT checklist — updated states (items 5, 9, 10)

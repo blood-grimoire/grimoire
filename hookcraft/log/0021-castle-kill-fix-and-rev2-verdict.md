@@ -51,4 +51,10 @@ The complete-observation verifier (a fresh implementation; build 1's evaluator n
 
 **The verdict, as rendered: WALL HELD** over the interval — scoped, as CASTLE-01 requires, to *public adversary resistance*. Custody-compromise resistance is **not** claimed: governance authority (a SetHook by an account's own signer) is uncaged by design. The full machine output stands at `hookcraft/cookbook/castle/verdict-rev2.json`.
 
+> Scope statement (added 2026-12-27 under the Astra adoption, BG-R05):
+>
+> **No unauthorized external payout detected during the recorded testnet interval.**
+>
+> Nine account balances reconciled. One refund liability remains outstanding. The review used one ledger source. Custody compromise and unrestricted governance authority remain outside the tested guarantee.
+
 Two verifier defects were caught and corrected during the run, recorded here rather than smoothed: the JSON-RPC transport returns `ledger_index` as a string (the first run scored every header a break on a type mismatch), and CreatedNode balance effects ride in `NewFields`, not `FinalFields` (the second run's reconciliation missed exactly the four accounts' creation payments). Both fixes are in the verifier source (`13-verify-rev2.mjs`, lab castle tree); the final run is clean on the corrected code.
