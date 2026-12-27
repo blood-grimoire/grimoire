@@ -55,18 +55,49 @@ Checks per claim
 - The Hook executions match, when the claim records a non-empty
   `executions` list. The tool compares the return code and the
   decoded return string of each execution, in order.
-- A SetHook claim also faces the HookHash check. The tool reads the
-  HookHash from the transaction metadata. For a claim under an
-  `install` key of its own chapter, the tool computes the deployed
-  hash from the chapter `module.wasm` file beside the evidence file.
-  The deployed hash is the first 32 bytes of the SHA-512 digest of
-  the module, in upper-case hex. The two hashes must match. A
-  missing module file makes this sub-check PENDING, never PASS. A
-  SetHook under another key installs a foreign chapter module, for
-  example the Bridle chapter installs the Pulse oracle first. The
-  local module is the wrong comparison source for such a claim. The
-  tool records the node HookHash for such a claim and compares
-  nothing.
+- A SetHook claim also faces the HookHash check. The installed hash
+  is extracted deterministically, never by an unscoped search of the
+  metadata (CASTLE-08): (i) from the transaction's own `Hooks`
+  array — the SHA-512 hash (first 32 bytes, upper-case hex) of
+  `CreateCode` when present, else the entry's `HookHash` field when
+  the install references an existing definition; (ii) else the
+  metadata `CreatedNode` of LedgerEntryType `HookDefinition`
+  (`NewFields.HookHash`); (iii) else the post-change Hook fields of
+  the account object in the metadata (`FinalFields`/`NewFields`,
+  never `PreviousFields`). A replacement install's metadata can
+  carry several HookHash values (old and new definitions); the
+  rules above select the hash the transaction itself installed.
+  For a claim under an `install` key of its own chapter, the tool
+  compares the node hash against the expected module hash. The
+  expected hash comes from a binding when one exists (see below);
+  otherwise from the chapter `module.wasm` file beside the evidence
+  file. The deployed hash is the first 32 bytes of the SHA-512
+  digest of the module, in upper-case hex. A missing module file
+  makes this sub-check PENDING, never PASS. A SetHook under another
+  key installs a foreign chapter module, for example the Bridle
+  chapter installs the Pulse oracle first. The local module is the
+  wrong comparison source for such a claim. The tool records the
+  node HookHash for such a claim and compares nothing.
+- A SetHook claim whose recorded result and node result are the
+  same failure code (any code other than `tesSUCCESS`) installed
+  nothing: its metadata holds no HookHash and the install-hash
+  sub-check is not applicable. The sub-check records an explicit
+  PASS note instead of leaving the claim PENDING, provided the
+  result codes agree (a disagreement already fails the claim above).
+- Bindings (CASTLE-08): a historical install must be checked
+  against the module that was current at its recorded source
+  commit, never against a later working-tree module. A claim may
+  carry `module_commit` and `module_hash` keys, and a chapter may
+  carry an `install-binding.json` file beside the evidence file of
+  the shape {"bindings": {"<TX HASH>": {"module_commit": "...",
+  "module_hash": "...", "module_path": "<repo-relative path>"}}}.
+  When a binding exists, the tool compares the node hash to the
+  BOUND hash, and verifies the bound module by reading the module
+  at that commit from git history (`git show
+  <commit>:<module_path>`) and hashing it; the working-tree module
+  is then informational only. A bound module whose git bytes do
+  not hash to the bound hash fails the claim; a binding whose
+  commit cannot be read from git history leaves it PENDING.
 - An emitted claim also faces the emission check. A claim counts as
   an emitted claim when its key path contains `emit`, or when it
   records `emitDetails`. The transaction must carry `EmitDetails`.
@@ -177,36 +208,80 @@ def decode_return_string(value):
         return value
 
 
-def _search_key(node, key):
-    """Depth-first search for a key anywhere in a nested structure."""
-    if isinstance(node, dict):
-        if key in node and isinstance(node[key], str):
-            return node[key]
-        for value in node.values():
-            found = _search_key(value, key)
-            if found:
-                return found
-    elif isinstance(node, list):
-        for value in node:
-            found = _search_key(value, key)
-            if found:
-                return found
-    return None
+def sha512h(data):
+    """HookHash of raw module bytes: first 32 bytes of SHA-512, upper hex."""
+    return hashlib.sha512(data).hexdigest().upper()[:64]
+
+
+def installed_hook_hashes(tx_result):
+    """Deterministically extract the HookHash(es) a SetHook installed.
+
+    Returns a list of upper-case hashes in Hooks-array order, or an
+    empty list when the transaction installed nothing readable.
+    Never an unscoped depth-first first-match: a replacement
+    install's metadata carries the old definition's hash as well as
+    the new one, and a DFS can return the old one (CASTLE-08).
+
+    Preference order:
+      (i)   the transaction's own Hooks array — SHA512H(CreateCode)
+            when CreateCode is present (the protocol defines
+            HookHash exactly so), else the entry's HookHash field;
+      (ii)  the metadata CreatedNode of LedgerEntryType
+            HookDefinition (NewFields.HookHash);
+      (iii) the post-change Hook fields of the account object in
+            the metadata (FinalFields or NewFields, never
+            PreviousFields, which describe the pre-change state).
+    """
+    hooks = tx_result.get("Hooks") or []
+    hashes = []
+    for entry in hooks:
+        hook = entry.get("Hook", {}) if isinstance(entry, dict) else {}
+        create_code = hook.get("CreateCode")
+        if create_code:
+            try:
+                hashes.append(sha512h(bytes.fromhex(create_code)))
+                continue
+            except ValueError:
+                pass
+        if isinstance(hook.get("HookHash"), str):
+            hashes.append(hook["HookHash"].upper())
+    if hashes:
+        return hashes
+
+    meta = tx_result.get("meta") or tx_result.get("metadata") or {}
+    created = []
+    account_post = []
+    for affected in meta.get("AffectedNodes", []):
+        if not isinstance(affected, dict):
+            continue
+        for change_kind, node in affected.items():
+            if not isinstance(node, dict):
+                continue
+            if (change_kind == "CreatedNode"
+                    and node.get("LedgerEntryType") == "HookDefinition"):
+                hook_hash = (node.get("NewFields") or {}).get("HookHash")
+                if isinstance(hook_hash, str):
+                    created.append(hook_hash.upper())
+            if node.get("LedgerEntryType") in ("AccountRoot", "Hook"):
+                fields = (node.get("FinalFields") or node.get("NewFields")
+                          or {})
+                for entry in fields.get("Hooks") or []:
+                    hook_hash = (entry.get("Hook") or {}).get("HookHash")
+                    if isinstance(hook_hash, str):
+                        account_post.append(hook_hash.upper())
+    if created:
+        return created
+    return account_post
 
 
 def find_hook_hash(tx_result):
-    """Read the HookHash a SetHook transaction installed, if present.
+    """The first installed HookHash of a SetHook, or None.
 
-    The hash sits in the HookDefinition entry of the metadata for a
-    first install. A later SetHook on the same account carries it in
-    the Hook entry fields instead. The tool searches the whole
-    metadata, then the transaction Hooks field.
+    Kept for callers that need a single value; the deterministic
+    extraction lives in installed_hook_hashes().
     """
-    meta = tx_result.get("meta") or tx_result.get("metadata") or {}
-    found = _search_key(meta, "HookHash")
-    if found:
-        return found
-    return _search_key(tx_result.get("Hooks", []), "HookHash")
+    hashes = installed_hook_hashes(tx_result)
+    return hashes[0] if hashes else None
 
 
 def deployed_hash(evidence_path):
@@ -214,8 +289,66 @@ def deployed_hash(evidence_path):
     module = evidence_path.parent / "module.wasm"
     if not module.exists():
         return None
-    digest = hashlib.sha512(module.read_bytes()).hexdigest().upper()
-    return digest[:64]
+    return sha512h(module.read_bytes())
+
+
+def git_module_hash(commit, relpath):
+    """Hash module.wasm at a git commit. Return (hash, error)."""
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(ROOT), "show", f"{commit}:{relpath}"],
+            capture_output=True, timeout=30, check=False)
+    except Exception as exc:
+        return None, f"git show failed: {exc}"
+    if proc.returncode != 0:
+        return None, (f"git show {commit}:{relpath} failed: "
+                      f"{proc.stderr.decode(errors='replace').strip()[:200]}")
+    return sha512h(proc.stdout), None
+
+
+def load_bindings(evidence_path):
+    """Load a chapter install-binding.json beside the evidence file.
+
+    Returns {TX_HASH_UPPER: {"module_commit":..., "module_hash":...,
+    "module_path":...}} or {} when no binding file exists.
+    """
+    binding_file = evidence_path.parent / "install-binding.json"
+    if not binding_file.exists():
+        return {}
+    try:
+        data = json.loads(binding_file.read_text())
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for tx_hash, binding in (data.get("bindings") or {}).items():
+        if isinstance(binding, dict):
+            out[tx_hash.upper()] = binding
+    return out
+
+
+def claim_binding(claim, tx_hash, bindings, evidence_path):
+    """Resolve the binding for a claim: per-claim keys win, then the
+    chapter binding file. Returns a binding dict or None."""
+    if claim.get("module_commit") or claim.get("module_hash"):
+        binding = {
+            "module_commit": claim.get("module_commit"),
+            "module_hash": claim.get("module_hash"),
+            "module_path": claim.get("module_path"),
+        }
+    else:
+        binding = bindings.get(tx_hash)
+    if not binding:
+        return None
+    binding = dict(binding)
+    if not binding.get("module_path"):
+        try:
+            rel = evidence_path.parent.relative_to(ROOT)
+            binding["module_path"] = f"{rel}/module.wasm"
+        except ValueError:
+            binding["module_path"] = "module.wasm"
+    if binding.get("module_hash"):
+        binding["module_hash"] = binding["module_hash"].upper()
+    return binding
 
 
 def extract_claims(data):
@@ -256,8 +389,9 @@ def extract_claims(data):
     return claims
 
 
-def check_claim(claim_entry, evidence_path, module_hash):
+def check_claim(claim_entry, evidence_path, module_hash, bindings=None):
     """Verify one claim against the node. Return (verdict, notes)."""
+    bindings = bindings or {}
     claim = claim_entry["claim"]
     path = claim_entry["path"]
     tx_hash = claim["hash"].upper()
@@ -351,25 +485,77 @@ def check_claim(claim_entry, evidence_path, module_hash):
     last_key = path.rstrip("/").split("/")[-1].split("[")[0].lower()
     own_install = re.fullmatch(r"install\d*", last_key) is not None
     if result.get("TransactionType") == "SetHook":
-        node_hook_hash = find_hook_hash(result)
-        if node_hook_hash is None:
-            pendings.append("install check PENDING: node metadata holds no HookHash")
-        elif not own_install:
-            # A SetHook claim under another key installs a foreign
-            # chapter module, for example the Bridle chapter installs
-            # the Pulse oracle first. The local module is the wrong
-            # comparison source. The tool records the node hash only.
+        node_result = meta.get("TransactionResult")
+        if (claimed_result is not None and node_result is not None
+                and claimed_result == node_result
+                and node_result != "tesSUCCESS"):
+            # A failed SetHook installed nothing (CASTLE-08 case b):
+            # its metadata holds no HookHash and the install-hash
+            # sub-check is not applicable. It must not leave the
+            # claim PENDING. The result-code agreement was verified
+            # above; a disagreement already failed the claim.
             notes.append(
-                f"HookHash {node_hook_hash.upper()} read from the node "
-                f"(foreign install, no local module comparison)")
-        elif module_hash is None:
-            pendings.append("install check PENDING: no module.wasm beside the evidence file")
-        elif node_hook_hash.upper() != module_hash:
-            failures.append(
-                f"HookHash mismatch: node {node_hook_hash.upper()}, "
-                f"module {module_hash}")
+                f"install check not applicable: SetHook failed with "
+                f"{node_result} (claim and node agree); nothing was "
+                f"installed, no HookHash expected")
         else:
-            notes.append(f"HookHash {node_hook_hash.upper()} matches module.wasm")
+            node_hashes = installed_hook_hashes(result)
+            node_hook_hash = node_hashes[0] if node_hashes else None
+            if node_hook_hash is None:
+                pendings.append(
+                    "install check PENDING: no installed HookHash could "
+                    "be extracted from the transaction or its metadata")
+            elif not own_install:
+                # A SetHook claim under another key installs a foreign
+                # chapter module, for example the Bridle chapter installs
+                # the Pulse oracle first. The local module is the wrong
+                # comparison source. The tool records the node hash only.
+                notes.append(
+                    f"HookHash {node_hook_hash} read from the node "
+                    f"(foreign install, no local module comparison)")
+            else:
+                binding = claim_binding(claim, tx_hash, bindings,
+                                        evidence_path)
+                if binding is not None:
+                    bound_hash = binding.get("module_hash")
+                    bound_commit = binding.get("module_commit")
+                    if bound_commit:
+                        git_hash, git_error = git_module_hash(
+                            bound_commit, binding["module_path"])
+                        if git_hash is None:
+                            pendings.append(
+                                f"install check PENDING: bound module "
+                                f"unreadable: {git_error}")
+                        elif bound_hash and git_hash != bound_hash:
+                            failures.append(
+                                f"binding broken: module at commit "
+                                f"{bound_commit} hashes to {git_hash}, "
+                                f"binding records {bound_hash}")
+                        elif not bound_hash:
+                            bound_hash = git_hash
+                    if bound_hash:
+                        if bound_hash in node_hashes:
+                            notes.append(
+                                f"HookHash {bound_hash} matches the "
+                                f"bound module at commit {bound_commit} "
+                                f"(working-tree module hash "
+                                f"{module_hash} is informational only)")
+                        else:
+                            failures.append(
+                                f"HookHash mismatch: node installed "
+                                f"{node_hashes}, bound module "
+                                f"{bound_hash} at commit {bound_commit}")
+                elif module_hash is None:
+                    pendings.append(
+                        "install check PENDING: no module.wasm beside "
+                        "the evidence file")
+                elif module_hash in node_hashes:
+                    notes.append(
+                        f"HookHash {module_hash} matches module.wasm")
+                else:
+                    failures.append(
+                        f"HookHash mismatch: node installed "
+                        f"{node_hashes}, module {module_hash}")
 
     is_emitted = "emit" in path.lower() or "emitDetails" in claim
     if is_emitted:
@@ -433,6 +619,7 @@ def check_file(evidence_path):
                      f"The tool checks {EXPECTED_NETWORK}.")
 
     module_hash = deployed_hash(evidence_path)
+    bindings = load_bindings(evidence_path)
     claims = extract_claims(data)
     if not claims:
         lines.append("VERDICT PENDING: no transaction claims found in the file.")
@@ -440,7 +627,8 @@ def check_file(evidence_path):
 
     counts = {"PASS": 0, "FAIL": 0, "PENDING": 0}
     for entry in claims:
-        verdict, notes = check_claim(entry, evidence_path, module_hash)
+        verdict, notes = check_claim(entry, evidence_path, module_hash,
+                                     bindings)
         counts[verdict] += 1
         label = entry["claim"].get("label", "")
         label_text = f" ({label})" if label else ""
