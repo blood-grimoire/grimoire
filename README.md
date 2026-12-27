@@ -11,11 +11,11 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Blood-0.0.23%20pinned-8a0303" alt="Blood 0.0.23 pinned">
   <img src="https://img.shields.io/badge/spells-49%20of%2065%20cast-8a0303" alt="49 of 65 spells cast">
-  <img src="https://img.shields.io/badge/network-testnet%20only-3a3a3a" alt="Testnet only">
+  <a href="STATUS.md"><img src="https://img.shields.io/badge/status-see%20STATUS.md-3a3a3a" alt="Status — see STATUS.md"></a>
   <img src="https://img.shields.io/badge/status-CAST%20%E2%80%94%20not%20qualified-b8860b" alt="CAST — not qualified">
 </p>
 
-The Grimoire is a book of blood magic: tools built with the [Blood language](https://github.com/anomalyco/blood) — small, fast, native programs whose reach is proven at compile time by the language's effects system. A tool in this book can only touch what it declares. Nothing else flows.
+The Grimoire is a book of blood magic: tools built with the [Blood language](https://github.com/anomalyco/blood) — small, fast, native programs whose reach is proven at compile time by the language's effects system. Blood checks declared effects during compilation. Each tool documents its permitted capabilities, runtime dependencies, host assumptions, and remaining restrictions. The project is experimental and has not completed independent security qualification.
 
 The court builds capability-jailed tools for agent work on XRPL and Xahau. The position stands in one line: **ledger capability without unrestricted authority.**
 
@@ -32,6 +32,18 @@ Look closely at the cover. The veins form a heart. That's the whole idea: good g
 3. **The receipts** — [COVERAGE.md](COVERAGE.md): each coverage area, its status at its proven scope, and the evidence class under the claim.
 4. **The desktop** — [bloodgrimoire.com](https://bloodgrimoire.com): SanguineOS, the court's desktop. The book, the game, and the live Pulse stand behind its icons.
 5. **The tongue** — [anomalyco/blood](https://github.com/anomalyco/blood): the Blood language itself.
+
+## Operating categories
+
+| Category | Network | Authority |
+|---|---|---|
+| Grimoire developer tools | Local and laboratory | Declared capabilities |
+| Blood XRPL qualification | Testnet | Disposable test keys |
+| Hookcraft and Castle | Xahau testnet | Experimental account authority |
+| Ledger Console and Cartridge House | XRPL mainnet and testnet | House-controlled issuance |
+| SanguineOS | Mixed | Application-specific |
+
+The laboratory restrictions in this book bind the laboratory categories. The Cartridge House runs on XRPL mainnet under house-controlled issuance, with its own stated limits; its record stands in the [Ledger Console](https://github.com/blood-grimoire/ledger-console) repo and in [STATUS.md](STATUS.md).
 
 ## The greeting runs
 
@@ -83,20 +95,20 @@ The table below holds the first writing only. The fourteen founding spells stand
 
 | Spell | Repo | State |
 |---|---|---|
-| Mark of Blood | `blood-grimoire/mark-of-blood` | ✅ Cast — provenance stamper, verified |
-| Scent of Blood | `blood-grimoire/scent-of-blood` | ✅ Cast — detection sniffer, verified |
-| Bloodworms | `blood-grimoire/bloodworms` | ✅ Cast — swarm row-checkers, verified |
-| Blood Strike | `blood-grimoire/blood-strike` | ✅ Cast — core kernel, verified |
-| Heart Strike | `blood-grimoire/heart-strike` | ✅ Cast — cleaving kernel, verified |
-| Blood Tap | `blood-grimoire/blood-tap` | ✅ Cast — conversion tap, verified |
-| Vampiric Blood | `blood-grimoire/vampiric-blood` | ✅ Cast — surge governor, verified |
-| Blood Boil | `blood-grimoire/blood-boil` | ✅ Cast — batch purge, verified |
-| Blood Presence | `blood-grimoire/blood-presence` | ✅ Cast — stance reader, verified |
-| Dancing Rune Weapon | `blood-grimoire/dancing-rune-weapon` | ✅ Cast — shadow twin, verified |
-| Rune Tap | `blood-grimoire/rune-tap` | ✅ Cast — light self-heal, verified |
-| Death Strike | `blood-grimoire/death-strike` | ✅ Cast — heavy self-heal, verified |
-| Hysteria | `blood-grimoire/hysteria` | ✅ Cast — budgeted overclock, verified |
-| Will of the Necropolis | `blood-grimoire/will-of-the-necropolis` | ✅ Cast — degraded-mode guard, verified |
+| Mark of Blood | `blood-grimoire/mark-of-blood` | ✅ Cast — provenance stamper |
+| Scent of Blood | `blood-grimoire/scent-of-blood` | ✅ Cast — detection sniffer |
+| Bloodworms | `blood-grimoire/bloodworms` | ✅ Cast — swarm row-checkers |
+| Blood Strike | `blood-grimoire/blood-strike` | ✅ Cast — core kernel |
+| Heart Strike | `blood-grimoire/heart-strike` | ✅ Cast — cleaving kernel |
+| Blood Tap | `blood-grimoire/blood-tap` | ✅ Cast — conversion tap |
+| Vampiric Blood | `blood-grimoire/vampiric-blood` | ✅ Cast — surge governor |
+| Blood Boil | `blood-grimoire/blood-boil` | ✅ Cast — batch purge |
+| Blood Presence | `blood-grimoire/blood-presence` | ✅ Cast — stance reader |
+| Dancing Rune Weapon | `blood-grimoire/dancing-rune-weapon` | ✅ Cast — shadow twin |
+| Rune Tap | `blood-grimoire/rune-tap` | ✅ Cast — light self-heal |
+| Death Strike | `blood-grimoire/death-strike` | ✅ Cast — heavy self-heal |
+| Hysteria | `blood-grimoire/hysteria` | ✅ Cast — budgeted overclock |
+| Will of the Necropolis | `blood-grimoire/will-of-the-necropolis` | ✅ Cast — degraded-mode guard |
 
 The full census stands in `GRIMOIRE.md` and `agents.json`. The census holds 65 spells. 49 spells stand cast across three writings. The count stands on 2026-12-25.
 
@@ -106,6 +118,9 @@ The full census stands in `GRIMOIRE.md` and `agents.json`. The census holds 65 s
 - **REPORT.md** — the founding deep dive: hands-on verification of Blood 0.0.23 — install, effects, the capability-lockdown replication, Python interop (pipe + C ABI), timings, and the honest limits.
 - **COVERAGE.md** — the coverage matrix: each coverage area, its status at its proven scope, and the evidence class under the claim.
 - **STRATEGY.md** — the strategy: the layered architecture, the maturity ladder, and the phases.
+- **STATUS.md** — the current state of the book, generated from its own records by `tools/gen_status.py`. Do not hand-edit it.
+- **EVIDENCE.md** — the evidence-integrity rule: an incomplete result is an acceptable outcome; an invented receipt is an integrity failure.
+- **SECURITY.md** — the security policy: how to report a vulnerability, and who holds final authorization.
 - **welcome/** — the greeting as a running Blood program. Its output stands at the top of this page.
 - **tools/check_registry.py** — the census checker. `agents.json` is the one canonical registry. The script prints the census from the registry and names any count in this book that disagrees. Run it after any cast, inscription, or authorization change: `python3 tools/check_registry.py`.
 
@@ -128,7 +143,7 @@ Projects of the court that are not spells:
 
 ## The law
 
-Blood is early pre-alpha: no backward compatibility before 1.0, an ownership checker with known gaps, and unaudited cryptography/TLS. Everything in this book is **laboratory work** — no keys, no payments, no production, no real secrets. Claims are only what the receipts show.
+Blood is early pre-alpha: no backward compatibility before 1.0, an ownership checker with known gaps, and unaudited cryptography/TLS. The Grimoire's own tools are **laboratory work** — no keys, no payments, no production, no real secrets. The wider court work runs in the operating categories above, and the Cartridge House issues on XRPL mainnet under house-controlled issuance, with its limits stated in its own record. Claims are only what the receipts show.
 
 A declaration is not an enforcement. Each spell's page states what the compiler enforces, what the environment enforces, and what stands on discipline alone. CAST is a statement about evidence. CAST is not qualified, and CAST is not authorized.
 
