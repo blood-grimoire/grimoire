@@ -2,7 +2,7 @@
   "name": "blood-grimoire",
   "org": "https://github.com/blood-grimoire",
   "language": "Blood (https://github.com/anomalyco/blood)",
-  "law": "laboratory only: no keys, no payments, no production, no real secrets",
+  "law": "Laboratory tools stand under the lab law: no keys, no payments, no production, no real secrets. The Cartridge House operates separately on XRPL mainnet under house-controlled issuance - see README.md, Operating categories.",
   "spells": [
     {
       "name": "mark-of-blood",
