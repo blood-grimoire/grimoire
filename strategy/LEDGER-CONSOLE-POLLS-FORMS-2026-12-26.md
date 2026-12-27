@@ -250,3 +250,50 @@ costs and limits of is worse than no poll:
 
 Draft only. Nothing here is built, and nothing here
 authorizes building it.
+
+## Rulings — leans locked (Mike, 2026-12-26)
+
+Mike ruled on 2026-12-26 (16:31 PT), on this note:
+
+> "Lock in your leans and lets park this for after castle."
+
+Effect of the ruling: Alfred's leans on the four open
+questions above are locked in as the working answers.
+They stand as the program's answers unless and until
+Mike flips one — each remains flippable by Mike at
+any time. The polls/forms lane is PARKED until after
+the Castle program: no further work, no build, until
+Mike un-parks it.
+
+The locked leans:
+
+1. **Definition format: ONE format for polls and
+   forms.** The note's own thesis: a poll and a form
+   differ only in what the reader does (tally vs
+   table). Two formats would fork the definition
+   machinery for a reader-side difference. One
+   definition kind; the reader decides.
+2. **Default ballot: HOUSE-WRITTEN behind the "prove
+   it's you" SignIn door.** The door is what gives one
+   ballot per proven wallet; eligibility fencing only
+   works when the house writes; and house issuance
+   keeps trails uniform for tallies. Direct-cast
+   remains the mode for open polls where Sybil
+   participation is accepted and priced honestly. The
+   ~101-drops-per-ballot house cost stands as recorded
+   in the note.
+3. **Totals display: a SanguineOS window FIRST.** The
+   totals are game-world data, and the players are
+   already in SanguineOS — a "tally" window beside the
+   other ledger instruments. A standalone public page
+   is a later reuse of the same reader, when there is
+   an audience reason for one.
+4. **Packaging: a SEPARATE APPLICATION on top of the
+   frozen Ledger Console.** The console's freeze
+   (today, with provenance) is not re-opened for an
+   unproven application. Polls/forms consume the
+   console as-is; a future console v-next may absorb
+   patterns the application proves.
+
+**Parked.** This lane resumes only on Mike's word,
+after Castle.
