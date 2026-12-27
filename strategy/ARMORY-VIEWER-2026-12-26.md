@@ -144,3 +144,68 @@ charcoal/violet · Mage crimson/ember · Cleric ivory/gold.
   dependency the Cartridge Loader already carries in production. If the
   trail read fails, the sheet still renders from the house derivation
   and the page says the trail read is unavailable.
+
+---
+
+## Addendum — tap-through + dark mode · 2026-12-26
+
+**Tap-through: PASSED.** Mike opened Primus's card in the SanguineOS
+window and ruled it on sight — *"hahaa thats great!"* — and in the same
+breath ordered the follow-up: *"we need a dark mode LOL."*
+
+**Dark mode: SHIPPED the same evening — awaiting Mike's tap-through.**
+Both surfaces, one shared core, as before:
+
+- **Core:** `armory-core.js` is now 25,487 B, sha256
+  `749ea81a…86a6b`. It adds per-class dark palettes
+  (`ARMORY_DARK_PALETTES`), a dark skin tone, and theme helpers keyed on
+  `localStorage["armory-theme"]`. `armoryAvatarSVG` /
+  `armoryFigureParams` take an optional theme argument; with no theme
+  or `"light"` the output is the shipped rendering, byte for byte.
+- **Standalone page** (42,137 B, sha256 `4b7e7e60…87160`, apex + www
+  byte-identical): the whole stylesheet runs on variables — page
+  background, panels, stat text, banners (including the ceremony-era
+  notice), roster cards, inputs, state box, and the avatar backdrop all
+  follow the theme. A toggle button sits in the page toolbar. A
+  pre-paint script applies the stored choice (or the media preference)
+  before first paint, so there is no flash of the wrong theme.
+- **SanguineOS window:** the same core embedded verbatim (extracted
+  from the edited desktop and verified byte-identical to the shared
+  file), eleven dark rules scoped to `.armory-window` only — no other
+  window is touched — and a "Dark mode / Light mode" toggle beside the
+  Terramike and Primus roster buttons. Desktop now 816,100 B, sha256
+  `b9c488ef…df20`, apex + www byte-identical. `/play` (`11793089…`) and
+  `/castle` (`1ca2ba20…`) verified byte-unchanged across the deploy.
+  Rollbacks saved before firing:
+  `rollbacks/desktop-pre-armory-dark-2026-12-26.html`,
+  `rollbacks/worker-pre-armory-dark-2026-12-26.js`.
+
+**Defaults and persistence.** One stored choice (`armory-theme`) is
+shared by both surfaces and survives reloads; choosing a theme writes
+it, merely opening a surface does not. Before any stored choice: the
+standalone page follows `prefers-color-scheme`; the SanguineOS window
+defaults to dark under the Sanguine skin and light under the Mac skin.
+Toggling redraws the shown character in the new theme.
+
+**Theme is presentation, not identity.** The same sheet produces the
+same avatar geometry in both themes — only palette values change.
+Verified: with fill/stroke colors stripped, the light and dark SVGs
+are identical for Terramike and Primus on the standalone surface.
+Avatar hashes (full): Terramike light
+`c6a703db4d75780cd4b389c405ee9d4187b54b45992342a6f8be17eabb2e3668`
+— **byte-identical to the pre-change hash in the record above** —
+dark `7df1420d91d38b19a7d4d35b490d801eef078064241790f29a23edfd4c2facb5`;
+Primus light
+`dba87fdaa590852c3014e8b367ee651e878cf43e10394b043beeaca920ea38b1`,
+dark `1a3797342ceb03d3fb26b368c25e3d965c008bf64e96e1f31bfc882220aeb190`.
+
+**Proofs.** Standalone DOM harness (linkedom): 20/20 — default follows
+the media preference both ways, a stored choice wins over the media
+preference, defaults never persist, toggling persists and redraws,
+Terramike and Primus render in both themes with geometry identical
+across themes, Primus's provenance banner intact, empty state intact.
+The desktop's embedded core was verified byte-identical to the shared
+core in source before deploy, and the deployed desktop and standalone
+page were verified byte-identical at apex + www after deploy. The
+no-raster limit from the first build stands: the dark look's visual
+verdict is Mike's tap-through.
