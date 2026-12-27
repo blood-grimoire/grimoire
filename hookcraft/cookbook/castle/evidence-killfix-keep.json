@@ -1,0 +1,98 @@
+{
+ "chapter": "castle-kill-fix",
+ "stage": "keep-reinstall",
+ "network": "xahau-testnet",
+ "keep": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+ "steps": [
+  {
+   "name": "reinstallFixedModule",
+   "hash": "15682B9E044BA5D4022A5A2A7A33BA5F4162876E144D0501D704246D8E4E17E0",
+   "result": "tesSUCCESS",
+   "ledger": 15281951,
+   "account": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+   "destination": null,
+   "amount": null,
+   "executions": []
+  },
+  {
+   "name": "regressionPaymentToALW1",
+   "hash": "7689930466E914A7A91E1B23B366037E67DB9796A2878A8B8357B9BEBBFA781D",
+   "result": "tesSUCCESS",
+   "ledger": 15281953,
+   "account": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+   "destination": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+   "amount": "1000000",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 2,
+     "HookEmitCount": 0
+    },
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  }
+ ],
+ "subject": "standing Keep: fixed ribcage reinstall, configuration preserved, KILL disarmed throughout",
+ "before": [
+  {
+   "HookHash": "AE6321FD0FA9E514468B1659657C2849066AA7A24B2C6E35C3E02D98B91B4248",
+   "HookParameters": [
+    {
+     "name": "ALW1",
+     "value": "168840FE4001951012D7C7346D6E9915E1CFBA9F"
+    },
+    {
+     "name": "ALW2",
+     "value": "9C0DA75C37FDD5FD749F8A02C04FA35C5716C55D"
+    },
+    {
+     "name": "ALW3",
+     "value": "7D0321D8299C5C413B34B7A0DA34EE57623351A1"
+    },
+    {
+     "name": "DCAP",
+     "value": "0000000005F5E100"
+    },
+    {
+     "name": "KILL",
+     "value": "00"
+    },
+    {
+     "name": "MAXTX",
+     "value": "00000000017D7840"
+    }
+   ]
+  }
+ ],
+ "beforeBalance": "902285340",
+ "after": [
+  {
+   "HookHash": "7DC067712B412A1DCBA85A6577C80392B2E8DD13D99A1E30CD61E3D286AF8DD8",
+   "HookParameters": [
+    {
+     "name": "ALW1",
+     "value": "168840FE4001951012D7C7346D6E9915E1CFBA9F"
+    },
+    {
+     "name": "ALW2",
+     "value": "9C0DA75C37FDD5FD749F8A02C04FA35C5716C55D"
+    },
+    {
+     "name": "ALW3",
+     "value": "7D0321D8299C5C413B34B7A0DA34EE57623351A1"
+    },
+    {
+     "name": "KILL",
+     "value": "0000000000000000"
+    }
+   ]
+  }
+ ],
+ "keepBalanceEnd": "896173584"
+}

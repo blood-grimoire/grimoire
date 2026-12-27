@@ -1,0 +1,214 @@
+{
+ "chapter": "castle-kill-fix",
+ "stage": "kill-fix-drill",
+ "network": "xahau-testnet",
+ "accounts": {
+  "keep": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+  "gatehouse": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+  "dispenser": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+  "reserve": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+  "watchtower": "rhoLA1eEDtmwzmbanx5doqtcp8cqGu2beX",
+  "keeper": "r3wLYQY9ssCenopyHBrULFoYmGZT8Nec7R",
+  "splitter": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+  "sponsor": "rG7DzxzpVfudNr4GdGRifd79homW7R8EB3",
+  "dualvault": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+  "approver": "rP43kjCouHsmbzahoFrnebQQ6izZ1WRcBt",
+  "vigilvault": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+  "vigilowner": "raNoK83RxCmF7US49b859PP2GJPauk8AJ8",
+  "vigilbenf": "rsK4ibX3rCzA79GUBMH9fZtUDwJzpQrs5u",
+  "claimant1": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8",
+  "claimant2": "rwpmChaLayZGEADGKzgrKkXMZs5eS9dwkJ",
+  "sybil1": "rGaTAZWPQwqgwqReoM51so3TLb4e5TgQ49",
+  "sybil2": "rE3LcCEAmQvwTgLbyQHk3gAtc68WMqbcAL",
+  "sybil3": "rh5WnhbkxSD69xZdBzFknD64K7uYMrossY",
+  "attacker": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+  "sacdisp": "rs6KKDJFzYSeqLsrX4aVkdnTSac82oHFPv",
+  "gatehouse2": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+  "topup": "rE76RdqmhhQVUm93DrC3PaACogFrhyxSLF",
+  "operator": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh",
+  "cagekeep": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+  "claimant3": "rE1Lubp6yTbGBtP1hken15gpSntX8ykraH"
+ },
+ "steps": [
+  {
+   "name": "installFixedNoKillParam",
+   "hash": "9949E977077897178A97B9A26AB3606F1D0F8DD63F5402A0711F34D503B123CC",
+   "result": "tesSUCCESS",
+   "ledger": 15281923,
+   "account": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+   "destination": null,
+   "amount": null,
+   "executions": []
+  },
+  {
+   "name": "readback:noKill",
+   "hooks": [
+    {
+     "HookHash": "7DC067712B412A1DCBA85A6577C80392B2E8DD13D99A1E30CD61E3D286AF8DD8",
+     "HookParameters": []
+    }
+   ]
+  },
+  {
+   "name": "payWithKillParamAbsent",
+   "hash": "1EEBC4E9548B8D2641A42ECC5B73648912C737F121E09A908A6089FE95F7F1FC",
+   "result": "tesSUCCESS",
+   "ledger": 15281925,
+   "account": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+   "destination": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh",
+   "amount": "1000000",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 3,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "name": "installFixedKillZero",
+   "hash": "E99846300AB0FA7F0451157DA3212B611A577FAF0E944F42511F31A319DA5705",
+   "result": "tesSUCCESS",
+   "ledger": 15281926,
+   "account": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+   "destination": null,
+   "amount": null,
+   "executions": []
+  },
+  {
+   "name": "readback:killZero",
+   "hooks": [
+    {
+     "HookHash": "7DC067712B412A1DCBA85A6577C80392B2E8DD13D99A1E30CD61E3D286AF8DD8",
+     "HookParameters": [
+      {
+       "name": "KILL",
+       "value": "0000000000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "payWithKillZero",
+   "hash": "DDA87A38970EE60351EB286586CB50BD3C9AAFEA6B7237E501F420FD37C72DA5",
+   "result": "tesSUCCESS",
+   "ledger": 15281928,
+   "account": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+   "destination": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh",
+   "amount": "1000000",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 3,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "name": "armKill",
+   "hash": "4E2EFD3FD207C972E9C35ADEE384A9D613BDE443576F602C371215CCEC42631B",
+   "result": "tesSUCCESS",
+   "ledger": 15281930,
+   "account": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+   "destination": null,
+   "amount": null,
+   "executions": [],
+   "note": "the arming SetHook: a parameter change by the account's own signing authority; its validated ledger is the arming effective ledger"
+  },
+  {
+   "name": "readback:armed",
+   "hooks": [
+    {
+     "HookHash": "7DC067712B412A1DCBA85A6577C80392B2E8DD13D99A1E30CD61E3D286AF8DD8",
+     "HookParameters": [
+      {
+       "name": "KILL",
+       "value": "0000000000000001"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "payWhileArmed",
+   "hash": "9098C47B62A6D77FF150FE16E6443A1285DBD6DC6FC81C0A48D5871D85EBF47F",
+   "result": "tecHOOK_REJECTED",
+   "ledger": 15281932,
+   "account": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+   "destination": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh",
+   "amount": "1000000",
+   "executions": [
+    {
+     "HookReturnCode": "1",
+     "HookReturnString": "kill switch on",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "name": "incomingWhileArmed",
+   "hash": "9CE4FDC087DE81A6B41CCB98FE867DDE13C5D215D983717AC86A051942A44F75",
+   "result": "tesSUCCESS",
+   "ledger": 15281934,
+   "account": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh",
+   "destination": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+   "amount": "1000",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 0,
+     "HookEmitCount": 0
+    }
+   ]
+  },
+  {
+   "name": "disarmKill",
+   "hash": "6745C8533F14F0D7144886BB9426820C4B897D46354D07700A27E6A5A57BC768",
+   "result": "tesSUCCESS",
+   "ledger": 15281936,
+   "account": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+   "destination": null,
+   "amount": null,
+   "executions": []
+  },
+  {
+   "name": "readback:disarmed",
+   "hooks": [
+    {
+     "HookHash": "7DC067712B412A1DCBA85A6577C80392B2E8DD13D99A1E30CD61E3D286AF8DD8",
+     "HookParameters": [
+      {
+       "name": "KILL",
+       "value": "0000000000000000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "payAfterDisarm",
+   "hash": "1117B174B5A77001A6840FFCEF6248401E63F54F4C8B741EBC4DB8D1041482B5",
+   "result": "tesSUCCESS",
+   "ledger": 15281938,
+   "account": "rDYabnAgM34VEdQ1dWjfr6Y4YTVw9A2tUf",
+   "destination": "rnD2yi27Rw7rDWZcFXkPMW9BSZBUc1Bjxh",
+   "amount": "1000000",
+   "executions": [
+    {
+     "HookReturnCode": "0",
+     "HookReturnString": "ok",
+     "HookStateChangeCount": 3,
+     "HookEmitCount": 0
+    }
+   ]
+  }
+ ],
+ "subject": "sacrificial account cagekeep; fixed ribcage module (HookHash 7DC06771…)",
+ "module": "/home/hatch/workspace/grimoire-public/grimoire/hookcraft/cookbook/ribcage/module.wasm",
+ "cagekeepBalanceEnd": "953507280"
+}

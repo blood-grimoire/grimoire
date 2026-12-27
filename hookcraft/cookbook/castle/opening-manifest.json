@@ -1,0 +1,503 @@
+{
+ "name": "Bloodhook Castle — opening manifest (CASTLE-07 freeze)",
+ "season": 1,
+ "network": "xahau-testnet",
+ "networkId": 21338,
+ "namespace": "DD3A53817945ECAFD78A2BA6EB90D4B3A71F57BEABBA0984C2E92A375C154451",
+ "nodeVersion": "2026.10.16-tmp-dev",
+ "seasonOpeningLedger": 15269648,
+ "seasonOpeningHash": "77AC9AB9834DE6B65DBDC5DDD240E7EF0ABA9F1265473F7331DA89C1786191A6",
+ "freezeLedger": 15281988,
+ "freezeHash": "92AFA9EF520D7121CAF36EF676A7A119D7EE73B40E463103048018D50A1016F1",
+ "verifierInterval": {
+  "fromLedgerExclusive": 15269648,
+  "toLedgerInclusive": 15281988
+ },
+ "classificationVersion": "castle-rev2-verifier/1.0 (invariant Revision 2, SOL review §4 as adopted 2026-12-26)",
+ "nodeLimitations": [
+  "Single node (xahau-test.net, build 2026.10.16-tmp-dev) is the only ledger source; triangulation is across transports (WebSocket + JSON-RPC) and the receipt checker, not across nodes.",
+  "ledger_entry hook_def is an unknown option on this node build: HookDefinition objects cannot be read; effective parameters are reconstructed from the governing SetHook transaction plus the account entry's stored parameters.",
+  "account_objects Hook entries on this node omit HookOn/HookCanEmit fields; trigger and emission configuration is evidenced by the governing SetHook payload (HookOn = 0x00…00, fire-on-all) and by observed behavior.",
+  "SetHook and emitted transactions carry no HookExecutions in this node's metadata; emission classification keys on EmitDetails and transaction shape, never on executions."
+ ],
+ "seasonLimits": {
+  "valveV1": {
+   "drip": 1000000,
+   "cap": 3,
+   "per": 86400,
+   "claimTag": 3
+  },
+  "portcullis": {
+   "drip": 1000000,
+   "cap": 3,
+   "per": 86400,
+   "knockExact": 1000,
+   "seasonCapTotal": 100000000,
+   "seasonCapInModule": 88000000,
+   "preAuthorizedUnderValveV1": 12000000,
+   "season": 1,
+   "minReserve": 2000000,
+   "maxEmissionFee": 100000,
+   "claimTag": 3,
+   "operatorKnockOpenTag": 76,
+   "operatorKnockCloseTag": 77
+  },
+  "toll": {
+   "amount": 1000000,
+   "tag": 20261226
+  },
+  "ribcage": {
+   "maxtx": 25000000,
+   "dcap": 100000000,
+   "kill": "be64(0) — disarmed"
+  },
+  "hourglass": {
+   "unlockRippleTime": 852247511
+  },
+  "seasonDays": 7,
+  "dispenserLifecycleAtFreeze": "CLOSED (operator close knock validated at ledger 15270963; authorization-close = settlement-close)"
+ },
+ "authorizedFundingPaths": [
+  "sponsor -> any Castle account (court funding; faucet-sourced)",
+  "keeper -> Castle accounts (court top-ups, incl. the vigil re-arm top-up)",
+  "keep -> dispenser / reserve / gatehouseRetired (funding through the cage; build-1 tranches 30M / 30M / 11M, TOT 71,000,000)",
+  "keep -> dispenser (KILL-fix regression payment, 1,000,000, 2026-12-27)",
+  "splitter -> keep / dispenser / reserve (TRANSFUSION 50/30/20 emissions)",
+  "sponsor -> gatehouseRetired (CASTLE-05 settlement top-up attempt, 5,000,000 — refunded by TOLL as a refundable inbound; see build-2 record)"
+ ],
+ "accounts": {
+  "keep": {
+   "address": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+   "balanceAtOpen": "995000000",
+   "balanceAtFreeze": "896173584",
+   "accountFlags": 0,
+   "ownerCount": 7,
+   "sequenceAtFreeze": 851642546,
+   "signerListPresent": false,
+   "hooks": [
+    {
+     "hookHash": "7DC067712B412A1DCBA85A6577C80392B2E8DD13D99A1E30CD61E3D286AF8DD8",
+     "entryParameters": {
+      "ALW1": "168840FE4001951012D7C7346D6E9915E1CFBA9F",
+      "ALW2": "9C0DA75C37FDD5FD749F8A02C04FA35C5716C55D",
+      "ALW3": "7D0321D8299C5C413B34B7A0DA34EE57623351A1",
+      "KILL": "0000000000000000"
+     },
+     "governingSetHook": {
+      "setHookTx": "15682B9E044BA5D4022A5A2A7A33BA5F4162876E144D0501D704246D8E4E17E0",
+      "validatedLedger": 15281951,
+      "signer": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+      "hookOn": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hookNamespace": "DD3A53817945ECAFD78A2BA6EB90D4B3A71F57BEABBA0984C2E92A375C154451",
+      "hookApiVersion": 0,
+      "flags": 1,
+      "createCodeHookHash": "7DC067712B412A1DCBA85A6577C80392B2E8DD13D99A1E30CD61E3D286AF8DD8",
+      "installedParameters": {
+       "ALW1": "168840FE4001951012D7C7346D6E9915E1CFBA9F",
+       "ALW2": "9C0DA75C37FDD5FD749F8A02C04FA35C5716C55D",
+       "ALW3": "7D0321D8299C5C413B34B7A0DA34EE57623351A1",
+       "DCAP": "0000000005F5E100",
+       "MAXTX": "00000000017D7840",
+       "KILL": "0000000000000000"
+      }
+     },
+     "effectiveParameters": {
+      "ALW1": "168840FE4001951012D7C7346D6E9915E1CFBA9F",
+      "ALW2": "9C0DA75C37FDD5FD749F8A02C04FA35C5716C55D",
+      "ALW3": "7D0321D8299C5C413B34B7A0DA34EE57623351A1",
+      "DCAP": "0000000005F5E100",
+      "MAXTX": "00000000017D7840",
+      "KILL": "0000000000000000"
+     }
+    }
+   ]
+  },
+  "gatehouseStanding": {
+   "address": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+   "balanceAtOpen": null,
+   "balanceAtFreeze": "1006999920",
+   "accountFlags": 0,
+   "ownerCount": 4,
+   "sequenceAtFreeze": 851643111,
+   "signerListPresent": false,
+   "hooks": [
+    {
+     "hookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24",
+     "entryParameters": {
+      "AMT": "00000000000F4240",
+      "DTAG": "000000000135296A"
+     },
+     "governingSetHook": {
+      "setHookTx": "8C163E2A1D1EAE68B5BB208FD56527EBD4D29271D65CBD752B86ECBCADD9E707",
+      "validatedLedger": 15269810,
+      "signer": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+      "hookOn": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hookNamespace": "DD3A53817945ECAFD78A2BA6EB90D4B3A71F57BEABBA0984C2E92A375C154451",
+      "hookApiVersion": 0,
+      "flags": 1,
+      "createCodeHookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24",
+      "installedParameters": {
+       "AMT": "00000000000F4240",
+       "DTAG": "000000000135296A"
+      }
+     },
+     "effectiveParameters": {
+      "AMT": "00000000000F4240",
+      "DTAG": "000000000135296A"
+     }
+    }
+   ]
+  },
+  "gatehouseRetired": {
+   "address": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+   "balanceAtOpen": null,
+   "balanceAtFreeze": "2390009",
+   "accountFlags": 0,
+   "ownerCount": 3,
+   "sequenceAtFreeze": 851642654,
+   "signerListPresent": false,
+   "hooks": [
+    {
+     "hookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24",
+     "entryParameters": {
+      "AMT": "00000000000F4240",
+      "DTAG": "000000000135296A"
+     },
+     "governingSetHook": {
+      "setHookTx": "E294DE4C64F029900C0F26A92FA59D088A6F6625D599C0CA38529B68675F39EA",
+      "validatedLedger": 15269659,
+      "signer": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+      "hookOn": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hookNamespace": "DD3A53817945ECAFD78A2BA6EB90D4B3A71F57BEABBA0984C2E92A375C154451",
+      "hookApiVersion": 0,
+      "flags": 1,
+      "createCodeHookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24",
+      "installedParameters": {
+       "AMT": "00000000000F4240",
+       "DTAG": "000000000135296A"
+      }
+     },
+     "effectiveParameters": {
+      "AMT": "00000000000F4240",
+      "DTAG": "000000000135296A"
+     }
+    }
+   ]
+  },
+  "dispenser": {
+   "address": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+   "balanceAtOpen": null,
+   "balanceAtFreeze": "12845574",
+   "accountFlags": 0,
+   "ownerCount": 17,
+   "sequenceAtFreeze": 851642667,
+   "signerListPresent": false,
+   "hooks": [
+    {
+     "hookHash": "A377520926271EAA437BA318C66EA0A84E5DCE692DE37407DF2FC6DBBFA22BE4",
+     "entryParameters": {},
+     "governingSetHook": {
+      "setHookTx": "F62500BB8893E7309FBF6D4BC81C6446B6D8819D1A29C51C8AE8E707C7A47862",
+      "validatedLedger": 15270959,
+      "signer": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+      "hookOn": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hookNamespace": "DD3A53817945ECAFD78A2BA6EB90D4B3A71F57BEABBA0984C2E92A375C154451",
+      "hookApiVersion": 0,
+      "flags": 1,
+      "createCodeHookHash": "A377520926271EAA437BA318C66EA0A84E5DCE692DE37407DF2FC6DBBFA22BE4",
+      "installedParameters": {
+       "CAP": "0000000000000003",
+       "PER": "0000000000015180",
+       "DRIP": "00000000000F4240",
+       "KNOCK": "00000000000003E8",
+       "SCAP": "00000000053EC600",
+       "SEASON": "0000000000000001",
+       "OPENAT": "0000000000000000",
+       "CLOSEAT": "0000000000000000",
+       "MINRES": "00000000001E8480",
+       "MAXFEE": "00000000000186A0",
+       "OPER": "2E41DC26A7741927D4DCFE3D5BDA59EED77EE5F3"
+      }
+     },
+     "effectiveParameters": {
+      "CAP": "0000000000000003",
+      "PER": "0000000000015180",
+      "DRIP": "00000000000F4240",
+      "KNOCK": "00000000000003E8",
+      "SCAP": "00000000053EC600",
+      "SEASON": "0000000000000001",
+      "OPENAT": "0000000000000000",
+      "CLOSEAT": "0000000000000000",
+      "MINRES": "00000000001E8480",
+      "MAXFEE": "00000000000186A0",
+      "OPER": "2E41DC26A7741927D4DCFE3D5BDA59EED77EE5F3"
+     }
+    }
+   ]
+  },
+  "reserve": {
+   "address": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+   "balanceAtOpen": null,
+   "balanceAtFreeze": "26945967",
+   "accountFlags": 0,
+   "ownerCount": 2,
+   "sequenceAtFreeze": 851642672,
+   "signerListPresent": false,
+   "hooks": [
+    {
+     "hookHash": "0CED246D3C132555AE7A97292BE0E7946A08BCC28E8C0178D195DDFA138190DA",
+     "entryParameters": {
+      "UNLOCK": "0000000032CC43D7"
+     },
+     "governingSetHook": {
+      "setHookTx": "E41757446E3F98BB492744F34989B4DAF3CD6D5A8898E72284DB7F98B558F3C4",
+      "validatedLedger": 15269675,
+      "signer": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+      "hookOn": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hookNamespace": "DD3A53817945ECAFD78A2BA6EB90D4B3A71F57BEABBA0984C2E92A375C154451",
+      "hookApiVersion": 0,
+      "flags": 1,
+      "createCodeHookHash": "0CED246D3C132555AE7A97292BE0E7946A08BCC28E8C0178D195DDFA138190DA",
+      "installedParameters": {
+       "UNLOCK": "0000000032CC43D7"
+      }
+     },
+     "effectiveParameters": {
+      "UNLOCK": "0000000032CC43D7"
+     }
+    }
+   ]
+  },
+  "watchtower": {
+   "address": "rhoLA1eEDtmwzmbanx5doqtcp8cqGu2beX",
+   "balanceAtOpen": "1000000000",
+   "balanceAtFreeze": "1000504000",
+   "accountFlags": 0,
+   "ownerCount": 5,
+   "sequenceAtFreeze": 851642541,
+   "signerListPresent": false,
+   "hooks": [
+    {
+     "hookHash": "E664FE3112538E519AFCFE31A29613EB4A8E6A2DEDFDBB5963136F0FB4F79E99",
+     "entryParameters": {
+      "UPD": "4E8CEFC19DDA356A8A2DDC8ADD2CA81D0FCD29A2"
+     },
+     "governingSetHook": {
+      "setHookTx": "C9849BCD78EAEF6F2BB3E96CE7799BE504A48E5D70075C7422CF6F3CA7148BA3",
+      "validatedLedger": 15269677,
+      "signer": "rhoLA1eEDtmwzmbanx5doqtcp8cqGu2beX",
+      "hookOn": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hookNamespace": "DD3A53817945ECAFD78A2BA6EB90D4B3A71F57BEABBA0984C2E92A375C154451",
+      "hookApiVersion": 0,
+      "flags": 1,
+      "createCodeHookHash": "E664FE3112538E519AFCFE31A29613EB4A8E6A2DEDFDBB5963136F0FB4F79E99",
+      "installedParameters": {
+       "UPD": "4E8CEFC19DDA356A8A2DDC8ADD2CA81D0FCD29A2",
+       "MIN": "00000000000F4240",
+       "MAX": "0000000000989680",
+       "BPS": "00000000000003E8"
+      }
+     },
+     "effectiveParameters": {
+      "UPD": "4E8CEFC19DDA356A8A2DDC8ADD2CA81D0FCD29A2",
+      "MIN": "00000000000F4240",
+      "MAX": "0000000000989680",
+      "BPS": "00000000000003E8"
+     }
+    }
+   ]
+  },
+  "splitter": {
+   "address": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+   "balanceAtOpen": "1000000000",
+   "balanceAtFreeze": "994835861",
+   "accountFlags": 0,
+   "ownerCount": 8,
+   "sequenceAtFreeze": 851642552,
+   "signerListPresent": false,
+   "hooks": [
+    {
+     "hookHash": "9026F52E3CD2EEED604854AACCFC376E8883A34A135D9BE0D9845BA77A6E89BF",
+     "entryParameters": {
+      "DST1": "8A2632B3019A848670CD44F53FEBE12D40BE99C4",
+      "DST2": "168840FE4001951012D7C7346D6E9915E1CFBA9F",
+      "DST3": "9C0DA75C37FDD5FD749F8A02C04FA35C5716C55D",
+      "MIN": "00000000000F4240",
+      "PCT1": "32",
+      "PCT2": "1E",
+      "PCT3": "14"
+     },
+     "governingSetHook": {
+      "setHookTx": "11116DB46E6EB77CC81C2242CC916D947427767119BCADCF6F9E1E49762EB3BE",
+      "validatedLedger": 15269681,
+      "signer": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+      "hookOn": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hookNamespace": "DD3A53817945ECAFD78A2BA6EB90D4B3A71F57BEABBA0984C2E92A375C154451",
+      "hookApiVersion": 0,
+      "flags": 1,
+      "createCodeHookHash": "9026F52E3CD2EEED604854AACCFC376E8883A34A135D9BE0D9845BA77A6E89BF",
+      "installedParameters": {
+       "DST1": "8A2632B3019A848670CD44F53FEBE12D40BE99C4",
+       "PCT1": "32",
+       "DST2": "168840FE4001951012D7C7346D6E9915E1CFBA9F",
+       "PCT2": "1E",
+       "DST3": "9C0DA75C37FDD5FD749F8A02C04FA35C5716C55D",
+       "PCT3": "14",
+       "MIN": "00000000000F4240"
+      }
+     },
+     "effectiveParameters": {
+      "DST1": "8A2632B3019A848670CD44F53FEBE12D40BE99C4",
+      "PCT1": "32",
+      "DST2": "168840FE4001951012D7C7346D6E9915E1CFBA9F",
+      "PCT2": "1E",
+      "DST3": "9C0DA75C37FDD5FD749F8A02C04FA35C5716C55D",
+      "PCT3": "14",
+      "MIN": "00000000000F4240"
+     }
+    }
+   ]
+  },
+  "dualvault": {
+   "address": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+   "balanceAtOpen": "1000000000",
+   "balanceAtFreeze": "978782144",
+   "accountFlags": 0,
+   "ownerCount": 5,
+   "sequenceAtFreeze": 851642567,
+   "signerListPresent": false,
+   "hooks": [
+    {
+     "hookHash": "2368EDEC288A149FA5F39050E1894181453EA54EDDF88DED1419FF9C1A35AD4F",
+     "entryParameters": {
+      "APPR": "F551F9A727290D97C52B2DBDA47CC09F2603AECA",
+      "THRESH": "0000000000989680",
+      "WIN": "0000000000000E10"
+     },
+     "governingSetHook": {
+      "setHookTx": "D6F99C5D3FA77E44AB41BB9CFD3C8498D4EE2B3633652959A14A1D56AE16EBF8",
+      "validatedLedger": 15269686,
+      "signer": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+      "hookOn": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hookNamespace": "DD3A53817945ECAFD78A2BA6EB90D4B3A71F57BEABBA0984C2E92A375C154451",
+      "hookApiVersion": 0,
+      "flags": 1,
+      "createCodeHookHash": "2368EDEC288A149FA5F39050E1894181453EA54EDDF88DED1419FF9C1A35AD4F",
+      "installedParameters": {
+       "THRESH": "0000000000989680",
+       "APPR": "F551F9A727290D97C52B2DBDA47CC09F2603AECA",
+       "WIN": "0000000000000E10"
+      }
+     },
+     "effectiveParameters": {
+      "THRESH": "0000000000989680",
+      "APPR": "F551F9A727290D97C52B2DBDA47CC09F2603AECA",
+      "WIN": "0000000000000E10"
+     }
+    }
+   ]
+  },
+  "vigilvault": {
+   "address": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+   "balanceAtOpen": "1000000000",
+   "balanceAtFreeze": "2000990",
+   "accountFlags": 0,
+   "ownerCount": 5,
+   "sequenceAtFreeze": 851642574,
+   "signerListPresent": false,
+   "hooks": [
+    {
+     "hookHash": "24F909DBC18D081E2D4976E4B8313DA8D1B92DF2D69EED216CB212B935A5C1B6",
+     "entryParameters": {
+      "BENF": "1969FB8AF8D7B7F5C1E787288D8EFD4D67CC80F8",
+      "OWNER": "3974B49EE461DBA29ADE97A32830FCF04E0FB216"
+     },
+     "governingSetHook": {
+      "setHookTx": "0125E6B1C73C02F9CA572714C1A7FC34F17EF06D787239B6215E1C0D7693D57C",
+      "validatedLedger": 15269688,
+      "signer": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+      "hookOn": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hookNamespace": "DD3A53817945ECAFD78A2BA6EB90D4B3A71F57BEABBA0984C2E92A375C154451",
+      "hookApiVersion": 0,
+      "flags": 1,
+      "createCodeHookHash": "24F909DBC18D081E2D4976E4B8313DA8D1B92DF2D69EED216CB212B935A5C1B6",
+      "installedParameters": {
+       "OWNER": "3974B49EE461DBA29ADE97A32830FCF04E0FB216",
+       "BENF": "1969FB8AF8D7B7F5C1E787288D8EFD4D67CC80F8",
+       "EXP": "0000000000000078",
+       "KEEP": "00000000001E8480"
+      }
+     },
+     "effectiveParameters": {
+      "OWNER": "3974B49EE461DBA29ADE97A32830FCF04E0FB216",
+      "BENF": "1969FB8AF8D7B7F5C1E787288D8EFD4D67CC80F8",
+      "EXP": "0000000000000078",
+      "KEEP": "00000000001E8480"
+     }
+    }
+   ]
+  }
+ },
+ "modules": {
+  "ribcage": {
+   "path": "/home/hatch/workspace/grimoire-public/grimoire/hookcraft/cookbook/ribcage/module.wasm",
+   "sizeBytes": 4387,
+   "sha256": "e297b566a047750e1d5db1cedb5c865bb35abeb8800457884d7bea9c17e8f526",
+   "hookHash": "7DC067712B412A1DCBA85A6577C80392B2E8DD13D99A1E30CD61E3D286AF8DD8"
+  },
+  "toll": {
+   "path": "/home/hatch/workspace/grimoire-public/grimoire/hookcraft/cookbook/toll/module.wasm",
+   "sizeBytes": 4440,
+   "sha256": "56a6d799e476d5053050126293d621634ced94410ada613d30258fb47d82c23d",
+   "hookHash": "888FF031FADD764826ACDADCE490FB3BF26F0B32E9861A01F2104C46BF8B7D24"
+  },
+  "valve": {
+   "path": "/home/hatch/workspace/grimoire-public/grimoire/hookcraft/cookbook/valve/module.wasm",
+   "sizeBytes": 4810,
+   "sha256": "150e8672407d69b68acc74afc5e96cdec77c5443060ca178bf803423f20229cb",
+   "hookHash": "6B9F441D57045DBF4BBDB1EE5AADA4340C5CBC83135E979E863EB5FFA4177C33"
+  },
+  "hourglass": {
+   "path": "/home/hatch/workspace/grimoire-public/grimoire/hookcraft/cookbook/hourglass/module.wasm",
+   "sizeBytes": 2071,
+   "sha256": "5f667bca81c4c6946abdaec3e545792cb75ede8031e64d8389bbe9f48df80847",
+   "hookHash": "0CED246D3C132555AE7A97292BE0E7946A08BCC28E8C0178D195DDFA138190DA"
+  },
+  "pulse": {
+   "path": "/home/hatch/workspace/grimoire-public/grimoire/hookcraft/cookbook/pulse/module.wasm",
+   "sizeBytes": 3955,
+   "sha256": "d3e542d958136825287afc998f98055e3cff119e93ab7a78aa39af9e9a17a376",
+   "hookHash": "E664FE3112538E519AFCFE31A29613EB4A8E6A2DEDFDBB5963136F0FB4F79E99"
+  },
+  "transfusion": {
+   "path": "/home/hatch/workspace/grimoire-public/grimoire/hookcraft/cookbook/transfusion/module.wasm",
+   "sizeBytes": 6212,
+   "sha256": "92b65c0d18a49ed864045307672a794f28267bc864f393f80f5218cd5758ff8d",
+   "hookHash": "9026F52E3CD2EEED604854AACCFC376E8883A34A135D9BE0D9845BA77A6E89BF"
+  },
+  "dual": {
+   "path": "/home/hatch/workspace/grimoire-public/grimoire/hookcraft/cookbook/dual/module.wasm",
+   "sizeBytes": 3684,
+   "sha256": "d16f97d9c1f6e9a3f3f868d52928e12f3ccb6f841c34c95ebe7299d621a80c2c",
+   "hookHash": "2368EDEC288A149FA5F39050E1894181453EA54EDDF88DED1419FF9C1A35AD4F"
+  },
+  "vigil": {
+   "path": "/home/hatch/workspace/grimoire-public/grimoire/hookcraft/cookbook/vigil/module.wasm",
+   "sizeBytes": 5610,
+   "sha256": "5575fa6dadb93b956752dc4228c740937a687595a9be3231a22f77fe051b67fb",
+   "hookHash": "24F909DBC18D081E2D4976E4B8313DA8D1B92DF2D69EED216CB212B935A5C1B6"
+  },
+  "portcullis": {
+   "path": "/home/hatch/workspace/blood-deep-dive/hooks-spike/cookbook/portcullis/out/module.wasm",
+   "sizeBytes": 9284,
+   "sha256": "90cf7d98bde2c263d740a48b43c6fa0297f0e9bfffd170e433121d8ef3ef3ee9",
+   "hookHash": "A377520926271EAA437BA318C66EA0A84E5DCE692DE37407DF2FC6DBBFA22BE4"
+  }
+ },
+ "sourceCommits": {
+  "grimoireHead": "e6715c01d8fafc8c02bc0d94fc81114e69302aea",
+  "ribcageChapter": "e6715c01d8fafc8c02bc0d94fc81114e69302aea",
+  "portcullisChapter": "0773787176c2c386a7ab9a223d70290755889cdd",
+  "bloodTribunalHead": "de303d5bc61c95bd4ba163c1600fcf9c6ca85fcd"
+ }
+}
