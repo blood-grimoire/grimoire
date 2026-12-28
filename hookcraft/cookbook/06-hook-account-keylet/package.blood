@@ -1,6 +1,7 @@
 Package {
     name: "hooks-cookbook-ch06"
     version: "0.0.1"
+    toolchain: "0.0.23"
     entry: "cb6.hook"
     ffi: Ffi {
         symbols: ["_g", "accept", "rollback", "hook_account", "util_keylet", "hook"]
