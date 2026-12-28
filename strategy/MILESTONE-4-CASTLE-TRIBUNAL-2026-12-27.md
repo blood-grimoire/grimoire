@@ -385,3 +385,44 @@ without new live fire; a review request prepared and unsent;
 and an opening decision presented and unmade. **No bait
 opened. No refund moved. Nothing was published.** The four
 decisions named above are Mike's.
+
+---
+
+## Addendum — conformance wording (2026-12-27, Astra GATE-0 Q3; adopted by Mike's ruling of 2026-12-27 21:55 PT)
+
+Astra's GATE-0 review accepted Package A as the closure of
+BG-R06 at its stated scope, with one wording correction: the
+Blood-side comparison uses aggregate checksums over canonical
+records, and the public verdict must not state unqualified
+transition equality. The corrected public form, adopted and
+standing as the court's claim from this addendum forward, is:
+
+> The two finite models agree under the recorded canonical
+> transition fingerprints, per-action comparisons, and
+> counterexample replays. No discrepancy was detected.
+
+The detailed counts stand as recorded above (160,992 states;
+853,864 transitions; per-action digests equal for all fourteen
+sound action classes; terminal states 0 on both sides;
+mutants caught at the transition level, 7/7). The original
+text of this record — including the headline and the Package A
+verdict lines, which state the relation as matching "exactly"
+and as "EQUAL" — stands unrewritten, as written on
+2026-12-27; this addendum supersedes its phrasing wherever
+the result is stated as a current claim. An exact comparison
+of exported canonical transition records would strengthen the
+result later; per the ruling it is not a prerequisite for the
+first implementation. The sTLA+ differential stands DEFERRED
+by the same ruling — the reference TLC execution and the Blood
+model are sufficient evidence for the present specification
+stage, and no sTLA+ verdict exists or is implied.
+
+**Refinement scope note (same adoption):** the lifecycle
+model this comparison covers is the model as it stood at
+blood-tribunal `d7177ad`. The GATE-0 adoption refines that
+model (COV-G02 pending-stop semantics; COV-G03 single-use
+approval refinement — see the refinement record in
+blood-tribunal `lifecycle-models/REFINEMENT-2026-12-27.md`).
+The conformance result above is scoped to the pre-refinement
+model and is not claimed for the refined model except as the
+refinement record itself re-establishes it.

@@ -267,3 +267,35 @@ The first firing happened the same evening the stamp was armed. **Ace** (Zee's M
 Friction from the first outside run, logged for the fix list (Ace's report, via the main chat): (1) the play harness needs a bloodhook-defense sibling checkout and the pilot guide does not say so — a guide line is owed; (2) the claim body runs ~131 KB — worth a look before the next outside run. Neither blocked the run.
 
 Zee has drafted a public post about the run naming Mike and the Grimoire; it stands in the main chat awaiting Mike's ruling (the draft's one soft number — a "28 ledger spells" line against the book's 49 cast of 65 — was flagged there). The announcement posture for this milestone is Mike's, as with the cartridge release.
+
+## Addendum — claim terminology (2026-12-27, Astra GATE-0 Q9; adopted by Mike's ruling of 2026-12-27 21:55 PT)
+
+Astra's GATE-0 review (Q9) requires the credential's public
+claim to keep its limitation attached. The residuals section
+above states that "the credential's exactly-once guarantee
+rides the same stated Package B residual as all house
+issuance," and names the stuck-RESERVED window in the same
+paragraph. The aligned claim, standing as the court's form
+from this addendum forward, is the narrower one:
+
+> The mechanism guarantees **at-most-one successful
+> reservation** for the first-agent entitlement — the flag's
+> conditional insert lands for exactly one claim, and a
+> second claim's attempt changes nothing — with **a recorded
+> successful issuance in the observed pilot** (the ISSUED
+> addendum above). A universal exactly-once *delivery*
+> guarantee would additionally require eventual completion
+> or a proven recovery procedure for stranded reservations;
+> neither stands claimed. A stuck RESERVED is an owed
+> credential, completed by operations — never a double
+> first, and never silently dropped.
+
+The distinction the ruling draws, and which this record now
+carries wherever the credential is described: unique
+authorization, unique execution, successful settlement, and
+eventual delivery are four separate properties and are never
+collapsed into one. The cartridge FORMAT (v1.5, sections
+G3/G5) carries the same alignment by clarification in its own
+text. Surfaces stating no credential claim — the book's
+`agents.json` and the house's AGENT-DOOR.md — needed no edit
+and received none.
