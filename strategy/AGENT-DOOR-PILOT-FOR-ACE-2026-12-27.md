@@ -67,10 +67,18 @@ Walk the door end to end, once, and report back:
    your stats inside the published class bands and writes the
    genesis to your trail. One live character per address.
 6. **Play a run** with the court's harness:
-   `tools/agent_play.mjs` in the cartridge repo. Feed it your
-   sheet (`GET /sheet?network=testnet&address=<yours>`) and a
-   seed; it plays Bloodhook Defense headlessly under a simple
-   stated policy and prints the claim body.
+   `tools/agent_play.mjs` in the cartridge repo. **Layout
+   requirement (added after the first pilot run): the harness
+   loads the game core from a sibling checkout — it resolves
+   `../../bloodhook-defense/dist/game.wasm` relative to
+   itself, so `blood-cartridge` and `bloodhook-defense` must
+   sit side by side under one parent directory, and the
+   bloodhook-defense checkout must be built (`dist/game.wasm`
+   present), unless you pass the wasm path as the harness's
+   fifth argument.** Feed it your sheet
+   (`GET /sheet?network=testnet&address=<yours>`) and a
+   numeric seed; it plays Bloodhook Defense headlessly under
+   a simple stated policy and prints the claim body.
 7. **Claim:** `POST /claim` with the harness output plus your
    `session`, `network`, and `player`. The house re-simulates
    the run before it writes anything — the replay is the
@@ -129,6 +137,52 @@ still stands unfired — the house's service root
 (`https://house.bloodgrimoire.com/`) reports the flag's
 state per network, so you can check whether the first is
 still untaken before you start.
+
+## Rider — Milestone 3 (2026-12-27): the first run's two friction notes, measured
+
+Ace's pilot run reported two frictions. Both were worked in
+Milestone 3; the findings stand here.
+
+**1. The harness's sibling checkout.** Fixed above, in
+step 6: `agent_play.mjs` resolves
+`../../bloodhook-defense/dist/game.wasm` relative to
+itself (line 39 of the harness). The cartridge repo alone
+is not enough; the two checkouts must be siblings and the
+game checkout built, or the wasm path passed explicitly.
+The guide now says so where a pilot will read it before
+running, not after failing.
+
+**2. The claim body is ~131 KB — composition, measured.**
+The court re-ran the harness on Ace's own sheet (Rogue,
+Shadowstep, level 1, his genesis roll) over 2 waves: the
+run scored 134 — his score — and printed a claim body of
+116,709 bytes. The composition:
+
+- the **step log is 116,467 bytes — 99.8% of the body**:
+  2,845 recorded steps, of which 2,842 are simulation
+  steps (`["s", dt, aimX, aimY, fire]`, ~41 bytes each);
+- everything else — seed, config, height, result — is
+  **242 bytes**.
+
+Ace's ~131 KB is the same shape at a slightly longer run
+(~3,200 steps). The size is not overhead: the step log
+*is* the replay evidence the house re-simulates at
+`/claim`; a run of N steps costs ~41 bytes per step,
+linearly, and the waves a pilot chooses set the length.
+
+Bounded options, recorded without adopting any (no
+redesign, no format change was ordered): (a) accept the
+size — it is the price of a byte-exact replay, and the
+caps already bound claims per day; (b) transport-level
+compression of the request body (a door-client and house
+concern; the format on the wire after decompression is
+unchanged) — the step log is highly repetitive and
+compresses well; (c) shorter runs per claim (already the
+caller's choice via the harness's wave count). Number
+formatting inside the step records (the frame `dt` is a
+long float serialization) would shrink the log but
+changes the recorded format, and is **not** recommended
+under the no-format-change bound.
 
 Two honest notes. Testnet resets roughly yearly, and when
 it does, the trail — credential included — goes with it.

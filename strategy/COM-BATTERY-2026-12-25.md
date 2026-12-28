@@ -234,3 +234,98 @@ No finding in this list authorizes a fix.
 6. The eight spell.yaml files still read: gates_passed none, the COM battery stands 0/12. Spell repos stood read-only in this batch. Each yaml updates at its spell's next touch.
 7. pkg/tls stands unaudited. The Bridged path's host adapter stands unbuilt. No qualified transport exists for any Communion spell.
 8. Independent review stands pending for all eight spells. The Verified lifecycle state stands unreached by the whole Communion writing.
+
+## Addendum — Milestone 3 (2026-12-27)
+
+Appended under Milestone 3 (GAME-PLAN Lane 2 / Lane 5).
+The verdicts above stand as recorded on 2026-12-25; this
+addendum records what the milestone's work did to the
+evidence under four of the five failing gates. Nothing
+here rewrites a verdict; a re-verdict is the reviewer's
+act, not the builder's.
+
+### COM-01 — RESOLVED
+
+The Census version disagreement is closed at its source.
+The chapter patch that bumped spell.yaml and
+blood-resource.json to 0.1.1 (commit d0cf17a) had left
+package.blood at 0.1.0; package.blood now reads 0.1.1
+(chapter commit 6ce9436, pushed). package.lock's 0.1.0
+entries are dependency versions, not Census's own, and
+were left untouched. Proof on the fresh run, same day:
+blood check ok, blood lint 0, blood test 8/8, and the
+independent Python cross-check (census.py) AGREEs on all
+7 cases, including a live testnet case and the server_info
+witness control. The two-clean-builds reproducibility gap
+named in Finding 4 was not part of this resolution and
+stands as recorded.
+
+### COM-04 — mechanism PROVEN; recommended re-verdict on the evidence
+
+The battery's open question was whether the fetch Gate's
+private-address protection holds at the resolution layer
+against a name that resolves private. The milestone's
+probe (artifacts in the lab, listeners on both loopback
+addresses, proxy environment stripped) established:
+
+- Literal 127.0.0.1 and the name localhost both earn
+  DENY (rule=private_address) under allow_private false —
+  the controls behaved per the Gate.
+- Names resolving to loopback through the hosts file
+  (a name → 127.0.1.1; ip6-localhost → ::1) earned
+  FETCH_ERROR with ZERO wire contact: the hit logs on
+  listeners at both addresses stayed empty while the same
+  server answered curl in the same minutes.
+- The court's own Census fixture corroborates the design:
+  "pkg/http refuses non-global resolved addresses without
+  it" — allow_private is precisely the resolution-layer
+  switch.
+
+Honest limits, stated with the evidence: the refusal
+surfaces as an undifferentiated FETCH_ERROR rather than
+a named resolution verdict; the rebinding *timing* variant
+(a name that resolves public at judgement and private at
+fetch) was NOT exercised; the DNS channel was substituted
+by the hosts file because the lab holds no court DNS (the
+VM's hosts/resolv.conf are read-only and public DNS is
+intercepted on this network). Recommended disposition:
+the mechanism the gate exists to prove is proven; the
+timing variant and a true-DNS run remain the named
+residue for the reviewer.
+
+### COM-06 — bounded disposition
+
+Claimed: response size is bounded at the wire (the
+battery's own evidence); per-spell execution timeouts
+bound execution time for the four client spells. NOT
+claimed: memory is bounded in no spell — and the
+milestone's flag survey adds that the 0.0.23 toolchain's
+run/build flag surface exposes no memory-limit control to
+adopt. The jailed three's input/time absences stand as
+their files state. Closure condition, named for whoever
+closes it: a toolchain or runtime-cage memory limit
+adopted as the standard run shape, plus a demonstrated
+exhaustion refusal. Until then COM-06 stands partially
+addressed and honestly open.
+
+### COM-10 — restrictions RETAINED
+
+Stated plainly, as the milestone requires: the COM-10
+transport restrictions stand retained, unchanged. pkg/tls
+stands unaudited; no qualified transport exists for any
+Communion spell; nothing in Milestone 3 moved this gate.
+
+### COM-12 — READY TO REQUEST; the review itself not manufactured
+
+Readiness assessed against this battery and the
+milestone's work: COM-01 resolved at its source with a
+fresh agreeing run; COM-04's mechanism proven with its
+residue named; COM-06 narrowed to a named closure
+condition; COM-11's execution evidence stands. The
+evidence is substantially ready for an independent
+reviewer. What the milestone does NOT do is manufacture
+the review: it requires a named reviewer and a defined
+scope through Mike's and SOL's channel. Astra reviewed
+the book, not the Communion code; SOL authored the
+Communion design and is not independent of it. The
+request is ready to make; making it is Mike's word.
