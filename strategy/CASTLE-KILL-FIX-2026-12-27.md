@@ -92,3 +92,11 @@ Against the checklist as build 2's final report tabled it (the build-2 record's 
 Unchanged by this build: item 7 PARTIAL (POLICY CAGE v2 residuals stand as build 2 named them), item 8 PARTIAL (the CASTLE-05 accounting stands in the indexer/page; the liability is carried named and is now verifier-confirmed — its *settlement* remains Mike's design decision), item 12 PARTIAL (red-team classes as build 2 left them), item 13 STANDING (published rules of engagement — a bait-gate item, not a build item), item 14 STANDING (independent review of the season evidence — no build can green this), item 15 STANDING (Mike's explicit opening authorization — not given; the bait does not open).
 
 — *End of record. The wall stands in its final configuration, KILL operable and proven, the season CLOSED at the ledger, the interval reconciled. The BAIT does not open on this record.*
+
+---
+
+## Addendum — Astra follow-up clarification (appended 2026-12-27, Milestone 2)
+
+Astra's follow-up review (`strategy/ASTRA-FOLLOWUP-REVIEW-2026-12-27.md` §3, BG-R05) examined the published verifier and directed that the original verdict be preserved with the following clarification appended. It is appended here, verbatim, before the Milestone 2 verifier-completeness pass (F05–F08) was run; the improved verifier's results stand as new, separate results in the Milestone 2 record and do not alter the verdict above.
+
+> The recorded interval reconciles under the original verifier. Independent reproduction and additional verifier completeness checks remain outstanding.

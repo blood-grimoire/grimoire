@@ -1,0 +1,7 @@
+{
+ "result": "BREACHED",
+ "minCounts": {
+  "VALUE_BREACH": 1
+ },
+ "uniquenessViolations": 1
+}

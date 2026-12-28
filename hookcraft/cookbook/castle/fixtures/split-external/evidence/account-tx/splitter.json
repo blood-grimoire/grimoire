@@ -1,0 +1,95 @@
+{
+ "account": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+ "role": "splitter",
+ "pages": [
+  {
+   "transactions": [
+    {
+     "tx": {
+      "TransactionType": "Payment",
+      "Account": "r3wLYQY9ssCenopyHBrULFoYmGZT8Nec7R",
+      "hash": "8A64AD48E89D2E0B2DCE5E75068CE9F10DE4D7D3BC7F968001C8ADE9D3209C31",
+      "ledger_index": 1001,
+      "Fee": "12",
+      "Destination": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+      "Amount": "5000000"
+     },
+     "meta": {
+      "TransactionResult": "tesSUCCESS",
+      "delivered_amount": "5000000",
+      "AffectedNodes": [
+       {
+        "ModifiedNode": {
+         "LedgerEntryType": "AccountRoot",
+         "FinalFields": {
+          "Account": "r3wLYQY9ssCenopyHBrULFoYmGZT8Nec7R",
+          "Balance": "995000000"
+         },
+         "PreviousFields": {
+          "Balance": "1000000000"
+         }
+        }
+       },
+       {
+        "ModifiedNode": {
+         "LedgerEntryType": "AccountRoot",
+         "FinalFields": {
+          "Account": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+          "Balance": "1005000000"
+         },
+         "PreviousFields": {
+          "Balance": "1000000000"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "tx": {
+      "TransactionType": "Payment",
+      "Account": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+      "hash": "EA6DB39D00A661B297C6F020360C076DA217F275B47F73B2A91EF0270302C09C",
+      "ledger_index": 1002,
+      "Fee": "12",
+      "Destination": "rFixtureExternalAccount1111111111",
+      "Amount": "5000000",
+      "EmitDetails": {
+       "EmitParentTxnID": "8A64AD48E89D2E0B2DCE5E75068CE9F10DE4D7D3BC7F968001C8ADE9D3209C31"
+      }
+     },
+     "meta": {
+      "TransactionResult": "tesSUCCESS",
+      "delivered_amount": "5000000",
+      "AffectedNodes": [
+       {
+        "ModifiedNode": {
+         "LedgerEntryType": "AccountRoot",
+         "FinalFields": {
+          "Account": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+          "Balance": "1000000000"
+         },
+         "PreviousFields": {
+          "Balance": "1005000000"
+         }
+        }
+       },
+       {
+        "ModifiedNode": {
+         "LedgerEntryType": "AccountRoot",
+         "FinalFields": {
+          "Account": "rFixtureExternalAccount1111111111",
+          "Balance": "1005000000"
+         },
+         "PreviousFields": {
+          "Balance": "1000000000"
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

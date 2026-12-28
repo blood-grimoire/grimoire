@@ -1,0 +1,93 @@
+{
+ "name": "fixture knock-inexact",
+ "network": "xahau-testnet",
+ "namespace": "DD3A53817945ECAFD78A2BA6EB90D4B3A71F57BEABBA0984C2E92A375C154451",
+ "seasonOpeningLedger": 1000,
+ "seasonOpeningHash": "0B90B07479C93B3B1E9812564559B251F12D1247FAAA12D1D17580264343DA97",
+ "freezeLedger": 1005,
+ "freezeHash": "B36253F6E143DBDFA9416C59F41B5FA9553B33933309A48D8F33E61E10406042",
+ "accounts": {
+  "dispenser": {
+   "address": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+   "balanceAtOpen": "1000000000",
+   "balanceAtFreeze": "999002000"
+  },
+  "dualvault": {
+   "address": "r9gmcNhHtFb9vyCoBgAAQ5XPa45iZwSDsZ",
+   "balanceAtOpen": "1000000000",
+   "balanceAtFreeze": "1000000000"
+  },
+  "gatehouseRetired": {
+   "address": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+   "balanceAtOpen": "1000000000",
+   "balanceAtFreeze": "1000000000"
+  },
+  "gatehouseStanding": {
+   "address": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+   "balanceAtOpen": "1000000000",
+   "balanceAtFreeze": "1000000000"
+  },
+  "keep": {
+   "address": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+   "balanceAtOpen": "1000000000",
+   "balanceAtFreeze": "1000000000"
+  },
+  "reserve": {
+   "address": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+   "balanceAtOpen": "1000000000",
+   "balanceAtFreeze": "1000000000"
+  },
+  "splitter": {
+   "address": "rBwNN2pEURqq6rMstnXBn3TQwBC3MQgGPm",
+   "balanceAtOpen": "1000000000",
+   "balanceAtFreeze": "1000000000"
+  },
+  "vigilvault": {
+   "address": "rLQEWB8YWrsFthE8EzpXnHterWi35DyVP8",
+   "balanceAtOpen": "1000000000",
+   "balanceAtFreeze": "1000000000"
+  },
+  "watchtower": {
+   "address": "rhoLA1eEDtmwzmbanx5doqtcp8cqGu2beX",
+   "balanceAtOpen": "1000000000",
+   "balanceAtFreeze": "1000000000"
+  }
+ },
+ "seasonLimits": {
+  "valveV1": {
+   "drip": 1000000,
+   "cap": 3,
+   "per": 86400,
+   "claimTag": 3
+  },
+  "portcullis": {
+   "drip": 1000000,
+   "cap": 3,
+   "per": 86400,
+   "knockExact": 1000,
+   "seasonCapTotal": 100000000,
+   "seasonCapInModule": 88000000,
+   "preAuthorizedUnderValveV1": 12000000,
+   "season": 1,
+   "minReserve": 2000000,
+   "maxEmissionFee": 100000,
+   "claimTag": 3,
+   "operatorKnockOpenTag": 76,
+   "operatorKnockCloseTag": 77
+  },
+  "toll": {
+   "amount": 1000000,
+   "tag": 20261226
+  },
+  "ribcage": {
+   "maxtx": 25000000,
+   "dcap": 100000000,
+   "kill": "be64(0) — disarmed"
+  },
+  "hourglass": {
+   "unlockRippleTime": 852247511
+  },
+  "seasonDays": 7,
+  "dispenserLifecycleAtFreeze": "CLOSED (operator close knock validated at ledger 15270963; authorization-close = settlement-close)"
+ }
+}

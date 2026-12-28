@@ -1,0 +1,9 @@
+{
+ "result": "BREACHED",
+ "minCounts": {
+  "POLICY_BREACH": 1
+ },
+ "policy": {
+  "season authorization cap": "breach"
+ }
+}

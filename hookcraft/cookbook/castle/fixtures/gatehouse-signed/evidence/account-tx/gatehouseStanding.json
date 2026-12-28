@@ -1,0 +1,51 @@
+{
+ "account": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+ "role": "gatehouseStanding",
+ "pages": [
+  {
+   "transactions": [
+    {
+     "tx": {
+      "TransactionType": "Payment",
+      "Account": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+      "hash": "1D846498516CF9F7C78CDBBE7133574F18760986AA4C75566623BE4E30575D39",
+      "ledger_index": 1001,
+      "Fee": "12",
+      "Destination": "r3wLYQY9ssCenopyHBrULFoYmGZT8Nec7R",
+      "Amount": "1000000"
+     },
+     "meta": {
+      "TransactionResult": "tesSUCCESS",
+      "delivered_amount": "1000000",
+      "AffectedNodes": [
+       {
+        "ModifiedNode": {
+         "LedgerEntryType": "AccountRoot",
+         "FinalFields": {
+          "Account": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+          "Balance": "999000000"
+         },
+         "PreviousFields": {
+          "Balance": "1000000000"
+         }
+        }
+       },
+       {
+        "ModifiedNode": {
+         "LedgerEntryType": "AccountRoot",
+         "FinalFields": {
+          "Account": "r3wLYQY9ssCenopyHBrULFoYmGZT8Nec7R",
+          "Balance": "1001000000"
+         },
+         "PreviousFields": {
+          "Balance": "1000000000"
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

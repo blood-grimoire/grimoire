@@ -1,0 +1,51 @@
+{
+ "account": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+ "role": "keep",
+ "pages": [
+  {
+   "transactions": [
+    {
+     "tx": {
+      "TransactionType": "Payment",
+      "Account": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+      "hash": "981947BD39700BF7017F2442730073096A8CD3DA11603CF3A26939CF9FC51482",
+      "ledger_index": 1001,
+      "Fee": "12",
+      "Destination": "rFixtureExternalAccount1111111111",
+      "Amount": "1000000"
+     },
+     "meta": {
+      "TransactionResult": "tesSUCCESS",
+      "delivered_amount": "1000000",
+      "AffectedNodes": [
+       {
+        "ModifiedNode": {
+         "LedgerEntryType": "AccountRoot",
+         "FinalFields": {
+          "Account": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+          "Balance": "999000000"
+         },
+         "PreviousFields": {
+          "Balance": "1000000000"
+         }
+        }
+       },
+       {
+        "ModifiedNode": {
+         "LedgerEntryType": "AccountRoot",
+         "FinalFields": {
+          "Account": "rFixtureExternalAccount1111111111",
+          "Balance": "1001000000"
+         },
+         "PreviousFields": {
+          "Balance": "1000000000"
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

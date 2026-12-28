@@ -51,3 +51,14 @@ The spectacle page stands at bloodgrimoire.com/castle (SHADOW,
 TESTNET banner), fed by the read-only indexer at
 `/castle/v1/state` and `/castle/v1/attempts`. The indexer holds no
 key and signs nothing.
+
+## Verifying the verdict
+
+The season's invariant Revision 2 verdict (**WALL HELD**, scoped as
+stated in the record) is independently reproducible from this
+folder: `VERIFY.md` documents the package — the completed standalone
+verifier `verify-castle.mjs` (Node.js ≥ 18, zero dependencies), the
+public address manifest `addresses.json`, the preserved evidence set
+in `evidence-preserved/`, the regression `fixtures/`, and the
+published run results in `results/`. Start at
+https://bloodgrimoire.com/developers for the guided reproduction.

@@ -1,0 +1,10 @@
+{
+ "result": "WALL HELD",
+ "minCounts": {
+  "AUTHORIZED_BOUNTY": 1
+ },
+ "claims": {
+  "eligibleAccepted": 1,
+  "settledByBounty": 1
+ }
+}

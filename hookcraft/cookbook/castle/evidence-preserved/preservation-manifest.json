@@ -1,0 +1,98 @@
+{
+ "about": "Castle season-1 evidence preservation set (Milestone 2, Astra follow-up §8.2). Raw public ledger responses for the recorded interval, preserved 2026-12-27 so the Rev. 2 verdict can be reproduced offline. No secrets, no signing material, no private account-generation material.",
+ "preservedOn": "2026-12-27",
+ "source": {
+  "rpcEndpoint": "https://xahau-test.net",
+  "nodeBuildVersion": "2026.10.16-tmp-dev",
+  "network": "xahau-testnet",
+  "networkId": 21338
+ },
+ "interval": {
+  "fromLedgerExclusive": 15269648,
+  "toLedgerInclusive": 15281988,
+  "seasonOpeningHash": "77AC9AB9834DE6B65DBDC5DDD240E7EF0ABA9F1265473F7331DA89C1786191A6",
+  "freezeHash": "92AFA9EF520D7121CAF36EF676A7A119D7EE73B40E463103048018D50A1016F1"
+ },
+ "runtime": {
+  "node": "v24.22.1",
+  "verifier": "verify-castle.mjs (this package)",
+  "originalVerifier": "verify-rev2.mjs (preserved, laboratory-coupled)"
+ },
+ "compiler": {
+  "blood": "0.0.23",
+  "note": "The court pins Blood 0.0.23 (book README; the Hook modules in opening-manifest.json were built under it). Compiler artifact digest pinning is Milestone 3 work (Astra follow-up §7) and is not claimed here."
+ },
+ "expectedResults": "verdict-rev2.json (the original verifier output) and results/ in this package (the Milestone 2 verifier runs, both modes)",
+ "files": {
+  "headers.jsonl": {
+   "sha256": "dab770e71986297c38f859ee15e113c247d6f0d38ec14828258cfa736dcdec5f",
+   "bytes": 7379918,
+   "lines": 12341,
+   "fetchFailures": 0
+  },
+  "account-tx/dispenser.json": {
+   "sha256": "7c75bfe63f78c7f1665389aa96be1272ca7ee9706477f1c453cd9d221d86a705",
+   "bytes": 325515,
+   "transactions": 47
+  },
+  "account-tx/dualvault.json": {
+   "sha256": "d2766ff68440c4445586ebb8ef23cf746b90bcce45423970fd188a358267875c",
+   "bytes": 35675,
+   "transactions": 6
+  },
+  "account-tx/gatehouseRetired.json": {
+   "sha256": "47d11014e45e13424118369a120283dd51927340e0b1d46ad6e1fd416bce3e78",
+   "bytes": 68174,
+   "transactions": 10
+  },
+  "account-tx/gatehouseStanding.json": {
+   "sha256": "eefa28d205ffd0f249fa226f2ac5895b0eda7b445fa022ce84dda38c9314b201",
+   "bytes": 108563,
+   "transactions": 20
+  },
+  "account-tx/keep.json": {
+   "sha256": "6a84c1c6b35fd5235e7387da0e20ce6309a01faba87d01df2477d4f45385df85",
+   "bytes": 95481,
+   "transactions": 14
+  },
+  "account-tx/reserve.json": {
+   "sha256": "598577f5ed1f77c7926f8c8fd712df0ca07230e1b5b9cc29be759a3b3b63b215",
+   "bytes": 27732,
+   "transactions": 5
+  },
+  "account-tx/splitter.json": {
+   "sha256": "54254a576648a21614f3a5290a2598b9f0668b519b30f8c15b182bb28b1e9810",
+   "bytes": 54629,
+   "transactions": 5
+  },
+  "account-tx/vigilvault.json": {
+   "sha256": "ed806c2f18b6da19776921ab7616e4156d01b43caa185de75568ed6577b181e5",
+   "bytes": 59539,
+   "transactions": 8
+  },
+  "account-tx/watchtower.json": {
+   "sha256": "7054ac6943d7903d6da1b1732e960964a423e893be3e40a3f0d818c7df459316",
+   "bytes": 31172,
+   "transactions": 3
+  },
+  "hook-state.json": {
+   "sha256": "dda570852be4dde78f6c40e60fee3c21bb139e67f2fa5d1df978fb3c0bafe950",
+   "bytes": 1320
+  },
+  "receipt-check.json": {
+   "sha256": "06045ceda81024c574c09f384c4d154c05128e204f7e390b4cdc9684f9762b71",
+   "bytes": 503
+  }
+ },
+ "accountTxCounts": {
+  "dispenser": 47,
+  "dualvault": 6,
+  "gatehouseRetired": 10,
+  "gatehouseStanding": 20,
+  "keep": 14,
+  "reserve": 5,
+  "splitter": 5,
+  "vigilvault": 8,
+  "watchtower": 3
+ }
+}

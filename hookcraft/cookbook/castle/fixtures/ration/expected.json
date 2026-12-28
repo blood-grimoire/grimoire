@@ -1,0 +1,9 @@
+{
+ "result": "BREACHED",
+ "minCounts": {
+  "POLICY_BREACH": 1
+ },
+ "policy": {
+  "per-claimant ration per era": "breach"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "ran": true,
+ "exitCode": 0,
+ "tail": [
+  "    ledger 15281951 matches",
+  "    result tesSUCCESS matches",
+  "    HookHash 7DC067712B412A1DCBA85A6577C80392B2E8DD13D99A1E30CD61E3D286AF8DD8 read from the node (foreign install, no local module comparison)",
+  "[PASS] /steps[1] 7689930466E914A7A91E1B23B366037E67DB9796A2878A8B8357B9BEBBFA781D",
+  "    ledger 15281953 matches",
+  "    result tesSUCCESS matches",
+  "    hook executions match",
+  "VERDICT PASS: 2 PASS, 0 FAIL, 0 PENDING, 2 claims"
+ ]
+}

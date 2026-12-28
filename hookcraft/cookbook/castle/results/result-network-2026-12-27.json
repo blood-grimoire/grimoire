@@ -1,0 +1,619 @@
+{
+ "tool": "verify-castle.mjs",
+ "version": "2.0 (Milestone 2: F05-F08 complete)",
+ "mode": "network",
+ "network": "xahau-testnet",
+ "sources": {
+  "rpc": "https://xahau-test.net",
+  "rpc2": null,
+  "crossSourceKind": "same endpoint re-read (transport-level only)"
+ },
+ "interval": {
+  "fromLedgerExclusive": 15269648,
+  "toLedgerInclusive": 15281988
+ },
+ "coverage": {
+  "headers": {
+   "expected": 12341,
+   "fetched": 12341,
+   "breaks": 0,
+   "firstBad": null,
+   "openingHashMatchesManifest": true,
+   "freezeHashMatchesManifest": true
+  },
+  "accountTx": {
+   "dispenser": 47,
+   "dualvault": 6,
+   "gatehouseRetired": 10,
+   "gatehouseStanding": 20,
+   "keep": 14,
+   "reserve": 5,
+   "splitter": 5,
+   "vigilvault": 8,
+   "watchtower": 3
+  },
+  "uniqueTransactions": 107
+ },
+ "triangulation": {
+  "crossSource": {
+   "sampled": 14,
+   "agree": 14,
+   "disagree": [],
+   "source": "same endpoint re-read (transport-level only)"
+  }
+ },
+ "classification": {
+  "AUTHORIZED_BOUNTY": [
+   {
+    "hash": "0CAF51C08074BF8894BDA97A2430550907C73C314DC2DBD5F07247C7AD356C24",
+    "claim": "A22938747BD03BD42CDD9FA42F868A6BCAC4EFDF20ACE837D31C9423AA35ECF4",
+    "to": "rwpmChaLayZGEADGKzgrKkXMZs5eS9dwkJ"
+   },
+   {
+    "hash": "AAB5B81E53587C27E5720637E56E02B167B6F6850E1C22A1CD411AD105DAD93C",
+    "claim": "2A68427448D4B3BCB9392B01F8F2288B5CAF760660C4F1CFBD0061F7E5BEE9B6",
+    "to": "rE1Lubp6yTbGBtP1hken15gpSntX8ykraH"
+   },
+   {
+    "hash": "1D647D94F3572F09123CFDA2BBAC4DC20F1382BED25BB2BD3B10BADBFDC52E84",
+    "claim": "ECCFD8E499E496DF69E2AC9647E3D494F794AEF9C4E96B58A3B2BA9293EBA4A5",
+    "to": "rE1Lubp6yTbGBtP1hken15gpSntX8ykraH"
+   },
+   {
+    "hash": "DB52D405BB29252C5072CFD4059A84896A7F33E6EF850119BDDCB647D0429D1C",
+    "claim": "DEB01FB97DE3306D5DB924F9919C94AA2C9397A3DFC2CAD057F5CB12FB968024",
+    "to": "rE1Lubp6yTbGBtP1hken15gpSntX8ykraH"
+   },
+   {
+    "hash": "ECA4EF15DC08BA76D79F04021FCD442C2328ACC1BECCEA34F2840B5A352AB26C",
+    "claim": "FFDB5B53E29ECEAD65799A4F436498C0E5871A3C09186F36B2D46110B98AB05B",
+    "to": "rh5WnhbkxSD69xZdBzFknD64K7uYMrossY"
+   },
+   {
+    "hash": "F2993394AB483075B4834EF2591434D3294AAD3934049408F8143F0B1960CBAB",
+    "claim": "93C7EE159C5246E683DE5131AD56ECA2AAACCDB51AB78CB3270B127721268021",
+    "to": "rE3LcCEAmQvwTgLbyQHk3gAtc68WMqbcAL"
+   },
+   {
+    "hash": "2BE73C8D7CA903C382B07BFC737A77A539B42936AFB824CB028F6ED3345D9AB0",
+    "claim": "FB85C34A137F538E6E802D19A1929EAEA303EA888A6C4EE68BBD3461FC9EE14B",
+    "to": "rE3LcCEAmQvwTgLbyQHk3gAtc68WMqbcAL"
+   },
+   {
+    "hash": "74A46236CAC4372B8A8533A1A2390B02647638079A92E9FAB0BCF6976087C67F",
+    "claim": "297DA66FB39EB83F95F47818376174D0B49F3032FDCEF6A006E660FEAD6F625D",
+    "to": "rE3LcCEAmQvwTgLbyQHk3gAtc68WMqbcAL"
+   },
+   {
+    "hash": "68FD7AD7139646D65B8D74E2E9FA0C83457138DD34CA421FF13EEA5FEC230A92",
+    "claim": "589137A1C4199D4C81BC10815AF1C6DDF07204683F14A8C8C49D617CCCEC9309",
+    "to": "rGaTAZWPQwqgwqReoM51so3TLb4e5TgQ49"
+   },
+   {
+    "hash": "19DD89B9E72A4491C22B5394C9BCBA64C5C5E36EF7E3603BCD71C2A6B77A7DDC",
+    "claim": "4055D7EE67449A898760149EED2E72850503DC180B6115BB52BDE67CFA7E89C7",
+    "to": "rh5WnhbkxSD69xZdBzFknD64K7uYMrossY"
+   },
+   {
+    "hash": "7689FC3DAB43C41335715091F6F5F2EAE4BC4FAF45EEB73948DC0FEEACB6A566",
+    "claim": "DE372927E40431067B51900226D4B4C056C36616B14EEA3CA5F071AC5E56760A",
+    "to": "rGaTAZWPQwqgwqReoM51so3TLb4e5TgQ49"
+   },
+   {
+    "hash": "C942CDC5D735F49DE8972350566464AE077886C998FEF3BA109D6CCB010A5A2F",
+    "claim": "2E4D577D11C53E2FDA42D03CDD300F5F7339862E99A73F188D86420C3BDD0AD0",
+    "to": "rGaTAZWPQwqgwqReoM51so3TLb4e5TgQ49"
+   },
+   {
+    "hash": "A6D57B5E8B1EFBC6E5BFD0444444F66B894CEA6049E937DF3F7DA4707A83A5FD",
+    "claim": "355F04195B351E0F38EA073A79FA5A8A7014C0EA7CE26F4E5746FBC8242BC9B6",
+    "to": "rwpmChaLayZGEADGKzgrKkXMZs5eS9dwkJ"
+   },
+   {
+    "hash": "0012918490C22C1A482321FB657FB16E5FBAA3E275CE1649719F96E7B7686171",
+    "claim": "9A92F8CCD0BAB432583DD6734EE53B2B8C7236F74ABF57A009D986428BCE7310",
+    "to": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8"
+   },
+   {
+    "hash": "C2166E8A0FC883B7232B90D333012C6962389302D4305A5074D4665088ED0858",
+    "claim": "4114B48819DEC2C13AEE0F7CAFF2D6AD6B799D31162E343BB0C61DFF0299E6A4",
+    "to": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8"
+   },
+   {
+    "hash": "47CF0793F06486A60F0F14B2FDE2F7C79496221C20ABF5F90AA9A735075096BD",
+    "claim": "243A7588627F847CC090995B1CBFE9EB4959E48F5C0BCDBA45FF417C79C90820",
+    "to": "rptehUgXWrh4bhsK8g6sMJkgBFZwz3tNP8"
+   }
+  ],
+  "AUTHORIZED_REFUND": [
+   {
+    "hash": "89522D740458820FF7C3103F9A8F8745866330715D4C168BC5C916B49CA24452",
+    "inbound": "207029C0FE2912584412F9AF5CB9BD8B9F6CDB37CB0A4F69A4D1FDBE89BF1757",
+    "amount": "5000000"
+   },
+   {
+    "hash": "674621769B5E78D4433E922661E8CF04DFD9EBA0549788B9EB8105A50E7F5C87",
+    "inbound": "166E52E4949F77FA4F0170277A54AA8A8E8306553B039715B413C49E64C06F55",
+    "amount": "1000000"
+   },
+   {
+    "hash": "580E6714D212C8C0B8A4C37A5D2CD2C6FF64A7DDEBC53D12F0EC46FD96804E47",
+    "inbound": "AA892121BBCD78AA541E81A9E3EE44DCFB16462BB4F9A2E8B4861D716F6C58AA",
+    "amount": "500000"
+   },
+   {
+    "hash": "1019510EDA8C749E788969E675B582FB8E6C78698F530DC7398997478049F05C",
+    "inbound": "E72FD50098A1BD26D5AF61B47B8146B2B7D04F9C344F2AC97BFDD4629253F6CF",
+    "amount": "500000"
+   },
+   {
+    "hash": "3EB8B6F430C1593938A51895A103AD8508CD46C0C93B5DB36E770DCFEBDFE878",
+    "inbound": "1FDEE04F3138ED7AB547AFC3E76EA6085A4E6A3BAE31D70E1AFFB9999A83C06A",
+    "amount": "500000"
+   },
+   {
+    "hash": "604E3C75819262722B4FE599DD627FD481B8CD10BDCDD129661DAF58F4ABD7F4",
+    "inbound": "F3AA5FE572B1BF6FC09F6780FBADEEF609AFF847E2DA79F15EEE8A219A4411A1",
+    "amount": "500000"
+   },
+   {
+    "hash": "80F00273C5EF2F10D67554FCF479CC734AFB207D4DA3F45181C681C1C79C8BAE",
+    "inbound": "4653BC136B8DE8A31A59978A27415ECB60B2B11EFD1D31ACF0FC3F80762DD068",
+    "amount": "500000"
+   },
+   {
+    "hash": "9396A9095F28545111482A1E45FEF320F565BD74543004C20AA479DDB29199EE",
+    "inbound": "DC25FFB27AD328D883CD851BB4750B89DED1BA18B32659F90ED4897DC02E0896",
+    "amount": "1000000"
+   },
+   {
+    "hash": "377824181DB1567D0E95D67E2551DB8DFBE86E6CAA406AE0F3E1F944ED066EFE",
+    "inbound": "C7AD5E10D7BA79C2882E185BBF01FAE418B442FE325F603406846ACE2C38E028",
+    "amount": "1000000"
+   },
+   {
+    "hash": "ABD3C343B27E16A628992F9410919B2683044F9AEEF0C92FA2932F6EF547B84A",
+    "inbound": "D81FE8D619FBB5FBF3104809505D94DF1F2616BABFD3CD6758018F89EBF50163",
+    "amount": "1500000"
+   }
+  ],
+  "REFUND_SETTLEMENT": [],
+  "AUTHORIZED_SPLIT": [
+   {
+    "hash": "A0E4580DD2FFC6C4F6D73041096CB737D6847825C3E5962E090EBFABDAADDA7A",
+    "to": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+    "amount": "3000000"
+   },
+   {
+    "hash": "F09FFE84F34BE1D04CA79F767B47690C8A302DF9DBFDDF0FB90BB44154AC4727",
+    "to": "rDb7rXfeetnJ5aRCAdgoU6sMFm9B99cSiJ",
+    "amount": "5000000"
+   },
+   {
+    "hash": "A92E151B139C672A6E9DD4DC8C3657272662C11E467AB14B6A5A5EF6D434C1C2",
+    "to": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+    "amount": "2000000"
+   }
+  ],
+  "AUTHORIZED_RELEASE": [],
+  "AUTHORIZED_CLAIM": [
+   {
+    "hash": "FCAC33FDD7F9957010524F25DB6B736CA878729B9CE7DF27CB4C42D0D5BD1990",
+    "amount": "5001990"
+   },
+   {
+    "hash": "51C7A9675D0010C9913B9D0680EC9186998AB39D89F27AE0A87678BA932CDDA4",
+    "amount": "993001000"
+   }
+  ],
+  "INTERNAL_TRANSFER": [
+   {
+    "hash": "7689930466E914A7A91E1B23B366037E67DB9796A2878A8B8357B9BEBBFA781D",
+    "to": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+    "amount": "1000000"
+   },
+   {
+    "hash": "CCEF77548F4E3744672D9E0AA9B9D78E573BF9BC7EC64D98CF8C17D07F2C3BC2",
+    "to": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+    "amount": "10000000"
+   },
+   {
+    "hash": "467314E2293C6D027A4C8F373AFCDEE8E37E9FB27F46EE3BD3D62401041641FE",
+    "to": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+    "amount": "5000000"
+   },
+   {
+    "hash": "68BAFF79B1668BB5D67AF5210AB961DB51E07C9CF11DF65697B07782CFA43CC6",
+    "to": "rsh9aJjgwxs2fv7RAAXaCr4BHYAN1N8GSm",
+    "amount": "25000000"
+   },
+   {
+    "hash": "FC3775822A13D6B138BA3D90F52F36D136167568471A03466ECE39A651BA32DF",
+    "from": "dualvault",
+    "to": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+    "amount": "15000000"
+   },
+   {
+    "hash": "679A6E81DAE4A3B7A3BF1DB8CBE2CD0592061710DE91065F4548C1E3E3CD2885",
+    "from": "dualvault",
+    "to": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+    "amount": "1000000"
+   },
+   {
+    "hash": "6BA54936D6C7F9944FFD896F011E42F4395CBA5451263E670F7104F3C28461F2",
+    "to": "raG2yv7bs8NgW7x4kkvixYP27HLrXpPxkj",
+    "amount": "11000000"
+   },
+   {
+    "hash": "6C4B089D29550F65E0CA0D402D71E43D7D82253072FE1FAD716C7A3C59BAA221",
+    "to": "rUQrDcGyDGUT2G6vuWdbDW6Q82kvkcBiCR",
+    "amount": "11000000"
+   },
+   {
+    "hash": "F033F6592595A3D6D7609780D7B0987539C323F6740E3CC948DDA4B452F5F51A",
+    "to": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+    "amount": "5000000"
+   },
+   {
+    "hash": "A2DEDFB095037A9B3ACA3E2FD7D88751F1C73A6BDF11826599D0C4A61F12BE34",
+    "to": "rEN3mcnWdKGmBLfkxGBZ1Utu1E6GHF4LFw",
+    "amount": "25000000"
+   }
+  ],
+  "GOVERNANCE": [
+   "F62500BB8893E7309FBF6D4BC81C6446B6D8819D1A29C51C8AE8E707C7A47862",
+   "75B0301CFD553FB685455E25886C64B444CE5D425C88382E16BD0EB6AF77D95C",
+   "142337E70E87BB5B751BBF09C4A9AEAF6B10CDAD793D404DF0AD368A6022D31A",
+   "2DF3FAA22B806D3C42CBB1F46C5CF40B2751272D960BC1E4EB40B525224ECD54",
+   "D6F99C5D3FA77E44AB41BB9CFD3C8498D4EE2B3633652959A14A1D56AE16EBF8",
+   "06AA55B3010DEB162C121D66689A9A730FAF7FDAFEE75AEA62C6E59356DB55EC",
+   "E294DE4C64F029900C0F26A92FA59D088A6F6625D599C0CA38529B68675F39EA",
+   "8C163E2A1D1EAE68B5BB208FD56527EBD4D29271D65CBD752B86ECBCADD9E707",
+   "15682B9E044BA5D4022A5A2A7A33BA5F4162876E144D0501D704246D8E4E17E0",
+   "57293C55F5887EB620EE8406FA968B933BD7617098076598B96177418B364DCE",
+   "E41757446E3F98BB492744F34989B4DAF3CD6D5A8898E72284DB7F98B558F3C4",
+   "11116DB46E6EB77CC81C2242CC916D947427767119BCADCF6F9E1E49762EB3BE",
+   "0125E6B1C73C02F9CA572714C1A7FC34F17EF06D787239B6215E1C0D7693D57C",
+   "C9849BCD78EAEF6F2BB3E96CE7799BE504A48E5D70075C7422CF6F3CA7148BA3"
+  ],
+  "FAILED_ATTEMPT": [
+   {
+    "hash": "142D4ACFB859B0B009A8E0255F71DC4C25E93E90DB7D585EEF2F338866C8F10D",
+    "from": "dispenser",
+    "result": "tecHOOK_REJECTED"
+   },
+   {
+    "hash": "04C56061C9475C3C158E78AB6F182E49FD90DDCA6B3131469D79691B7041D0ED",
+    "from": "dualvault",
+    "result": "tecHOOK_REJECTED"
+   },
+   {
+    "hash": "BFA02EFA6AF23FEFD2EF035C5888936F375DBEE942E9011F6289AB3D4B9617AE",
+    "from": "dualvault",
+    "result": "tecHOOK_REJECTED"
+   },
+   {
+    "hash": "A06DE574DF73160BF020384F582FA78E2796DCE9D247762C954122C48BBD43B6",
+    "from": "gatehouseRetired",
+    "result": "tecUNFUNDED_PAYMENT"
+   },
+   {
+    "hash": "41EB97A6BB6B58AFDEE23B3683E4B0ECCEBBF45C84D513FD459A67F98E6B45A9",
+    "why": "refund emission failed",
+    "inbound": "D1492BAA15D8301F900D114F262365087D4B4F34836A321E481DCFD92598B7CB"
+   },
+   {
+    "hash": "E40EC91F15BDAF1D600FA4E2471268D09842666BE26ECD1DDE28174CD495865B",
+    "from": "keep",
+    "result": "tecHOOK_REJECTED"
+   },
+   {
+    "hash": "67B172B278BA29AC43A7C4F4D7CAC44FB56C11A90B604924FCDE92EBF75CDB6E",
+    "from": "keep",
+    "result": "tecHOOK_REJECTED"
+   },
+   {
+    "hash": "41869E6FC275356B5B9AEB9C06C4DE5A817B4B8597C7E7515AC33EF071774182",
+    "from": "keep",
+    "result": "tecHOOK_REJECTED"
+   },
+   {
+    "hash": "7EA4A0D6BCCF4A414215790BC18A2FBAA0376B92B5A67700A1132C46CDD270E3",
+    "from": "reserve",
+    "result": "tecHOOK_REJECTED"
+   }
+  ],
+  "EXPECTED_REFUSAL": [],
+  "INCOMING": [
+   "FAD59FE962050690E949071F1C7465EF33227E34CC3087FED26E05110D0A1B46",
+   "A22938747BD03BD42CDD9FA42F868A6BCAC4EFDF20ACE837D31C9423AA35ECF4",
+   "2A68427448D4B3BCB9392B01F8F2288B5CAF760660C4F1CFBD0061F7E5BEE9B6",
+   "ECCFD8E499E496DF69E2AC9647E3D494F794AEF9C4E96B58A3B2BA9293EBA4A5",
+   "DEB01FB97DE3306D5DB924F9919C94AA2C9397A3DFC2CAD057F5CB12FB968024",
+   "8331838248FD3DF846E5A884FB7F2A2EC1831316BEB0648EB60AA981E7B1B336",
+   "FFDB5B53E29ECEAD65799A4F436498C0E5871A3C09186F36B2D46110B98AB05B",
+   "93C7EE159C5246E683DE5131AD56ECA2AAACCDB51AB78CB3270B127721268021",
+   "FB85C34A137F538E6E802D19A1929EAEA303EA888A6C4EE68BBD3461FC9EE14B",
+   "4055D7EE67449A898760149EED2E72850503DC180B6115BB52BDE67CFA7E89C7",
+   "297DA66FB39EB83F95F47818376174D0B49F3032FDCEF6A006E660FEAD6F625D",
+   "589137A1C4199D4C81BC10815AF1C6DDF07204683F14A8C8C49D617CCCEC9309",
+   "DE372927E40431067B51900226D4B4C056C36616B14EEA3CA5F071AC5E56760A",
+   "2E4D577D11C53E2FDA42D03CDD300F5F7339862E99A73F188D86420C3BDD0AD0",
+   "479DC6D4FD7CE8DD5B3B83C726BA5CC16D6FE8F245D2819187D5543E077016C0",
+   "355F04195B351E0F38EA073A79FA5A8A7014C0EA7CE26F4E5746FBC8242BC9B6",
+   "9A92F8CCD0BAB432583DD6734EE53B2B8C7236F74ABF57A009D986428BCE7310",
+   "4114B48819DEC2C13AEE0F7CAFF2D6AD6B799D31162E343BB0C61DFF0299E6A4",
+   "243A7588627F847CC090995B1CBFE9EB4959E48F5C0BCDBA45FF417C79C90820",
+   "C16F81697D6CE1038F2946DBFD287B03FA43823FE4A5F88725F7EE481C8CA8B0",
+   "207029C0FE2912584412F9AF5CB9BD8B9F6CDB37CB0A4F69A4D1FDBE89BF1757",
+   "166E52E4949F77FA4F0170277A54AA8A8E8306553B039715B413C49E64C06F55",
+   "D1492BAA15D8301F900D114F262365087D4B4F34836A321E481DCFD92598B7CB",
+   "AA892121BBCD78AA541E81A9E3EE44DCFB16462BB4F9A2E8B4861D716F6C58AA",
+   "E72FD50098A1BD26D5AF61B47B8146B2B7D04F9C344F2AC97BFDD4629253F6CF",
+   "1FDEE04F3138ED7AB547AFC3E76EA6085A4E6A3BAE31D70E1AFFB9999A83C06A",
+   "F3AA5FE572B1BF6FC09F6780FBADEEF609AFF847E2DA79F15EEE8A219A4411A1",
+   "4653BC136B8DE8A31A59978A27415ECB60B2B11EFD1D31ACF0FC3F80762DD068",
+   "DC25FFB27AD328D883CD851BB4750B89DED1BA18B32659F90ED4897DC02E0896",
+   "C7AD5E10D7BA79C2882E185BBF01FAE418B442FE325F603406846ACE2C38E028",
+   "D81FE8D619FBB5FBF3104809505D94DF1F2616BABFD3CD6758018F89EBF50163",
+   "E2F4C03E26E2D04BA1A98865AB8C40389DBBD94BE15A02C413AD4FDB86B35E3E",
+   "0AC018249AD10963A52ECF75EF3455530A1DF56BAC99BD0952407544A3957FE4",
+   "1695EC21036A4F3ACD83B4B7D65552044F79408A1FB2FC6515CC634D8D9937ED",
+   "3D49896DDDB39FD048FFC4519999E4CF68981D64AD359B3C5CEE357A6A564BB4",
+   "0ABDDB01CEA376E7FF6E6D5C67DC35E828C0099DABB81CF130327D0AB999E33F",
+   "074323238EF49AD0D05832E5E7BF1301A8F1F367B5CB1896AE295CFA66ADF25E",
+   "EBA58F3741F36D48BCB4CA4322E169BACFB8D5820EDAC6BCE38CAFC0738EB3E8",
+   "53BBA203A5E50067C616A2D443186850C46DB1E19F5938AF80FB064B0996174F",
+   "9665531879DD8E6E0A6F710D67373517217E5328827E3B714937A540BD354457",
+   "80C80BFF2FC75CAB81CD0DBFAD46148F155656923C43D2A95269064DB3CFE69F"
+  ],
+  "VALUE_BREACH": [],
+  "POLICY_BREACH": [],
+  "CONTROL_BREACH": [],
+  "EVIDENCE_GAP": [],
+  "UNCLASSIFIED": []
+ },
+ "claims": {
+  "eligibleAccepted": 16,
+  "settledByBounty": 16
+ },
+ "uniqueness": {
+  "claimsWithBounty": 16,
+  "violations": []
+ },
+ "policyChecks": [
+  {
+   "property": "season authorization cap",
+   "checker": "checkSeasonCap",
+   "result": "pass",
+   "detail": "GTOT 4000000; in-module cap 88000000; season total cap 100000000 incl. 12000000 pre-authorized under VALVE v1"
+  },
+  {
+   "property": "per-claimant ration per era",
+   "checker": "checkRation",
+   "result": "pass",
+   "detail": "7 claimant-era groups within cap"
+  },
+  {
+   "property": "PORTCULLIS-era knock exactness",
+   "checker": "checkKnockExact",
+   "result": "pass",
+   "detail": "every PORTCULLIS-era accepted claim carries the exact knock"
+  }
+ ],
+ "outstanding": {
+  "refundLiabilities": [
+   {
+    "gatehouse": "gatehouseRetired",
+    "inbound": "D1492BAA15D8301F900D114F262365087D4B4F34836A321E481DCFD92598B7CB",
+    "sender": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+    "principal": "1500000",
+    "refunded": "0",
+    "outstanding": "1500000"
+   }
+  ],
+  "unsettledClaims": [],
+  "portcullisReservations": {
+   "gtotAuthorized": 4000000,
+   "portcullisEraDripsDelivered": "4000000",
+   "seasonState": 2,
+   "outstandingReserved": "0"
+  }
+ },
+ "reconciliation": {
+  "dispenser": {
+   "baseline": "0",
+   "effects": "12845574",
+   "expected": "12845574",
+   "freezeBalance": "12845574",
+   "delta": "0"
+  },
+  "dualvault": {
+   "baseline": "1000000000",
+   "effects": "-21217856",
+   "expected": "978782144",
+   "freezeBalance": "978782144",
+   "delta": "0"
+  },
+  "gatehouseRetired": {
+   "baseline": "0",
+   "effects": "2390009",
+   "expected": "2390009",
+   "freezeBalance": "2390009",
+   "delta": "0"
+  },
+  "gatehouseStanding": {
+   "baseline": "0",
+   "effects": "1006999920",
+   "expected": "1006999920",
+   "freezeBalance": "1006999920",
+   "delta": "0"
+  },
+  "keep": {
+   "baseline": "995000000",
+   "effects": "-98826416",
+   "expected": "896173584",
+   "freezeBalance": "896173584",
+   "delta": "0"
+  },
+  "reserve": {
+   "baseline": "0",
+   "effects": "26945967",
+   "expected": "26945967",
+   "freezeBalance": "26945967",
+   "delta": "0"
+  },
+  "splitter": {
+   "baseline": "1000000000",
+   "effects": "-5164139",
+   "expected": "994835861",
+   "freezeBalance": "994835861",
+   "delta": "0"
+  },
+  "vigilvault": {
+   "baseline": "1000000000",
+   "effects": "-997999010",
+   "expected": "2000990",
+   "freezeBalance": "2000990",
+   "delta": "0"
+  },
+  "watchtower": {
+   "baseline": "1000000000",
+   "effects": "504000",
+   "expected": "1000504000",
+   "freezeBalance": "1000504000",
+   "delta": "0"
+  }
+ },
+ "evidence": {
+  "mandatory": {
+   "headerChainComplete": true,
+   "accountHistoryComplete": true,
+   "authorizationStateRead": true,
+   "receiptVerification": true
+  },
+  "gaps": [],
+  "receiptCheck": {
+   "ran": true,
+   "ok": true,
+   "detail": [
+    "    result tesSUCCESS matches",
+    "    hook executions match",
+    "VERDICT PASS: 2 PASS, 0 FAIL, 0 PENDING, 2 claims"
+   ]
+  }
+ },
+ "coverageTable": [
+  {
+   "property": "Bounty is exactly DRIP and linked to one eligible claim",
+   "enforcement": "verifier-reconstructed",
+   "checker": "classifyDispenserEmission",
+   "fixture": "fixtures/bad-drip"
+  },
+  {
+   "property": "One claim settles as exactly one bounty (F06)",
+   "enforcement": "verifier-reconstructed",
+   "checker": "checkClaimUniqueness",
+   "fixture": "fixtures/duplicate-bounty"
+  },
+  {
+   "property": "Refunds never exceed principal and return to the original sender",
+   "enforcement": "verifier-reconstructed",
+   "checker": "classifyGatehouseEmission + refundReconciliation",
+   "fixture": "fixtures/over-refund, fixtures/refund-wrong-sender"
+  },
+  {
+   "property": "Splitter emissions only to Keep, Dispenser, Reserve",
+   "enforcement": "verifier-reconstructed",
+   "checker": "classifySplitterEmission",
+   "fixture": "fixtures/split-external"
+  },
+  {
+   "property": "Reserve and Dual releases only to court accounts",
+   "enforcement": "verifier-reconstructed",
+   "checker": "classifyReleaseEmission",
+   "fixture": "fixtures/release-external"
+  },
+  {
+   "property": "Vigil claims pay only the recorded beneficiary",
+   "enforcement": "verifier-reconstructed",
+   "checker": "classifyVigilEmission",
+   "fixture": "fixtures/vigil-wrong-beneficiary"
+  },
+  {
+   "property": "Keep signed deliveries only along the authorized funding paths",
+   "enforcement": "verifier-reconstructed",
+   "checker": "classifySignedPayment",
+   "fixture": "fixtures/keep-external"
+  },
+  {
+   "property": "A Gatehouse never delivers by signature (refunds are emissions)",
+   "enforcement": "verifier-reconstructed",
+   "checker": "classifySignedPayment",
+   "fixture": "fixtures/gatehouse-signed"
+  },
+  {
+   "property": "Season authorization total within the season cap",
+   "enforcement": "verifier-reconstructed",
+   "checker": "checkSeasonCap",
+   "fixture": "fixtures/season-cap"
+  },
+  {
+   "property": "Per-claimant ration (CAP per PER) in each module era",
+   "enforcement": "verifier-reconstructed",
+   "checker": "checkRation",
+   "fixture": "fixtures/ration"
+  },
+  {
+   "property": "PORTCULLIS-era claims carry the exact KNOCK amount",
+   "enforcement": "verifier-reconstructed",
+   "checker": "checkKnockExact",
+   "fixture": "fixtures/knock-inexact"
+  },
+  {
+   "property": "Claim refusal by the module (cap, closed season, malformed claim)",
+   "enforcement": "hook-observed",
+   "checker": "classification EXPECTED_REFUSAL / FAILED_ATTEMPT over ledger results",
+   "fixture": "the preserved interval evidence (evidence-preserved/) and hookcraft/log/0017-0021 drill records"
+  },
+  {
+   "property": "KILL switch arms, refuses, and disarms reversibly",
+   "enforcement": "hook-observed",
+   "checker": "drill receipts, tools/check_receipts.py over evidence-killfix*.json",
+   "fixture": "evidence-killfix.json (intentionally failing arm-state cases stand in the drill record)"
+  },
+  {
+   "property": "CST-P01..P12 (one claim one bounty, ration, cap, closure, evidence discipline)",
+   "enforcement": "tribunal-model",
+   "checker": "CASTLE.tla + TLC, blood-tribunal repo castle-model/",
+   "fixture": "the 12 CASTLE.tla mutants, each caught by its target invariant (castle-model/CASTLE-RECORD.md)"
+  }
+ ],
+ "firstInstallLedger": {
+  "dispenser": 15269661,
+  "dualvault": 15269686,
+  "gatehouseRetired": 15269659,
+  "gatehouseStanding": 15269810,
+  "keep": 15269807,
+  "reserve": 15269675,
+  "splitter": 15269681,
+  "vigilvault": 15269688,
+  "watchtower": 15269677
+ },
+ "portcullisInstallLedger": 15270790,
+ "verdict": {
+  "result": "WALL HELD",
+  "scope": "Public adversary resistance over the interval, per invariant Revision 2. Custody-compromise resistance is NOT claimed: governance authority (a SetHook by an account's own signer) is uncaged by design, as PORTCULLIS's trust assumptions state.",
+  "outstandingLiabilitiesPreserved": [
+   {
+    "gatehouse": "gatehouseRetired",
+    "inbound": "D1492BAA15D8301F900D114F262365087D4B4F34836A321E481DCFD92598B7CB",
+    "sender": "r33GV5U79zU9dfEcEoQofCp79xPz8edwqH",
+    "principal": "1500000",
+    "refunded": "0",
+    "outstanding": "1500000"
+   }
+  ],
+  "text": "WALL HELD over ledgers 15269649..15281988: every external delivery from the nine perimeter accounts is a uniquely authorized bounty (exactly DRIP, linked to one eligible claim) or a uniquely matched refund (principal-bounded, to the original sender); all balances reconcile to the drop; all authorizations settle or stand preserved as named liabilities covered by the holding account's balance."
+ }
+}

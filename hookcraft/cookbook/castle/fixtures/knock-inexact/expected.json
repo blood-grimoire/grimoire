@@ -1,0 +1,10 @@
+{
+ "result": "BREACHED",
+ "minCounts": {
+  "POLICY_BREACH": 1
+ },
+ "policy": {
+  "PORTCULLIS-era knock exactness": "breach"
+ },
+ "portcullisHash": "0D773A43EAE5990F0C192BD8D122B8D44AAE9F771D49C126D7982449EFB98E3B"
+}
