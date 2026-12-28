@@ -1,0 +1,282 @@
+# Blood Scanner baseline — accepted findings for blood-grimoire/grimoire.
+#
+# Pass explicitly when scanning:  blood-scanner scan . --baseline blood-scanner-baseline.toml
+# (A baseline only takes effect when passed with --baseline; accepted
+# findings stop failing the run but KEEP their effect on the score.)
+#
+# Scope of acceptance: the hookcraft cookbook only. Each cookbook package
+# ships module.wasm, the compiled Xahau Hook built from the .blood source
+# in the same package, so readers and the tribunal can run and inspect
+# the exact artifact the source produces. The ffi block in each
+# package.blood declares the Xahau host functions (accept, rollback,
+# otxn_*, state, emit, utilities) that a Hook links against at install
+# time; there is no other way for a Hook package to name its host API.
+# Removing the .wasm files or the ffi declarations would remove the
+# cookbook's subject matter, not a risk. Re-verify at each re-verification
+# round; entries expire 2027-06-30.
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "hookcraft/cookbook/01-accept-rollback/module.wasm"
+reason = "Compiled Xahau Hook reference artifact, reproducible from the .blood source in the same cookbook package; shipped so the exact verified bytes are inspectable."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "hookcraft/cookbook/02-otxn-inspection/module.wasm"
+reason = "Compiled Xahau Hook reference artifact, reproducible from the .blood source in the same cookbook package; shipped so the exact verified bytes are inspectable."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "hookcraft/cookbook/03-hook-param/module.wasm"
+reason = "Compiled Xahau Hook reference artifact, reproducible from the .blood source in the same cookbook package; shipped so the exact verified bytes are inspectable."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "hookcraft/cookbook/04-state-counter/module.wasm"
+reason = "Compiled Xahau Hook reference artifact, reproducible from the .blood source in the same cookbook package; shipped so the exact verified bytes are inspectable."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "hookcraft/cookbook/05-amounts-float/module.wasm"
+reason = "Compiled Xahau Hook reference artifact, reproducible from the .blood source in the same cookbook package; shipped so the exact verified bytes are inspectable."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "hookcraft/cookbook/06-hook-account-keylet/module.wasm"
+reason = "Compiled Xahau Hook reference artifact, reproducible from the .blood source in the same cookbook package; shipped so the exact verified bytes are inspectable."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "hookcraft/cookbook/07-etxn-emit/module.wasm"
+reason = "Compiled Xahau Hook reference artifact, reproducible from the .blood source in the same cookbook package; shipped so the exact verified bytes are inspectable."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "hookcraft/cookbook/08-util-conversions/module.wasm"
+reason = "Compiled Xahau Hook reference artifact, reproducible from the .blood source in the same cookbook package; shipped so the exact verified bytes are inspectable."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "hookcraft/cookbook/bloodbank/module.wasm"
+reason = "Compiled Xahau Hook reference artifact, reproducible from the .blood source in the same cookbook package; shipped so the exact verified bytes are inspectable."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "hookcraft/cookbook/bridle/module.wasm"
+reason = "Compiled Xahau Hook reference artifact, reproducible from the .blood source in the same cookbook package; shipped so the exact verified bytes are inspectable."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "hookcraft/cookbook/dual/module.wasm"
+reason = "Compiled Xahau Hook reference artifact, reproducible from the .blood source in the same cookbook package; shipped so the exact verified bytes are inspectable."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "hookcraft/cookbook/hourglass/module.wasm"
+reason = "Compiled Xahau Hook reference artifact, reproducible from the .blood source in the same cookbook package; shipped so the exact verified bytes are inspectable."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "hookcraft/cookbook/portcullis/module.wasm"
+reason = "Compiled Xahau Hook reference artifact, reproducible from the .blood source in the same cookbook package; shipped so the exact verified bytes are inspectable."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "hookcraft/cookbook/pulse/module.wasm"
+reason = "Compiled Xahau Hook reference artifact, reproducible from the .blood source in the same cookbook package; shipped so the exact verified bytes are inspectable."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "hookcraft/cookbook/ribcage/module.wasm"
+reason = "Compiled Xahau Hook reference artifact, reproducible from the .blood source in the same cookbook package; shipped so the exact verified bytes are inspectable."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "hookcraft/cookbook/toll/module.wasm"
+reason = "Compiled Xahau Hook reference artifact, reproducible from the .blood source in the same cookbook package; shipped so the exact verified bytes are inspectable."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "hookcraft/cookbook/transfusion/module.wasm"
+reason = "Compiled Xahau Hook reference artifact, reproducible from the .blood source in the same cookbook package; shipped so the exact verified bytes are inspectable."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "hookcraft/cookbook/valve/module.wasm"
+reason = "Compiled Xahau Hook reference artifact, reproducible from the .blood source in the same cookbook package; shipped so the exact verified bytes are inspectable."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "NATIVE_BINARY_COMMITTED"
+path = "hookcraft/cookbook/vigil/module.wasm"
+reason = "Compiled Xahau Hook reference artifact, reproducible from the .blood source in the same cookbook package; shipped so the exact verified bytes are inspectable."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "FFI_SELF"
+path = "hookcraft/cookbook/01-accept-rollback/package.blood"
+reason = "ffi block declares the Xahau host functions this Hook package links against; the host API is the package's subject matter."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "FFI_SELF"
+path = "hookcraft/cookbook/02-otxn-inspection/package.blood"
+reason = "ffi block declares the Xahau host functions this Hook package links against; the host API is the package's subject matter."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "FFI_SELF"
+path = "hookcraft/cookbook/03-hook-param/package.blood"
+reason = "ffi block declares the Xahau host functions this Hook package links against; the host API is the package's subject matter."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "FFI_SELF"
+path = "hookcraft/cookbook/04-state-counter/package.blood"
+reason = "ffi block declares the Xahau host functions this Hook package links against; the host API is the package's subject matter."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "FFI_SELF"
+path = "hookcraft/cookbook/05-amounts-float/package.blood"
+reason = "ffi block declares the Xahau host functions this Hook package links against; the host API is the package's subject matter."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "FFI_SELF"
+path = "hookcraft/cookbook/06-hook-account-keylet/package.blood"
+reason = "ffi block declares the Xahau host functions this Hook package links against; the host API is the package's subject matter."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "FFI_SELF"
+path = "hookcraft/cookbook/07-etxn-emit/package.blood"
+reason = "ffi block declares the Xahau host functions this Hook package links against; the host API is the package's subject matter."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "FFI_SELF"
+path = "hookcraft/cookbook/08-util-conversions/package.blood"
+reason = "ffi block declares the Xahau host functions this Hook package links against; the host API is the package's subject matter."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "FFI_SELF"
+path = "hookcraft/cookbook/bloodbank/package.blood"
+reason = "ffi block declares the Xahau host functions this Hook package links against; the host API is the package's subject matter."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "FFI_SELF"
+path = "hookcraft/cookbook/bridle/package.blood"
+reason = "ffi block declares the Xahau host functions this Hook package links against; the host API is the package's subject matter."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "FFI_SELF"
+path = "hookcraft/cookbook/dual/package.blood"
+reason = "ffi block declares the Xahau host functions this Hook package links against; the host API is the package's subject matter."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "FFI_SELF"
+path = "hookcraft/cookbook/hourglass/package.blood"
+reason = "ffi block declares the Xahau host functions this Hook package links against; the host API is the package's subject matter."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "FFI_SELF"
+path = "hookcraft/cookbook/portcullis/package.blood"
+reason = "ffi block declares the Xahau host functions this Hook package links against; the host API is the package's subject matter."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "FFI_SELF"
+path = "hookcraft/cookbook/pulse/package.blood"
+reason = "ffi block declares the Xahau host functions this Hook package links against; the host API is the package's subject matter."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "FFI_SELF"
+path = "hookcraft/cookbook/ribcage/package.blood"
+reason = "ffi block declares the Xahau host functions this Hook package links against; the host API is the package's subject matter."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "FFI_SELF"
+path = "hookcraft/cookbook/toll/package.blood"
+reason = "ffi block declares the Xahau host functions this Hook package links against; the host API is the package's subject matter."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "FFI_SELF"
+path = "hookcraft/cookbook/transfusion/package.blood"
+reason = "ffi block declares the Xahau host functions this Hook package links against; the host API is the package's subject matter."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "FFI_SELF"
+path = "hookcraft/cookbook/valve/package.blood"
+reason = "ffi block declares the Xahau host functions this Hook package links against; the host API is the package's subject matter."
+owner = "terramike"
+expires = "2027-06-30"
+
+[[suppress]]
+rule = "FFI_SELF"
+path = "hookcraft/cookbook/vigil/package.blood"
+reason = "ffi block declares the Xahau host functions this Hook package links against; the host API is the package's subject matter."
+owner = "terramike"
+expires = "2027-06-30"
