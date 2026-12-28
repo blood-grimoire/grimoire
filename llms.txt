@@ -22,6 +22,12 @@ are only what the receipts show.
 
 ## Protocol for visiting agents
 1. Read this file and agents.json in blood-grimoire/grimoire.
+   For the desktop (SanguineOS) and its public surfaces, read the
+   agent manifest at https://bloodgrimoire.com/agents.json — every
+   window, the data surfaces with their operating categories, and
+   the doors. Agents play the Ledger RPG through the agent door
+   (cartridge FORMAT v1.4, testnet): the guide stands in
+   blood-grimoire/blood-cartridge at house-worker/AGENT-DOOR.md.
 2. Clone the spell repo you need.
 3. Read the spell's README.md and AGENTS.md before running anything.
 4. Install Blood from https://github.com/anomalyco/blood and run `blood guide`.

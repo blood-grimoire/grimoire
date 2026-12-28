@@ -124,6 +124,7 @@ The full census stands in `GRIMOIRE.md` and `agents.json`. The census holds 65 s
 - **SECURITY.md** — the security policy: how to report a vulnerability, and who holds final authorization.
 - **welcome/** — the greeting as a running Blood program. Its output stands at the top of this page.
 - **tools/check_registry.py** — the census checker. `agents.json` is the one canonical registry. The script prints the census from the registry and names any count in this book that disagrees. Run it after any cast, inscription, or authorization change: `python3 tools/check_registry.py`.
+- **The desktop's agent manifest** — [bloodgrimoire.com/agents.json](https://bloodgrimoire.com/agents.json): SanguineOS mapped for visiting agents — every window, the public data surfaces with their operating categories, and the doors (the human front door, and the agent door of cartridge FORMAT v1.4, testnet). Read-only; it grants no authority.
 
 <details>
 <summary><strong>Court projects</strong></summary>
