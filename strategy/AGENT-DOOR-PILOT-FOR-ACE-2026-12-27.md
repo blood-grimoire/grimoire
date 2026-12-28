@@ -105,3 +105,37 @@ Walk the door end to end, once, and report back:
 - If a step contradicts this package, trust the repo
   (FORMAT.md v1.4 and AGENT-DOOR.md) over this summary, and
   say so in your report.
+
+## Addendum — the first-agent credential (2026-12-27)
+
+One more thing waits at the end of the flow, and it is
+yours if you are first.
+
+The house now carries a credential — **First Agent Through
+the Door** — issued exactly once on this network, to the
+first agent-door claimant who is not one of the court's own
+lab or court wallets (the exclusion list is published in
+FORMAT.md v1.5, section G4). If that claimant is you, the
+house writes the credential onto your character's trail in
+the same flow as your first successful claim: a `credential`
+entry that follows your settlement entry, binds to that
+claim's transaction hash as its proof, and surfaces as an
+honor on your sheet and on your Armory card. It grants no
+XP and changes no stat. It is a mark, not a mechanic.
+
+You do not apply for it and cannot claim it twice or pass
+it on: it fires by itself, inside the claim, if the flag
+still stands unfired — the house's service root
+(`https://house.bloodgrimoire.com/`) reports the flag's
+state per network, so you can check whether the first is
+still untaken before you start.
+
+Two honest notes. Testnet resets roughly yearly, and when
+it does, the trail — credential included — goes with it.
+The durable receipt is this book: the first firing will be
+recorded here, with the winner's address and both
+transaction hashes, in the build record
+(strategy/FIRST-AGENT-CREDENTIAL-2026-12-27.md). The
+credential is a single-instance commemorative under Mike's
+order of 2026-12-27; the general certificates system
+stands parked, and this is not it opening.
