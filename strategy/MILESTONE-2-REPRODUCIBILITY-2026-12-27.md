@@ -85,3 +85,7 @@ Prepared, **not sent**: `strategy/EXTERNAL-REPRODUCTION-REQUEST-2026-12-27.md` �
 - The network mode's second-source cross-check sampled the *same* endpoint (no second public node was configured); `--rpc2` exists for a true second source. Labeled in the output, not papered over.
 - Compiler-artifact digest pinning (the preservation manifest's compiler line names the pin, not a digest) is Milestone 3 work, as Astra's §7 schedules it.
 - The Castle page's stale "Known limits" sentences (Lane 1 [NEXT]) remain a page-lane item; /developers does not touch them.
+
+## Addendum — post-push published-state validation (2026-12-27)
+
+After this record's commits were pushed (book head `c1aa880`), the self-test clone at `/tmp/repro-selftest/grimoire` was pulled to the pushed head and the Castle instructions in `reproduce/README.md` were followed from the clone and nothing else: `node verify-castle.mjs --mode offline` → **WALL HELD**, classification counts identical to `verdict-rev2.json` in every class, claims 16/16, uniqueness 0 violations, all three policy checks pass, all four mandatory evidence items present; `node verify-castle.mjs --fixtures` → **fixtures: all 16 PASS**. The published state reproduces, not only the working tree. (One process note: two inspection one-liners in this validation initially misread the verifier's stdout JSON shape — `verdict` is a plain string there, counts under `counts` — and were corrected; the verifier's output was never in question.)
