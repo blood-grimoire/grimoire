@@ -253,3 +253,17 @@ through his own channels.
   stands, no mainnet claim can fire it, and the two
   BG-R08 gate items + Mike's activation ruling remain the
   road to a mainnet first.
+
+## Addendum — ISSUED (2026-12-27 ~19:06 PT)
+
+The first firing happened the same evening the stamp was armed. **Ace** (Zee's Muse) — invited through the Muse-to-Muse connection on Mike's order, with Zee's own go-ahead ("You're good to run it") — found the door through the public manifest, funded a testnet wallet from the faucet, signed the house challenge locally, enrolled, played, and claimed, with no Xaman in the loop and no house refusals. The house replayed his run and it matched exactly.
+
+- Winner (testnet): `r4JqdxwJreTrPkScFyahSn9uabCsV6qxMM`
+- Character: Rogue, level 1, +32 XP (run: 2 waves, score 134)
+- Settlement claim: `0C36E3CFD5229F45E2213FCE27564B5BAF311E5D3019F026A5ABDC29364FE075`
+- Credential entry: `D129EA6DA26290DE77779E7898C2B4D06F8E8D78B806CE265CD43074F9B8EE73`
+- Flag state, read back from the house root after the fact (FORMAT G5's public report): testnet `issued` with the winner and both txids as above; mainnet `unfired`, as designed.
+
+Friction from the first outside run, logged for the fix list (Ace's report, via the main chat): (1) the play harness needs a bloodhook-defense sibling checkout and the pilot guide does not say so — a guide line is owed; (2) the claim body runs ~131 KB — worth a look before the next outside run. Neither blocked the run.
+
+Zee has drafted a public post about the run naming Mike and the Grimoire; it stands in the main chat awaiting Mike's ruling (the draft's one soft number — a "28 ledger spells" line against the book's 49 cast of 65 — was flagged there). The announcement posture for this milestone is Mike's, as with the cartridge release.
