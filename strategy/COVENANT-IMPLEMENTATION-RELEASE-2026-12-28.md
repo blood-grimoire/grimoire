@@ -108,3 +108,7 @@ testnet), mainnet Covenant operation, and agent-door mainnet
 activation remain NOT AUTHORIZED. Any Phase 2, and any real
 authentication mechanism (COV-ENV-08 spec revision), requires
 Mike's fresh explicit authorization on exact terms.
+
+## Addendum — GitHub home (2026-12-28)
+
+Mike ruled the implementation's GitHub home the same day: **blood-grimoire/covenant-framework** (the name `blood-covenant` belongs to the original Covenant spell repo and was left untouched). Repo created and the Phase 1 implementation pushed: main @ `80eb806d3a81fdffe7ea5f61ccf702f277942d9f`, verified by ls-remote. https://github.com/blood-grimoire/covenant-framework
