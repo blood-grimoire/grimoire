@@ -75,7 +75,7 @@ It can greet you. It can do nothing else.
 | Pillar | What stands |
 |---|---|
 | **Blood XRPL** | The package lane: [`blood-xrpl`](https://github.com/blood-grimoire/blood-xrpl) — codec, keys, and signing, proven end to end on testnet with throwaway keys, both curves. |
-| **Blood Covenant** | The flagship: a mandate framework an agent cannot expand. Inscribed in the strategy and sequenced behind its substrate. Not built. |
+| **Blood Covenant** | The flagship: a mandate framework an agent cannot expand. Inscribed in the strategy and sequenced behind its substrate. Built as a confined, offline candidate; under independent qualification — not qualified, not deployed. |
 | **Hookcraft** | Xahau Hooks written in Blood: the S0–S4 proof ladder, the Hook API cookbook, and four ruled Hooks live-fired on testnet. The log stands in [hookcraft/](hookcraft/README.md). |
 
 ## The writings at a glance
