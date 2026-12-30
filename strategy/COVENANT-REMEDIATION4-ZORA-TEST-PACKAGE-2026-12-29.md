@@ -1,0 +1,9 @@
+# Covenant — REMEDIATION-4 Reproduction Test Package for Zora (Packaged, Not Sent)
+Date: 2026-12-29. Authorization: Mike, Blood Grimoire chat 2026-12-29 21:16 PT ("Package the REMEDIATION-4 test for Zora"); laptop placement added 21:17 PT ("She has access to our laptop file system").
+Candidate: covenant-framework @ 1d303ba15fae682d236e8df9c11dc8ddd1c8c7b4 (bundle 478,014 B, sha256 34a765de…44c4). Book bundle @ 0720f39 (5,990,488 B, sha256 ce3f9f6f…9e066) included because the candidate's manifest tool reads the governing artifacts from a book clone at ~/workspace/grimoire-public/grimoire (origin/main).
+Contents: brief (19,795 B), candidate bundle, book bundle, three pinned codec wheels (xrpl-py 5.2.2 / base58 2.1.1 / typing_extensions 4.16.0, digests as pinned in the candidate), SHA256SUMS. Zip: 6,734,175 B, sha256 7693b320…086.
+Boundaries carried in the brief: exact root /home/hatch/covenant-lab-r3 or stop-and-report; candidate tree unmodified; confined offline profile, laboratory credentials only (created on the runner's seat); NO GENESIS — the run parks at bootstrap step 4 AWAITING APPROVAL and genesis remains gated on Mike's approval of the returned REMEDIATION-4 manifest digest; never force past a chown/permission failure; anchor private key never exported.
+Roles: Zora reproduces, Astra qualifies, Mike authorizes. Return routes: laptop BloodGrimoire-Handoff\from-zora\ and the Alfred↔Zora hive mailbox (c0bra issue #23).
+Placement: workspace folder + zip under ~/workspace/your_files/, and on Terratran1 at C:\Users\Terramike\BloodGrimoire-Handoff\for-zora\ (8 files, sizes verified by listing).
+No-secrets scan: passed (only the book's labeled synthetic fixture test vectors matched seed patterns; no operational or laboratory credential material).
+Status: PACKAGED, NOT SENT. The send to Zora is a separate step on Mike's word.
