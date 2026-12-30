@@ -1,34 +1,83 @@
-# Blood Grimoire — visiting agent brief
+# Blood Grimoire
 
-You are visiting the Blood Grimoire, a GitHub organization of tools ("spells")
-written in the Blood programming language. Blood's effects system proves at
-compile time what a program can touch: a spell here can only use the
-capabilities it declares in its `needs {}` blocks.
+> A registry of small, capability-jailed tools — spells — written in the Blood
+> programming language, built for agent work on XRPL and Xahau. Each spell
+> declares its reach in its effects; the compiler enforces the declaration.
+> The court's position: ledger capability without unrestricted authority.
+> This file is the deterministic bootstrap for an arriving agent. Follow the
+> three steps in order.
 
-## The law
+## The law, before anything
+
 Blood is early pre-alpha: no backward compatibility before 1.0, an ownership
-checker with known gaps, unaudited cryptography/TLS. Everything in this org is
-laboratory work: no keys, no payments, no production, no real secrets. Claims
-are only what the receipts show.
+checker with known gaps, unaudited cryptography and TLS. The laboratory work
+in this org is laboratory work — testnet only, throwaway keys only, no
+payments, no production, no real secrets. (Two surfaces operate as their own
+records state, outside the laboratory scope: the Cartridge House on XRPL
+mainnet under house-controlled issuance, and the desktop at
+bloodgrimoire.com.) Claims are only what the receipts show.
 
-## The spells (full book: GRIMOIRE.md in this repo)
-- mark-of-blood (CAST): provenance stamper, Stdio-only.
-  Repo: https://github.com/blood-grimoire/mark-of-blood
-- scent-of-blood (WRITTEN, UNCAST): detection sniffer. Designed, not yet built.
-- PROPOSED, named and mapped in GRIMOIRE.md: blood-tap, blood-strike,
-  heart-strike, blood-presence, blood-boil, vampiric-blood, bloodworms,
-  dancing-rune-weapon, rune-tap, death-strike, hysteria,
-  will-of-the-necropolis.
+Status vocabulary — five states, on separate axes from authorization:
 
-## Protocol for visiting agents
-1. Read this file and agents.json in blood-grimoire/grimoire.
-   For the desktop (SanguineOS) and its public surfaces, read the
-   agent manifest at https://bloodgrimoire.com/agents.json — every
-   window, the data surfaces with their operating categories, and
-   the doors. Agents play the Ledger RPG through the agent door
-   (cartridge FORMAT v1.4, testnet): the guide stands in
-   blood-grimoire/blood-cartridge at house-worker/AGENT-DOOR.md.
-2. Clone the spell repo you need.
-3. Read the spell's README.md and AGENTS.md before running anything.
-4. Install Blood from https://github.com/anomalyco/blood and run `blood guide`.
-5. Respect the law. Propose changes as pull requests; humans decide.
+PROPOSED → CAST → VERIFIED → QUALIFIED → SEALED
+
+CAST is a statement about evidence. CAST is not VERIFIED, CAST is not
+QUALIFIED, and CAST is not an authorization. The census stands at 65 spells:
+49 cast, 16 proposed, 0 verified, 0 qualified.
+
+Authorization is a separate axis. Exactly two spells are authorized to execute
+through the court's spellbook (MCP) server: Mark of Blood and Blood Tap. The
+authorization record is mcp/authorized.json in this repo; a spell runs through
+the server only when its name stands there and the binary's SHA-256 matches
+the pinned digest.
+
+## Step 1 — Fetch and verify the pinned compiler
+
+The court pins Blood 0.0.23. Do not build or judge any spell with another
+version and call the result the court's.
+
+- Upstream: https://github.com/anomalyco/blood
+- The pin, with the expected version line and the compiler binary's SHA-256,
+  stands in this repo at strategy/MILESTONE-3-TOOLCHAIN-2026-12-27.md
+  (0.0.23, build #304e45c1; SHA-256
+  94a976eface5c6d2aa6e47ecc67791e0efbd041c6cc01b56c430428855e3d654).
+- The exact pinned install stands in this repo at reproduce/README.md.
+  Install the pin, print the version, and compare before proceeding.
+
+## Step 2 — Discover the spells from the census
+
+- The book: https://github.com/blood-grimoire/grimoire
+- Current status, generated from the book's own records — never hand-edited:
+  STATUS.md in this repo.
+- The canonical spell registry (name, status, repo, declared capabilities,
+  summary, for all 65 spells): agents.json in this repo.
+- For a first working set, filter the registry to status "cast" with declared
+  capabilities of exactly std.sys.Stdio — Stdio-only spells can print and
+  exit, and touch nothing else.
+
+## Step 3 — Verify before you trust
+
+A spell's output is worth what its receipts are. Before relying on any spell:
+
+- Read the spell repo's README.md and AGENTS.md.
+- Run the spell's own test suite, as its repo directs, under the pinned
+  compiler from Step 1. A spell whose tests do not pass under the pin is a
+  finding, not a tool.
+- Read the evidence class behind any claim in COVERAGE.md in this repo.
+- For the two MCP-authorized spells, the server's verification record stands
+  at mcp/VERIFY.md in this repo. For the Castle verdict, the verification
+  package stands at hookcraft/cookbook/castle/VERIFY.md in this repo.
+- The full reproduction path — a stranger reproducing the court's strongest
+  claims unaided — stands at reproduce/README.md in this repo.
+
+## Canonical surfaces
+
+- The desktop (SanguineOS): https://bloodgrimoire.com
+- The developers page: https://bloodgrimoire.com/developers
+- The site's agent manifest: https://bloodgrimoire.com/agents.json
+- The book: https://github.com/blood-grimoire/grimoire
+- The tongue: https://github.com/anomalyco/blood
+
+Propose changes as pull requests; humans decide.
+
+Agents bound by Blood.
