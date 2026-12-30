@@ -23,3 +23,18 @@ Commit: `0324e69fa49f697cab60e55e5f4ce0d9dc93eff2`.
 ## Not approved, not done
 
 registry.json and the GitHub topics standardization remain unapproved sketches in the packet (Section 4). Nothing was built or applied for either.
+
+## Addendum — 2026-12-30: covenant-framework LICENSE add COMPLETED via the API
+
+Item 2(b) above is now closed. After three attempts to work in a fresh local clone of covenant-framework each stopped at the execution-risk gate (the last on 2026-12-30, clone removed untouched each time, nothing run inside it), Mike chose the no-clone path. His authorizing words, in sequence (Blood Grimoire chat, 2026-12-30 PT):
+
+- 14:09 — "Apply the packet: README lines, framework description + LICENSE, and the llms.txt replacement" (the underlying approval for the add)
+- 14:29 — "Go ahead: add the LICENSE in a fresh clone of covenant-framework" (clone release)
+- 14:50 — "Confirmed: work inside the covenant-framework clone despite that execution-risk check, and add the LICENSE" (confirmation against the check)
+- 14:51 — "Add the LICENSE via the GitHub API instead — no clone" (the method actually used)
+
+Method: the file was created through the GitHub Contents API (PUT /repos/blood-grimoire/covenant-framework/contents/LICENSE). covenant-framework was never cloned, fetched, or otherwise processed locally for this add; the only repo contact was the API write and its readbacks. The content is this book's own LICENSE verbatim (MIT, "Copyright (c) 2026 Blood Grimoire", 1,071 B, sha256 `f5133881fac21a8ad7a2dc5c7d9afb08d38c91500d7943fdfef66b32a4525fee`), base64-encoded from the local book file.
+
+API commit: `7963b0b8623252f0cbf2cb1da6ec1ff1698e0179` ("Add LICENSE (MIT, from the Grimoire book)", committer/author Alfred <alfredx@muse.ai>).
+
+Verification: (a) a contents GET of the new LICENSE decodes to 1,071 B whose sha256 is `f5133881fac21a8ad7a2dc5c7d9afb08d38c91500d7943fdfef66b32a4525fee` — byte-identical to the book's LICENSE; (b) the repo license endpoint now detects MIT (spdx_id MIT). covenant-framework is licensed; the org's license audit from the packet is fully closed.
