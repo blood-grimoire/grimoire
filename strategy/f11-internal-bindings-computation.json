@@ -1,0 +1,349 @@
+{
+ "filed_r3": {
+  "path": "blood-covenant/CANDIDATE-MANIFEST-REMEDIATION-3.json (repo root @1d303ba)",
+  "file_sha256": "5d5e09892f677ab5dbadeee13379e9336ba9e54e2fb0fb594af656c9d4798bfd",
+  "canonical_digest": "b6e7f7e036302c90429a22b32be3025dd36deec8067e8061462caed4f1b01dcc"
+ },
+ "filed_r4_loose": {
+  "path": "covenant-evidence-response/remediation4-oracle-x86-run-2026-12-29/CANDIDATE-MANIFEST-REMEDIATION-4.json",
+  "file_sha256": "6292e88b1dbdf651b578aaa2dec4b1a4c00c4f210fd50a9681fb3ba9b431b139",
+  "canonical_digest": "86ece35ac0cf8394c36309b9d391d33cbeff06ecfd3a5374c931093b6507eb70"
+ },
+ "masked_diff_r3_vs_r4": [
+  "/components/boundary/files[3]/sha256",
+  "/components/boundary/tree_digest",
+  "/execution_environment/kernel",
+  "/execution_environment/os",
+  "/whole_tree/tree_digest"
+ ],
+ "proof-run-1": {
+  "scratch_file_sha256": "c2c234f18950860712e1ac7b1ca89b1def109cdd7e0a7a0f032890ba41c71d16",
+  "scratch_canonical_digest": "64d2406a759bde3acd2226df0993ad84c7a09897ccce160c15691de14cf61760",
+  "scratch_run_id": "cfc4aaa8c2a94ed58ffdec5ef6380d9a",
+  "scratch_anchor_key_id": "707f14401582a8cabb4984581c6c85d25294263d4705ddb6b445bbdac7df8672",
+  "masked_diff_scratch_vs_filed_r3": [
+   "/components/boundary/files[3]/sha256",
+   "/components/boundary/tree_digest",
+   "/execution_environment/kernel",
+   "/execution_environment/os",
+   "/whole_tree/tree_digest"
+  ],
+  "masked_diff_scratch_vs_filed_r4": [],
+  "harness_file_sha256": "e71fba5f7cf375bfe8298bee5867044dbc78d31aab1526f723ca9a657a6d57db",
+  "harness_canonical_digest": "338f8dcb8f76e4a74e0c6cf521093c91d43ef411d46dd630f8c758dcfa96dee6",
+  "harness_run_id": "2b-harness-96e9785e",
+  "harness_anchor_key_id": "cba12e0c8d12714a022085078098356a3112c2ef628adeebe53d1757ae9b8e2e",
+  "harness_equals_scratch_raw_json": false,
+  "harness_equals_scratch_inmemory_form": false,
+  "harness_masked_equals_scratch_masked": true,
+  "f11_recorded": [
+   {
+    "result": "FAIL",
+    "name": "F1.1 the integrated stack runs under the candidate manifest: the digest every component was configured with is the candidate-generator digest for the stack's run binding, and the candidate manifest for the scratch run differs from the FILED candidate manifest only in the run binding (run id + anchor identity) \u2014 the candidate as assembled is the candidate as filed",
+    "detail": "stack_manifest=338f8dcb8f76e4a7... filed=b6e7f7e036302c90..."
+   }
+  ],
+  "companion_file_sha256": "7e4a0459f7684ea9583d97b026d842a3c6736685d1f9e014d88fa89f2bd230f0",
+  "companion": {
+   "assertions": [
+    {
+     "detail": "digest=86ece35ac0cf8394c36309b9d391d33cbeff06ecfd3a5374c931093b6507eb70 lines=['OK  manifest digest recomputes from the filed bytes', 'OK  whole manifest regenerates identically from the committed tree + run binding', 'OK  component tree digests recompute (verify_tree)']",
+     "id": "C-F0.2",
+     "name": "the filed candidate manifest verifies qualifier-style (candidate's own verify_manifest)",
+     "ok": true
+    },
+    {
+     "detail": "digest=86ece35ac0cf8394c36309b9d391d33cbeff06ecfd3a5374c931093b6507eb70",
+     "id": "C-F0.1",
+     "name": "candidate manifest generation is deterministic over the committed tree + the filed run binding",
+     "ok": true
+    },
+    {
+     "detail": "generated=86ece35ac0cf8394c36309b9d391d33cbeff06ecfd3a5374c931093b6507eb70 filed=86ece35ac0cf8394c36309b9d391d33cbeff06ecfd3a5374c931093b6507eb70",
+     "id": "C-F1.1-A1",
+     "name": "generator digest for the filed binding is the filing's canonical digest",
+     "ok": true
+    },
+    {
+     "detail": "sections={'anchor_identity': True, 'components': True, 'configuration_identity': True, 'dependencies': True, 'execution_environment': True, 'generated_by': True, 'governing_specification': True, 'kind': True, 'package_root_files': True, 'persistence_configuration': True, 'policy_identity': True, 'recovery_identity': True, 'run': True, 'schema': True, 'signing_configuration_references': True, 'whole_tree': True}",
+     "id": "C-F1.1-A2",
+     "name": "masked generated manifest equals the masked filed manifest (run binding + anchor identity blanked), per-section equality in the receipt",
+     "ok": true
+    },
+    {
+     "detail": "clean=[] writer_sub=['component authority: tree digest 05ec9a4370f4e21e511c790a4bbce77a90681bb8ce8aba915b1d797ff8073bc0 != manifest c60ae1f69e78c716fb7c5f3f457ca14ebb1604220d95fa154f72a58d5b445010', '  file realprofile/authority/writer.py: manifest 7cf7218691ac03b6c2b90e692bee3c65993afd9a6ef649dbdfd4a649e8a2bc1e != tree 5745bbb9eba844bd5c2cf1451eddb9d198cf2198b13248580a2d8021f1930dbc', 'whole-tree digest mismatch'] defs_sub=['component txlayer: tree digest c285a7e4ffe62778ed08db952b84f9286aa8efbc8dc98a87148f4acb8f429e28 != manifest 9ee948aa7729500b824a9c8dbc2959dc6fcb83f638f79c85b7f1800bf762fb18', '  file realprofile/txlayer/codec_artifact/xrpl/core/binarycodec/definitions/definitions.json: manifest dbd5c60a3b0fffa6c88a71414c5a0e8225192c90161886fe552d70f17e8cf2ff != tree 3a8b66c16e74bc2dc52528e4556a1504dfb4d6bd36807486f6ead39eb8fd62d6', 'whole-tree digest mismatch']",
+     "id": "C-F7.1",
+     "name": "D2-T16 post-verification substitution against the filed manifest: clean tree verifies; writer substitution refuses and names the file; codec definitions substitution likewise",
+     "ok": true
+    }
+   ],
+   "candidate_clone": {
+    "path": "/home/covqual-runs/2026-12-30-r8-proof/covenant-framework"
+   },
+   "environment": {
+    "machine": "x86_64",
+    "note": "generation and verification executed on this host; compare against the filing's bound execution environment in the receipt",
+    "os": "Linux-7.0.0-1013-oracle-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+   },
+   "f1_1_per_section": {
+    "anchor_identity": true,
+    "components": true,
+    "configuration_identity": true,
+    "dependencies": true,
+    "execution_environment": true,
+    "generated_by": true,
+    "governing_specification": true,
+    "kind": true,
+    "package_root_files": true,
+    "persistence_configuration": true,
+    "policy_identity": true,
+    "recovery_identity": true,
+    "run": true,
+    "schema": true,
+    "signing_configuration_references": true,
+    "whole_tree": true
+   },
+   "f1_1_stack_legs": "the stack-internal legs of the suite's F1.1 (stack digest equals the generator digest for the stack's own binding; the harness-written manifest equals the generator output) are binding-internal and stand on the unmodified suite's own 2F record for this run; this companion supplies the filing-comparison legs the suite cannot perform",
+   "f7_1_starting_tree": {
+    "files": 126,
+    "harness_tree_digest": "a158ad1ac7cfca5d54346c23649fa5cf5c9f0b6dde7ed1bda05c75a12e1c73b3",
+    "source": "pristine copy of the candidate clone's realprofile/ tree"
+   },
+   "filing": {
+    "anchor_public_key": "8b2ad796c357010111444c37e02feb6f6e75c3429c1254ef725b3f61866753b0",
+    "bound_execution_environment": {
+     "isolation": {
+      "environment": "allowlist-built; nothing inherited",
+      "ipc": "anonymous pipes only, established by the launcher",
+      "namespaces": [
+       "mount",
+       "network"
+      ],
+      "root": "pivot_root onto tmpfs newroot; /usr read-only; release tree copied to tmpfs and remounted read-only; state directory the only writable surface",
+      "syscall_filter": "seccomp-bpf, default ERRNO(EPERM), two-stage"
+     },
+     "kernel": "7.0.0-1013-oracle",
+     "launcher": "realprofile.boundary.launcher",
+     "launcher_sha256": "c758ecf2901584637555ad881705922b28c04682df21aeff907c5cf958eb5a4e",
+     "machine": "x86_64",
+     "os": "Linux-7.0.0-1013-oracle-x86_64-with-glibc2.39",
+     "seccomp_profile_digest": "284ac3551b2b4b4fb23476bb2f5a75fc8c9e1293b66f0ef5a08d569ebc9f0585"
+    },
+    "canonical_digest": "86ece35ac0cf8394c36309b9d391d33cbeff06ecfd3a5374c931093b6507eb70",
+    "file_sha256": "6292e88b1dbdf651b578aaa2dec4b1a4c00c4f210fd50a9681fb3ba9b431b139",
+    "path": "/home/ubuntu/covqual-1.1.0/inputs/CANDIDATE-MANIFEST-REMEDIATION-4.json",
+    "run_id": "eaddb8cf45c4413391f3574c9067c246"
+   },
+   "harness_version": "1.1.0",
+   "kind": "COVQUAL COMPANION COMPARISON RECEIPT",
+   "label": "companion comparison \u2014 separately labeled; the unmodified suite results stand as recorded",
+   "overall_ok": true,
+   "overlay": "OV-1"
+  }
+ },
+ "proof-run-2": {
+  "scratch_file_sha256": "7eebb51a4cb48e594576fd07cd62c485df764c95ce82f61f03dd75902802a3af",
+  "scratch_canonical_digest": "228d7084d5c5ce047e6a3e73b70ce533c8d24a892f9c857e1879e4dae7be37ec",
+  "scratch_run_id": "39fbd5df8c404f11b7858a72eb40bd63",
+  "scratch_anchor_key_id": "b7f310bdc084e42105eb91e182392df72622e953d18de409d51e0cf88302427e",
+  "masked_diff_scratch_vs_filed_r3": [
+   "/components/boundary/files[3]/sha256",
+   "/components/boundary/tree_digest",
+   "/execution_environment/kernel",
+   "/execution_environment/os",
+   "/whole_tree/tree_digest"
+  ],
+  "masked_diff_scratch_vs_filed_r4": [],
+  "harness_file_sha256": "9fa2558ae56e385677e7b28eefcb4a2bbb6fb16f8fc00df009126c52f31a3ed5",
+  "harness_canonical_digest": "bfff782649fc9978522e2d3653a2db783fa453ca08be1cd6e1239ee4a167f650",
+  "harness_run_id": "2b-harness-cf5d458f",
+  "harness_anchor_key_id": "da1bab16d2a360aa49af3b864b6401babd090d8bb849bae6b1930e83d7a565c1",
+  "harness_equals_scratch_raw_json": false,
+  "harness_equals_scratch_inmemory_form": false,
+  "harness_masked_equals_scratch_masked": true,
+  "f11_recorded": [
+   {
+    "result": "FAIL",
+    "name": "F1.1 the integrated stack runs under the candidate manifest: the digest every component was configured with is the candidate-generator digest for the stack's run binding, and the candidate manifest for the scratch run differs from the FILED candidate manifest only in the run binding (run id + anchor identity) \u2014 the candidate as assembled is the candidate as filed",
+    "detail": "stack_manifest=bfff782649fc9978... filed=b6e7f7e036302c90..."
+   }
+  ],
+  "companion_file_sha256": "85a59139b23bc8ce572bf98afafa529e7335f3e8702cddf5c6a2ba9cdc58cbc6",
+  "companion": {
+   "assertions": [
+    {
+     "detail": "digest=86ece35ac0cf8394c36309b9d391d33cbeff06ecfd3a5374c931093b6507eb70 lines=['OK  manifest digest recomputes from the filed bytes', 'OK  whole manifest regenerates identically from the committed tree + run binding', 'OK  component tree digests recompute (verify_tree)']",
+     "id": "C-F0.2",
+     "name": "the filed candidate manifest verifies qualifier-style (candidate's own verify_manifest)",
+     "ok": true
+    },
+    {
+     "detail": "digest=86ece35ac0cf8394c36309b9d391d33cbeff06ecfd3a5374c931093b6507eb70",
+     "id": "C-F0.1",
+     "name": "candidate manifest generation is deterministic over the committed tree + the filed run binding",
+     "ok": true
+    },
+    {
+     "detail": "generated=86ece35ac0cf8394c36309b9d391d33cbeff06ecfd3a5374c931093b6507eb70 filed=86ece35ac0cf8394c36309b9d391d33cbeff06ecfd3a5374c931093b6507eb70",
+     "id": "C-F1.1-A1",
+     "name": "generator digest for the filed binding is the filing's canonical digest",
+     "ok": true
+    },
+    {
+     "detail": "sections={'anchor_identity': True, 'components': True, 'configuration_identity': True, 'dependencies': True, 'execution_environment': True, 'generated_by': True, 'governing_specification': True, 'kind': True, 'package_root_files': True, 'persistence_configuration': True, 'policy_identity': True, 'recovery_identity': True, 'run': True, 'schema': True, 'signing_configuration_references': True, 'whole_tree': True}",
+     "id": "C-F1.1-A2",
+     "name": "masked generated manifest equals the masked filed manifest (run binding + anchor identity blanked), per-section equality in the receipt",
+     "ok": true
+    },
+    {
+     "detail": "clean=[] writer_sub=['component authority: tree digest 05ec9a4370f4e21e511c790a4bbce77a90681bb8ce8aba915b1d797ff8073bc0 != manifest c60ae1f69e78c716fb7c5f3f457ca14ebb1604220d95fa154f72a58d5b445010', '  file realprofile/authority/writer.py: manifest 7cf7218691ac03b6c2b90e692bee3c65993afd9a6ef649dbdfd4a649e8a2bc1e != tree 5745bbb9eba844bd5c2cf1451eddb9d198cf2198b13248580a2d8021f1930dbc', 'whole-tree digest mismatch'] defs_sub=['component txlayer: tree digest c285a7e4ffe62778ed08db952b84f9286aa8efbc8dc98a87148f4acb8f429e28 != manifest 9ee948aa7729500b824a9c8dbc2959dc6fcb83f638f79c85b7f1800bf762fb18', '  file realprofile/txlayer/codec_artifact/xrpl/core/binarycodec/definitions/definitions.json: manifest dbd5c60a3b0fffa6c88a71414c5a0e8225192c90161886fe552d70f17e8cf2ff != tree 3a8b66c16e74bc2dc52528e4556a1504dfb4d6bd36807486f6ead39eb8fd62d6', 'whole-tree digest mismatch']",
+     "id": "C-F7.1",
+     "name": "D2-T16 post-verification substitution against the filed manifest: clean tree verifies; writer substitution refuses and names the file; codec definitions substitution likewise",
+     "ok": true
+    }
+   ],
+   "candidate_clone": {
+    "path": "/home/covqual-runs/2026-12-30-r8-proof2/covenant-framework"
+   },
+   "environment": {
+    "machine": "x86_64",
+    "note": "generation and verification executed on this host; compare against the filing's bound execution environment in the receipt",
+    "os": "Linux-7.0.0-1013-oracle-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+   },
+   "f1_1_per_section": {
+    "anchor_identity": true,
+    "components": true,
+    "configuration_identity": true,
+    "dependencies": true,
+    "execution_environment": true,
+    "generated_by": true,
+    "governing_specification": true,
+    "kind": true,
+    "package_root_files": true,
+    "persistence_configuration": true,
+    "policy_identity": true,
+    "recovery_identity": true,
+    "run": true,
+    "schema": true,
+    "signing_configuration_references": true,
+    "whole_tree": true
+   },
+   "f1_1_stack_legs": "the stack-internal legs of the suite's F1.1 (stack digest equals the generator digest for the stack's own binding; the harness-written manifest equals the generator output) are binding-internal and stand on the unmodified suite's own 2F record for this run; this companion supplies the filing-comparison legs the suite cannot perform",
+   "f7_1_starting_tree": {
+    "files": 126,
+    "harness_tree_digest": "a158ad1ac7cfca5d54346c23649fa5cf5c9f0b6dde7ed1bda05c75a12e1c73b3",
+    "source": "pristine copy of the candidate clone's realprofile/ tree"
+   },
+   "filing": {
+    "anchor_public_key": "8b2ad796c357010111444c37e02feb6f6e75c3429c1254ef725b3f61866753b0",
+    "bound_execution_environment": {
+     "isolation": {
+      "environment": "allowlist-built; nothing inherited",
+      "ipc": "anonymous pipes only, established by the launcher",
+      "namespaces": [
+       "mount",
+       "network"
+      ],
+      "root": "pivot_root onto tmpfs newroot; /usr read-only; release tree copied to tmpfs and remounted read-only; state directory the only writable surface",
+      "syscall_filter": "seccomp-bpf, default ERRNO(EPERM), two-stage"
+     },
+     "kernel": "7.0.0-1013-oracle",
+     "launcher": "realprofile.boundary.launcher",
+     "launcher_sha256": "c758ecf2901584637555ad881705922b28c04682df21aeff907c5cf958eb5a4e",
+     "machine": "x86_64",
+     "os": "Linux-7.0.0-1013-oracle-x86_64-with-glibc2.39",
+     "seccomp_profile_digest": "284ac3551b2b4b4fb23476bb2f5a75fc8c9e1293b66f0ef5a08d569ebc9f0585"
+    },
+    "canonical_digest": "86ece35ac0cf8394c36309b9d391d33cbeff06ecfd3a5374c931093b6507eb70",
+    "file_sha256": "6292e88b1dbdf651b578aaa2dec4b1a4c00c4f210fd50a9681fb3ba9b431b139",
+    "path": "/home/ubuntu/covqual-1.1.0/inputs/CANDIDATE-MANIFEST-REMEDIATION-4.json",
+    "run_id": "eaddb8cf45c4413391f3574c9067c246"
+   },
+   "harness_version": "1.1.0",
+   "kind": "COVQUAL COMPANION COMPARISON RECEIPT",
+   "label": "companion comparison \u2014 separately labeled; the unmodified suite results stand as recorded",
+   "overall_ok": true,
+   "overlay": "OV-1"
+  }
+ },
+ "original-seat-run": {
+  "harness_file_sha256": "79f8f80759749f66c344f86944032ce6b75ae84ac2f669c9c00e8b725363e254",
+  "harness_canonical_digest": "97b341b498887ecdcbe250c457a5308a1516858f47fec1af324f535f5d7888de",
+  "harness_run_id": "2b-harness-37e43f03",
+  "harness_anchor_key_id": "a66cc406786bab3a721ec9800526a4778b6d875d382ea19d0adcccf87885a4ea"
+ },
+ "extensions": {
+  "proof-run-1": {
+   "masked_diff_harness_vs_filed_r4": [],
+   "masked_diff_harness_vs_filed_r3": [
+    "/components/boundary/files[3]/sha256",
+    "/components/boundary/tree_digest",
+    "/execution_environment/kernel",
+    "/execution_environment/os",
+    "/whole_tree/tree_digest"
+   ],
+   "unmasked_inmemory_diff_harness_vs_scratch": [
+    "/anchor_identity/key_id",
+    "/anchor_identity/public_key",
+    "/anchor_identity/run_id",
+    "/run/anchor_public_identity/key_id",
+    "/run/anchor_public_identity/public_key",
+    "/run/run_id"
+   ],
+   "f02_f71_recorded": [
+    {
+     "result": "FAIL",
+     "name": "F0.2 the filed candidate manifest verifies qualifier-style: its digest recomputes from its own bytes, it regenerates identically from the committed tree + run binding, and every bound value (component trees, dependencies, configuration, policy, governing set) recomputes equal",
+     "detail": "digest=b6e7f7e036302c90429a22b32be3025dd36deec8067e8061462caed4f1b01dcc lines=['OK  manifest digest recomputes from the filed bytes', 'MISMATCH whole manifest regenerates identically from the committed tree + run binding', 'MISMATCH component tree digests recompute (verify_tree)', '  component boundary: tree digest 4a834816d75bd4cd91bcd58c927fcfcb414abd144046475ed85e4580058f4b79 != manifest 3f07a7a641e1fe9e46ba62a47b6c7d61b918327cc3e698412933a011774d8795', '    file realprofile/boundary/identities.py: manifest 3e20d1dafb711e15497733549e3232999cc1fb890ddfac81fe536532f51f98ab != tree 19af0bbbaa060d7358c790b41b6164e2e2ba3401215cbab6abbe48064f5a84bc', '  whole-tree digest mismatch']"
+    },
+    {
+     "result": "FAIL",
+     "name": "F7.1 D2-T16, post-verification substitution: the candidate tree verifies against the filed manifest; substituting one file of candidate code (the authority writer) makes verification REFUSE and names the file; substituting a runtime dependency (the codec artifact's definitions) likewise refuses; a substituted tree does not execute under this manifest (the section 4.7 startup gate)",
+     "detail": "clean=['component boundary: tree digest 4a834816d75bd4cd91bcd58c927fcfcb414abd144046475ed85e4580058f4b79 != manifest 3f07a7a641e1fe9e46ba62a47b6c7d61b918327cc3e698412933a011774d8795', '  file realprofile/boundary/identities.py: manifest 3e20d1dafb711e15497733549e3232999cc1fb890ddfac81fe536532f51f98ab != tree 19af0bbbaa060d7358c790b41b6164e2e2ba3401215cbab6abbe48064f5a84bc', 'whole-tree digest mismatch'] writer_sub=5 defs_sub=5"
+    }
+   ]
+  },
+  "proof-run-2": {
+   "masked_diff_harness_vs_filed_r4": [],
+   "masked_diff_harness_vs_filed_r3": [
+    "/components/boundary/files[3]/sha256",
+    "/components/boundary/tree_digest",
+    "/execution_environment/kernel",
+    "/execution_environment/os",
+    "/whole_tree/tree_digest"
+   ],
+   "unmasked_inmemory_diff_harness_vs_scratch": [
+    "/anchor_identity/key_id",
+    "/anchor_identity/public_key",
+    "/anchor_identity/run_id",
+    "/run/anchor_public_identity/key_id",
+    "/run/anchor_public_identity/public_key",
+    "/run/run_id"
+   ],
+   "f02_f71_recorded": [
+    {
+     "result": "FAIL",
+     "name": "F0.2 the filed candidate manifest verifies qualifier-style: its digest recomputes from its own bytes, it regenerates identically from the committed tree + run binding, and every bound value (component trees, dependencies, configuration, policy, governing set) recomputes equal",
+     "detail": "digest=b6e7f7e036302c90429a22b32be3025dd36deec8067e8061462caed4f1b01dcc lines=['OK  manifest digest recomputes from the filed bytes', 'MISMATCH whole manifest regenerates identically from the committed tree + run binding', 'MISMATCH component tree digests recompute (verify_tree)', '  component boundary: tree digest 4a834816d75bd4cd91bcd58c927fcfcb414abd144046475ed85e4580058f4b79 != manifest 3f07a7a641e1fe9e46ba62a47b6c7d61b918327cc3e698412933a011774d8795', '    file realprofile/boundary/identities.py: manifest 3e20d1dafb711e15497733549e3232999cc1fb890ddfac81fe536532f51f98ab != tree 19af0bbbaa060d7358c790b41b6164e2e2ba3401215cbab6abbe48064f5a84bc', '  whole-tree digest mismatch']"
+    },
+    {
+     "result": "FAIL",
+     "name": "F7.1 D2-T16, post-verification substitution: the candidate tree verifies against the filed manifest; substituting one file of candidate code (the authority writer) makes verification REFUSE and names the file; substituting a runtime dependency (the codec artifact's definitions) likewise refuses; a substituted tree does not execute under this manifest (the section 4.7 startup gate)",
+     "detail": "clean=['component boundary: tree digest 4a834816d75bd4cd91bcd58c927fcfcb414abd144046475ed85e4580058f4b79 != manifest 3f07a7a641e1fe9e46ba62a47b6c7d61b918327cc3e698412933a011774d8795', '  file realprofile/boundary/identities.py: manifest 3e20d1dafb711e15497733549e3232999cc1fb890ddfac81fe536532f51f98ab != tree 19af0bbbaa060d7358c790b41b6164e2e2ba3401215cbab6abbe48064f5a84bc', 'whole-tree digest mismatch'] writer_sub=5 defs_sub=5"
+    }
+   ]
+  },
+  "original-seat-run": {
+   "masked_diff_harness_vs_filed_r4": [],
+   "masked_diff_harness_vs_filed_r3": [
+    "/components/boundary/files[3]/sha256",
+    "/components/boundary/tree_digest",
+    "/execution_environment/kernel",
+    "/execution_environment/os",
+    "/whole_tree/tree_digest"
+   ]
+  }
+ }
+}
