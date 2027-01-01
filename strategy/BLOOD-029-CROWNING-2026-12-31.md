@@ -49,3 +49,7 @@ All green, zero refusals. Note: a build invoked from a workspace member still pr
 - **Artifact re-pins are explicitly excluded** from this motion: Blood Tap, Mark of Blood, and the blood-cartridge artifacts remain on their own gates, untouched.
 - **No spell status changes.** Census unchanged: **65 spells — 49 cast, 16 proposed, 0 verified, 0 qualified.** CAST is not Verified; nothing in this record changes any spell's status.
 - covenant-framework untouched. blood-xrpl verified identical on a copy (80 passed / 0 failed / 4 refused — the standing secp256k1 link-environment gap, unchanged across .23/.28/.29); its repo was not modified.
+
+---
+
+**Erratum (filed 2026-12-31, same day as the crowning).** The spot-verification table above reports the blood-hookscan workspace suite as "184/184 passed, 0 refused." Precision: the crowning spot run, at the default 30 s per-case timeout, read 183 passed / 1 failed — the mutant-5 case timed out at 30 s — and that case passed 1/1 on rerun at 60 s. The 184/184 figure holds at the prescribed timeout and rests on the full-pass run plus that rerun, not on the default-timeout spot run alone. No other figure in this record is affected.
